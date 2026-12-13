@@ -121,3 +121,5 @@ The first FreeBSD job failed while downloading the 15.1 virtual machine image, b
 - `tests/fixture.py`, `tests/consumer.c` and `tests/installed.sh` compare an independent example against the installed executable, both libraries and the C++ search example. This first set passed in a local Linux staging directory.
 - `packaging/stage.sh` lays out Unix binaries and manuals. `packaging/freebsd/build.sh` builds, installs and checks a native FreeBSD package. The next FreeBSD run checks this installation, including the two C linkage choices.
 - `tests/international.py` and `tests/data/` hold the independent multilingual checks and source examples. The first combined local Rust test run passed all 50 tests. Additional checks and documentation are in progress.
+
+Native package run [49168998225](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49168998225) tests commit `7c2123e`. Inspect the package job and installation checks. The local build has recovered text from 76 unencrypted development inputs and refused six controls and four encrypted files.
