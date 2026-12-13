@@ -138,3 +138,5 @@ The initial reserved set at `7c2123e` returned text from 58 of 58 files. That re
 - `docs/early.md`, `docs/word6.md` and `docs/encodings.md` explain the historical layouts and conversion evidence.
 - `corpus/manifest.csv` records provenance and file identities. `corpus/acquire.py` reproduces the collection described in `docs/corpus.md`. `tools/compare.py` measures agreement with an external reader. The international tests use `tests/data/languages.tsv` and `tests/data/tatoeba.tsv`. See `docs/accuracy.md` for the results.
 - `tests/limits.rs` exercises limits and concurrent calls. `tests/check_cli.py` checks bounded command-line processes. `docs/robustness.md` records the checks and limits of the evidence.
+
+Run [49169628961](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49169628961) tests `e4845c6`. Check the FreeBSD, OpenBSD, Ubuntu, macOS and Windows jobs individually. The additional controlled document in `tests/data/stories.fodt` is ready to include with the next changes. Its nine passages appeared once and in the expected order, without the field target or comment.
