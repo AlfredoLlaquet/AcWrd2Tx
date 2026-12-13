@@ -1,7 +1,7 @@
 name: Build and verify native distributions
 on:
   push:
-    branches-ignore: [main]
+    branches-ignore: [main, release-records]
     paths:
       - '.github/workflows/packages.yml'
       - 'packaging/**'
@@ -16,7 +16,6 @@ permissions:
 jobs:
   freebsd:
     name: FreeBSD
-    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -48,7 +47,6 @@ jobs:
 
   openbsd:
     name: OpenBSD
-    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -78,7 +76,6 @@ jobs:
 
   linux:
     name: Linux
-    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -147,3 +144,24 @@ jobs:
       - name: Install and exercise the x64 program on Windows 11
         shell: pwsh
         run: ./packaging/windows/desktop.ps1
+
+  publish:
+    name: Verify the draft and publish the immutable release
+    needs: [freebsd, openbsd, linux, macos, windows, desktop]
+    if: github.repository == 'AlfredoLlaquet/AcWrd2Tx' && github.event.head_commit.message == 'Build and publish the verified v0.0.1 distribution set'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check the six uploads before publishing, then verify every public download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 packaging/release.py --publish

@@ -18,6 +18,7 @@ $arguments = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="' + $installed + '"
 $process = Start-Process -FilePath $setup -PassThru -Wait -ArgumentList $arguments
 if ($process.ExitCode -ne 0) { throw 'The x64 installation failed on Windows 11.' }
 $program = Join-Path $installed 'bin\acwrd2tx.exe'
+python tests/portable.py $program
 python -c 'from pathlib import Path; import subprocess,sys; p=Path(sys.argv[2]); data=(p/"example.doc").read_bytes(); expected=(p/"expected.txt").read_bytes(); actual=subprocess.run([sys.argv[1],"-"],input=data,stdout=subprocess.PIPE,timeout=10,check=True).stdout; sys.exit(0 if actual==expected else 1)' $program $work
 Write-Host 'The installed x64 command returned the expected UTF-8 bytes on Windows 11.'
 $process = Start-Process -FilePath "$installed\unins000.exe" -PassThru -Wait -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'

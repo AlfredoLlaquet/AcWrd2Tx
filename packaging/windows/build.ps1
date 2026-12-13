@@ -51,6 +51,7 @@ try {
     $env:PATH = "$installed\bin;$env:PATH"
     Set-Location $work
     python "$root\tests\fixture.py" .
+    python "$root\tests\portable.py" "$installed\bin\acwrd2tx.exe"
     $libraries = (Get-Content "$installed\lib\native-libraries.txt" -Raw).Trim() -split '\s+'
     $consumer = "$root\tests\consumer.c"
     cl.exe /nologo /std:c11 /MT "/I$installed\include" $consumer "$installed\lib\acwrd2tx.dll.lib" /Fe:shared.exe

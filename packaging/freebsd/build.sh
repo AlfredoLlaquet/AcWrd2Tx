@@ -2,6 +2,10 @@
 # Run from the repository root in a fresh FreeBSD 15.1 amd64 guest as root.
 set -eu
 test "$(uname -m)" = amd64
+if command -v antiword >/dev/null || command -v soffice >/dev/null; then
+    echo "Use a fresh FreeBSD guest without Antiword or LibreOffice." >&2
+    exit 1
+fi
 freebsd-version -u | grep '^15\.1-'
 rustc -Vv
 cargo test --locked --offline
