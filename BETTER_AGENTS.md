@@ -148,3 +148,5 @@ Run 49169628961 completed the Linux archive, native OpenBSD port and Windows Ser
 The additional structural test in `tests/data/stories.fodt` passed. The two public comparisons produced the same measurements after the DOS change. All 82 exact international comparisons, 164 searches and 40 command-line cases passed again.
 
 Run [49170053972](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49170053972) started no jobs. A condition meant for the jobs was also inserted among upload options. The corrected workflow places it only at job level and parses locally as six jobs. Check both installers and the Windows 11 guest.
+
+Run [49170127018](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49170127018) checks `3e0a544` on macOS, Windows Server 2025 and Windows 11. The separate FreeBSD job is [151257163783](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49169628961/job/151257163783).
