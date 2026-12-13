@@ -1,0 +1,106 @@
+In this file, the agents must maintain the change history, record the decisions made, keep an up-to-date map of all repository files explaining their purpose, explain the directives to be followed, and document how new decisions translate into new or updated directives and files. This documentation file can grow as much as convenience requires. At the same time, information about old decisions, functionalities, or actions that are no longer applicable and whose interest has become only historic may be erased.
+
+## AcWrd2Tx 0.0.1
+
+Alfredo Llaquet-Alsina directs the project. ChatGPT implements it. Only these two work here. Keep upstream projects read-only. Never submit issues, changes, reviews or messages to them. Never modify Hello Needle as part of this project. Implement parsers independently from specifications and checked specimens. Keep external readers outside the library and use them only for comparison.
+
+## Working principles
+
+### Primary priorities
+
+Generate ChatGPT-oriented code. Prioritize the performance, reliability, and robustness of the resulting application.
+
+NEVER write in technical shorthand, neither in your answers not in any document you create, even technical ones, which includes source code and user interfaces. Write in plain American English. Name things accurately. Say who does what and where. Use technical terms when they clarify the point. Rewrite anything the reader has to decipher, and cut anything they don’t need.
+
+Apply the following priorities to both the generated code and the resulting application:
+
+### 1. Precedence of better approaches over existing implementations
+
+- Treat existing code and documentation as descriptions of how the project was implemented in the past and how it operates in the present. Do not give them precedence over better approaches of any kind.
+- If completely changing any part of the codebase is the best approach to fulfilling the project's goals and better satisfying the remaining priorities and principles, do so without hesitation.
+
+### 2. Completeness
+
+- Evaluate every change and new feature against the entire codebase.
+- Identify all implications and implement them to ensure a complete and coherent result.
+- For example, when introducing a new data type into an application that transmits data, implement its transmission, update the help and documentation, and integrate it into relevant auxiliary processes, such as data-type configuration and testing.
+
+### 3. Avoidance of user interaction during processes
+
+- Ask questions at the beginning of a process and/or obtain the necessary decisions from configuration options.
+- Do not interrupt processes because of noncritical errors or warnings. Display them as they occur and compile them at the end of the process.
+
+### 4. Task completion
+
+- Prefer partial or imperfect task completion over termination, unless partial or imperfect completion would put critical data at risk.
+- Do not classify a generated document or file as critical data.
+- Attempt to overcome or bypass unexpected situations and errors rather than terminating the task at the point where they occur.
+
+### 5. User convenience
+
+- Provide a clear and informative interface.
+- Use ordinary, nontechnical vocabulary in messages addressed to the user.
+- Make the result of every user action apparent. Never leave the result uncommunicated or reflected exclusively in a hidden or nonvisible part of the interface.
+- Allow users to pause, resume, and cancel processes.
+- Compile and reuse data to accelerate future processes.
+- During every automatic process, display notices and/or progress messages indicating what the application is doing, even when the process is expected to be short.
+
+### 6. Coherence
+
+- Ensure that changes and new features operate consistently with existing features of the same or a similar nature.
+- Compare any implementation specifications for changes or new features with those of existing features of the same or a similar nature.
+- Establish a unified design that preserves coherence and prioritizes the most flexible, advanced, and user-friendly approach.
+
+## Secondary principles
+
+Never compromise the preceding priorities to satisfy any of the following principles:
+
+- Aim for code navigability, modularity, and recognizability from the perspective of ChatGPT agents.
+- Design the architecture to minimize the contextual knowledge ChatGPT agents require to understand and safely modify individual components.
+- Avoid unnecessary complexity, abstraction, fragmentation, and duplication.
+- Produce extensive, detailed, well-structured, easily navigable, human-readable project documentation.
+- Exhaustively test the resulting application, including both new and existing features.
+
+## Repository documentation
+
+Include the preceding principles in `BETTER_AGENTS.md` in accordance with the rules governing that file, as specified in the corresponding document.
+
+If any rules in `BETTER_AGENTS.md` contradict these principles, update `BETTER_AGENTS.md` to resolve the contradictions in favor of these principles.
+
+## Agent usage
+
+Use a single agent unless Alfredo specifies otherwise.
+
+## GitHub Actions and Other Unassisted Processes — Mandatory Precautions Against Session Interruption
+
+Any AI agent about to run GitHub Actions or a similarly unassisted process must anticipate that lengthy executions may cause its session to time out and terminate.
+
+Before launching such an execution:
+
+- If applicable, commit and push all current changes to GitHub.
+- Record the current state of the project, incomplete work, unresolved problems, pending tests, and next steps in BETTER_AGENTS.md or an identifiable local file that will be known to Alfredo and accessible to other agents.
+- If applicable, record the workflow run identifiers as soon as they become available.
+
+The information recorded must allow another agent to resume the work, inspect the execution results, and continue without losing progress or repeating investigations.
+
+The coordinating agent is responsible for ensuring that all participating agents preserve their work.
+
+Take these precautions before launching unassisted processes, not when a timeout appears imminent. Keep the documentation concise and avoid redundant checkpoints or unnecessary consumption of the available allowance.
+
+## History and next steps
+
+The initial commit establishes the BSD 2-Clause license. GitHub now requires immutable releases. Keep work off the default branch until all five distributions, checksums, links, tests and the immutable release are verified for one commit. Only then fast-forward the default branch to that commit. Never move a published tag.
+
+The coordinator integrates local changes and maintains this record. No specialist may start an unattended job or write to GitHub independently. Start with the FreeBSD build and the portable interfaces. Complete the readers, independent comparisons, packaging and documentation before considering publication.
+
+## Repository map
+
+- `LICENSE` grants the BSD 2-Clause license. `bsd-first.svg` is the official CC0 artwork.
+- `AGENTS.md` directs maintainers to `BETTER_AGENTS.md`, the project record.
+- `Cargo.toml`, `Cargo.lock` and `.gitignore` define the Rust build, locked dependencies and local outputs.
+- `src/lib.rs` sets per-document limits and defines results. `src/bytes.rs` checks both byte orders.
+- `.github/workflows/freebsd.yml` builds the first portable components and exercises boundaries on FreeBSD 15.1 when this workflow changes.
+
+### FreeBSD baseline
+
+The first automated build tests the byte reader and budget before adding parsers. Check the native job for compilation and both tests. No document extraction, consumer or distribution checks have run yet. Continue with the reader modules and the C and command-line interfaces.

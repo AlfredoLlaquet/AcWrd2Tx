@@ -1,0 +1,29 @@
+name: FreeBSD first
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['.github/workflows/freebsd.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile the library and run the first tests on FreeBSD 15.1
+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915
+        with:
+          release: '15.1'
+          cpu: 3
+          mem: 6144
+          prepare: pkg install -y rust
+          run: |
+            set -eu
+            uname -a
+            rustc -Vv
+            cargo test --offline --locked
+            cargo build --release --offline --locked
+            file target/release/libacwrd2tx.*
