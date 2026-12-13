@@ -2,12 +2,17 @@
 use crate::{Error, Result};
 
 pub fn range(data: &[u8], start: usize, len: usize) -> Result<&[u8]> {
-    data.get(start..).and_then(|tail| tail.get(..len))
-        .ok_or(Error::Malformed("A document record extends beyond its stream."))
+    data.get(start..)
+        .and_then(|tail| tail.get(..len))
+        .ok_or(Error::Malformed(
+            "A document record extends beyond its stream.",
+        ))
 }
 
 fn number<const N: usize>(data: &[u8], start: usize) -> Result<[u8; N]> {
-    range(data, start, N)?.try_into().map_err(|_| Error::Internal)
+    range(data, start, N)?
+        .try_into()
+        .map_err(|_| Error::Internal)
 }
 
 pub fn u16le(data: &[u8], offset: usize) -> Result<u16> {

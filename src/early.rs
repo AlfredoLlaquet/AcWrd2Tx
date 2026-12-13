@@ -1,0 +1,327 @@
+//! Word files from before the compound-file era. See docs/early.md for the
+//! observed layouts, the limits on identification and the source of each rule.
+use crate::bytes::{range, u16be, u16le, u32be, u32le};
+use crate::text::Text;
+use crate::{Budget, Document, Error, Format, Result};
+use std::borrow::Cow;
+
+#[cfg(test)]
+mod tests;
+
+const BAD_RANGE: Error = Error::Malformed("The text offsets and story lengths disagree.");
+const BAD_PIECES: Error = Error::Malformed("The fast-save piece table is inconsistent.");
+const UNKNOWN_ENCODING: Error = Error::Unsupported(
+    "The document uses a character encoding that AcWrd2Tx cannot identify reliably.",
+);
+
+pub(crate) fn parse(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    budget.charge(data.len().min(384))?;
+    match data {
+        [0x9b | 0xdb, 0xa5, ..] => windows(data, budget),
+        [0x9c, 0xa5, ..] => Err(Error::Unsupported(
+            "This may be Word for OS/2. AcWrd2Tx cannot verify that format.",
+        )),
+        [0x31 | 0x32, 0xbe, ..] => dos(data, budget),
+        [0xfe, 0x32 | 0x34 | 0x37, ..] => macintosh(data, budget),
+        [0, 1..=63, ..] if data.get(65..73) == Some(b"WDBNMSWD") => {
+            macintosh(mac_binary_data_fork(data)?, budget)
+        }
+        [0, 5, 0x16, 7, ..] => Err(Error::Unsupported(
+            "This AppleDouble header contains no document. Open its companion data file.",
+        )),
+        _ => Err(Error::Unknown),
+    }
+}
+
+// Word for Windows keeps the macro and annotation stories after the printable
+// ones. Account for all their bytes before discarding them.
+fn windows(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    let directory = match (u16le(data, 0)?, u16le(data, 2)?) {
+        (0xa59b, 33) => 0x112,
+        (0xa5db, 45) => 0x11e,
+        _ => {
+            return Err(Error::Unsupported(
+                "This early Word for Windows version is unverified.",
+            ))
+        }
+    };
+    let flags = u16le(data, 10)?;
+    if flags & 0x100 != 0 {
+        return Err(Error::Encrypted);
+    }
+    if flags & 2 != 0 || u16le(data, 8)? != 0 {
+        return Err(Error::Unsupported("Word glossary chains are unsupported."));
+    }
+    if flags & 4 != 0 || u16le(data, directory + 4)? != 0 {
+        return Err(Error::Unsupported(
+            "This early Word for Windows document uses an unverified fast-save layout.",
+        ));
+    }
+    if u32le(data, 18)? != 0 || u32le(data, 24)? != 384 {
+        return Err(Error::Unsupported(
+            "This early Word for Windows header is unfamiliar.",
+        ));
+    }
+    let end = u32le(data, 28)? as usize;
+    let file_length = u32le(data, 32)? as usize;
+    if end > file_length || file_length > data.len() {
+        return Err(BAD_RANGE);
+    }
+    let mut lengths = [0; 5];
+    for (index, length) in lengths.iter_mut().enumerate() {
+        *length = u32le(data, 52 + 4 * index)? as usize;
+    }
+    let stories = data.get(384..end).ok_or(BAD_RANGE)?;
+    let language = u16le(data, 6)?;
+    let mut text = Text::new(Format::Windows);
+    text.warn(
+        "Early Word for Windows support is experimental. Hidden text and tracked deletions may appear.",
+    );
+    let encoding = match crate::word6::windows_code_page(language) {
+        Some(page) => {
+            text.warn("The document language suggests the encoding. Individual fonts may differ.");
+            page
+        }
+        None => {
+            require_ascii(stories, budget)?;
+            text.warn("The document language is uncertain. All text bytes are in the ASCII range.");
+            1252
+        }
+    };
+    read_stories(stories, &lengths, b"\r\n", encoding, text, budget)
+}
+
+// A Word for DOS file shares its prefix with Microsoft Write and some
+// printer files. Require positive evidence for the DOS Word layout.
+fn dos(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    let header = range(data, 0, 128)?;
+    let style = range(header, 30, 66)?;
+    let style_length = style.iter().position(|&b| b == 0).unwrap_or(style.len());
+    let name = &style[..style_length];
+    if !header.starts_with(b"\x31\xbe\0\0\0\xab\0\0\0\0\0\0\0\0")
+        || u16le(header, 96)? != 0
+        || name.len() <= 4
+        || name.len() == style.len()
+        || !name[name.len() - 4..].eq_ignore_ascii_case(b".sty")
+        || !name.iter().all(|&b| (32..=126).contains(&b))
+        || style[style_length..].iter().any(|&b| b != 0)
+    {
+        return Err(Error::Unsupported(
+            "The header does not reliably distinguish Word for DOS from Write or another file type.",
+        ));
+    }
+    if !matches!(header[116], 0 | 5) || header[117] & 2 != 0 {
+        return Err(Error::Unsupported(
+            "This Word for DOS version or autosave layout is unverified.",
+        ));
+    }
+    let end = u32le(header, 14)? as usize;
+    let paragraphs = usize::from(u16le(header, 18)?) * 128;
+    let notes = usize::from(u16le(header, 20)?) * 128;
+    if end > paragraphs || paragraphs > notes || notes > data.len() {
+        return Err(BAD_RANGE);
+    }
+    let body = data.get(128..end).ok_or(BAD_RANGE)?;
+    if !body.is_empty() && !body.ends_with(b"\r\n") && !body.ends_with(b"\r\n\x0c") {
+        return Err(BAD_RANGE);
+    }
+    let mut text = Text::new(Format::Dos);
+    text.warn(
+        "Word for DOS support is experimental. Printer symbols, hidden text and note placement may differ.",
+    );
+    let encoding = match u16le(header, 126)? {
+        0 => {
+            require_ascii(body, budget)?;
+            text.warn("No DOS code page is recorded. All text bytes are in the ASCII range.");
+            437
+        }
+        page @ (437 | 737 | 775 | 850 | 852 | 855 | 857 | 860..=866 | 869 | 874) => page,
+        _ => return Err(UNKNOWN_ENCODING),
+    };
+    text.legacy(body, encoding, budget)?;
+    text.finish(budget)
+}
+
+fn require_ascii(bytes: &[u8], budget: &mut Budget<'_>) -> Result<()> {
+    for chunk in bytes.chunks(4096) {
+        budget.charge(chunk.len())?;
+        if !chunk.is_ascii() {
+            return Err(UNKNOWN_ENCODING);
+        }
+    }
+    Ok(())
+}
+
+// The first 128 bytes are the wrapper, not part of any Word offset. Only
+// use the declared data fork. The resource fork may contain unrelated data.
+fn mac_binary_data_fork(data: &[u8]) -> Result<&[u8]> {
+    let header = range(data, 0, 128)?;
+    if header[74] != 0 || header[82] != 0 {
+        return Err(Error::Malformed(
+            "This MacBinary header has invalid reserved bytes.",
+        ));
+    }
+    if matches!(header[122], 129 | 130) && u16be(header, 120)? != 0 {
+        return Err(Error::Unsupported(
+            "MacBinary secondary headers are unsupported.",
+        ));
+    }
+    range(data, 128, u32be(header, 83)? as usize)
+}
+
+fn macintosh(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    let (begin, end, counts, directory, complex) = match (u16be(data, 0)?, u16be(data, 2)?) {
+        (0xfe32, 0) if u16be(data, 4)? == 0xab00 => return macintosh_one(data, budget),
+        (0xfe34, 0) => (0x78, 0x0e, 0x7c, 0x72, u16be(data, 10)? & 1 != 0),
+        (0xfe37, 28 | 35) => (0x14, 0x18, 0x24, 0xac, u16be(data, 10)? & 0x2000 != 0),
+        _ => {
+            return Err(Error::Unsupported(
+                "This Macintosh file does not use a verified Word document layout.",
+            ))
+        }
+    };
+    let start = u32be(data, begin)? as usize;
+    let end = u32be(data, end)? as usize;
+    if start != 256 || end < start || end > data.len() {
+        return Err(BAD_RANGE);
+    }
+    let mut lengths = [0; 3];
+    for (index, length) in lengths.iter_mut().enumerate() {
+        *length = u32be(data, counts + 4 * index)? as usize;
+    }
+    let size = usize::from(u16be(data, directory + 4)?);
+    let stories = match (complex, size) {
+        (false, 0) => Cow::Borrowed(data.get(start..end).ok_or(BAD_RANGE)?),
+        (true, 0) | (false, _) => return Err(BAD_PIECES),
+        (true, _) => {
+            let at = u32be(data, directory)? as usize;
+            if at < end {
+                return Err(BAD_PIECES);
+            }
+            let table = range(data, at, size)?;
+            Cow::Owned(mac_pieces(&data[..at], table, budget)?)
+        }
+    };
+    let mut text = Text::new(Format::Mac);
+    text.warn(
+        "Classic Macintosh Word support is experimental. AcWrd2Tx assumes Mac Roman and may include hidden text.",
+    );
+    read_stories(&stories, &lengths, b"\r", 10000, text, budget)
+}
+
+// The earliest observed layout has no story directory. Verify the text
+// range independently with the character formatting pages. Do not repair
+// line endings or shift offsets in files damaged during transfer.
+fn macintosh_one(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    let end = u32be(data, 14)? as usize;
+    let paragraphs = usize::from(u16be(data, 18)?) * 128;
+    let size = usize::from(u16be(data, 28)?) * 128;
+    if end <= 128 || end > paragraphs || paragraphs >= size || size != data.len() {
+        return Err(BAD_RANGE);
+    }
+    let formatting = data
+        .get(end.div_ceil(128) * 128..paragraphs)
+        .ok_or(BAD_RANGE)?;
+    let mut position = 128;
+    for page in formatting.chunks_exact(128) {
+        budget.charge(128)?;
+        let count = usize::from(page[127]);
+        if !(1..=20).contains(&count) || u32be(page, 0)? as usize != position {
+            return Err(BAD_RANGE);
+        }
+        for index in 0..count {
+            let limit = u32be(page, 4 + 6 * index)? as usize;
+            if limit <= position || limit > end {
+                return Err(BAD_RANGE);
+            }
+            position = limit;
+        }
+    }
+    let body = data.get(128..end).ok_or(BAD_RANGE)?;
+    if position != end || !body.ends_with(b"\r") {
+        return Err(BAD_RANGE);
+    }
+    let mut text = Text::new(Format::Mac);
+    text.warn(
+        "This resembles a Word 1 document for Macintosh. AcWrd2Tx assumes Mac Roman and reads notes in storage order.",
+    );
+    text.legacy(body, 10000, budget)?;
+    text.finish(budget)
+}
+
+// Skip property records, then use the character positions to determine how
+// many bytes of each piece still belong to the document. Reading the old
+// contiguous area in a fast save could disclose text the writer removed.
+fn mac_pieces(data: &[u8], mut table: &[u8], budget: &mut Budget<'_>) -> Result<Vec<u8>> {
+    budget.charge(table.len())?;
+    while table.first() == Some(&1) {
+        let size = usize::from(u16be(table, 1)?);
+        table = table.get(3 + size..).ok_or(BAD_PIECES)?;
+    }
+    if table.first() != Some(&2) || usize::from(u16be(table, 1)?) + 3 != table.len() {
+        return Err(BAD_PIECES);
+    }
+    let records = table.get(3..).ok_or(BAD_PIECES)?;
+    if records.len() < 16 || (records.len() - 4) % 12 != 0 || u32be(records, 0)? != 0 {
+        return Err(BAD_PIECES);
+    }
+    // A 16-bit table length bounds every index into the two arrays.
+    let count = (records.len() - 4) / 12;
+    let length = u32be(records, 4 * count)? as usize;
+    if length > data.len() {
+        return Err(BAD_PIECES);
+    }
+    budget.allocate(length)?;
+    let mut logical = Vec::new();
+    logical
+        .try_reserve_exact(length)
+        .map_err(|_| Error::Limit("There is not enough memory to assemble the text."))?;
+    let descriptors = (count + 1) * 4;
+    for index in 0..count {
+        let next = u32be(records, (index + 1) * 4)? as usize;
+        let offset = u32be(records, descriptors + index * 8 + 2)? as usize;
+        if offset < 256 || next <= logical.len() || next > length {
+            return Err(BAD_PIECES);
+        }
+        let piece = range(data, offset, next - logical.len())?;
+        for chunk in piece.chunks(4096) {
+            budget.charge(chunk.len())?;
+            logical.extend_from_slice(chunk);
+        }
+    }
+    Ok(logical)
+}
+
+fn read_stories(
+    bytes: &[u8],
+    lengths: &[usize],
+    terminator: &[u8],
+    encoding: u16,
+    mut text: Text,
+    budget: &mut Budget<'_>,
+) -> Result<Document> {
+    let mut remaining = bytes;
+    for (index, &size) in lengths.iter().enumerate() {
+        if size == 0 {
+            continue;
+        }
+        let story = remaining.get(..size).ok_or(BAD_RANGE)?;
+        remaining = &remaining[size..];
+        if index >= 3 {
+            continue;
+        }
+        if !story.ends_with(terminator) {
+            return Err(BAD_RANGE);
+        }
+        if index != 0 {
+            text.boundary(budget)?;
+        }
+        text.legacy(story, encoding, budget)?;
+    }
+    // Secondary stories add one final paragraph mark outside their counts.
+    // It carries no text, and printing it would add a spurious blank line.
+    if !remaining.is_empty() && (remaining != terminator || lengths[1..].iter().all(|&n| n == 0)) {
+        return Err(BAD_RANGE);
+    }
+    text.finish(budget)
+}

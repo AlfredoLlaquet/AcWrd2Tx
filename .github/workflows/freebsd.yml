@@ -13,17 +13,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Compile the library and run the first tests on FreeBSD 15.1
+      - name: Build and verify the installed FreeBSD 15.1 package
         uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915
         with:
           release: '15.1'
           cpu: 3
           mem: 6144
-          prepare: pkg install -y rust
+          prepare: pkg install -y rust python3
           run: |
             set -eu
             uname -a
-            rustc -Vv
-            cargo test --offline --locked
-            cargo build --release --offline --locked
-            file target/release/libacwrd2tx.*
+            sh packaging/freebsd/build.sh
+            cargo clean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FreeBSD
+          path: dist/*.pkg
+          if-no-files-found: error

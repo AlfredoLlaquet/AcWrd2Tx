@@ -1,0 +1,76 @@
+id	language	script	needle	input
+ca	Catalan	Latin	col·lecció	L’àvia desa una col·lecció de brúixoles al calaix.
+es	Spanish	Latin	pingüino	¿Quién llevó al pingüino a la estación de Cádiz?
+gl	Galician	Latin	camiño	Aquela mañá choveu no camiño de volta.
+eu	Basque	Latin	ate	Liburutegiko ate urdina itxita dago.
+pt	Portuguese	Latin	coração	Três maçãs e um coração de papel.
+fr	French	Latin	cœur	Le cœur de l’horloge s’est arrêté à Noël.
+de	German	Latin	Straße	Die Straße führt über drei Brücken.
+it	Italian	Latin	città	Dall’altra parte della città c’è un caffè.
+nl	Dutch	Latin	ideeën	Twee ideeën voor één kleine fiets.
+da	Danish	Latin	rød	En rød båd på en blå sø.
+no	Norwegian	Latin	snø	Det ligger snø på den grønne døra.
+sv	Swedish	Latin	öar	Sju små öar nära en sjö.
+fi	Finnish	Latin	yöllä	Pöllö lentää yöllä järven yli.
+is	Icelandic	Latin	Þrír	Þrír fuglar fljúga yfir fjörðinn.
+ga	Irish	Latin	leabharlann	Tá an leabharlann dúnta inniu.
+cy	Welsh	Latin	dŵr	Mae’r dŵr yn oer heddiw.
+pl	Polish	Latin	łódź	Żółta łódź płynie przez mgłę.
+cs	Czech	Latin	kůň	Černý kůň běží přes louku.
+sk	Slovak	Latin	kôň	Hnedý kôň stojí pri rieke.
+hu	Hungarian	Latin	gyűrű	Egy ezüstgyűrű a zöld fűben.
+ro	Romanian	Latin	ceștile	Unde sunt ceștile și lingurițele?
+hr	Croatian	Latin	čaj	Želim vrući čaj s limunom.
+sl	Slovenian	Latin	maček	Črn maček spi na strehi.
+sq	Albanian	Latin	çelësi	Ku është çelësi i shtëpisë?
+et	Estonian	Latin	Õues	Õues sajab täna lund.
+lv	Latvian	Latin	kaķis	Mazais kaķis guļ pie loga.
+lt	Lithuanian	Latin	žąsys	Šešios žąsys plaukia į krantą.
+tr	Turkish	Latin	İçinde	İçinde çiçek olan küçük bir kutu.
+vi	Vietnamese	Latin	đường	Con đường nhỏ dẫn đến thư viện.
+id	Indonesian	Latin	Kunci	Kunci berada di bawah buku.
+ms	Malay	Latin	pintu	Kucing itu tidur di tepi pintu.
+tl	Tagalog	Latin	bintana	May ibon sa may bintana.
+sw	Swahili	Latin	maktaba	Leo maktaba imefungwa.
+af	Afrikaans	Latin	sê	Die voël sê môre is dit somer.
+yo	Yoruba	Latin	ìwé	Mo fẹ́ ka ìwé yìí.
+ru	Russian	Cyrillic	ёжик	Маленький ёжик нашёл ключ.
+uk	Ukrainian	Cyrillic	Їжак	Їжак знайшов ґудзик біля річки.
+be	Belarusian	Cyrillic	лесе	У лесе расце маленькі дуб.
+bg	Bulgarian	Cyrillic	ъгъла	В ъгъла има жълта кутия.
+mk	Macedonian	Cyrillic	куќа	Сината куќа е до реката.
+sr-Cyrl	Serbian	Cyrillic	Љубичаста	Љубичаста књига је на столу.
+sr-Latn	Serbian	Latin	knjiga	Ljubičasta knjiga je na stolu.
+kk	Kazakh	Cyrillic	үстел	Қызыл кітап үстелдің үстінде.
+el	Greek	Greek	κλειδί	Πού είναι το κλειδί; ἄνθρωπος.
+hy	Armenian	Armenian	սեղանի	Գիրքը սեղանի վրա է։
+ka	Georgian	Georgian	წიგნი	წითელი წიგნი მაგიდაზეა.
+ar	Arabic	Arabic	الساعة	في الساعة ١٢:٣٠، وصل القطار A-17.
+he	Hebrew	Hebrew	הרכבת	הרכבת A-17 הגיעה בשעה 12:30.
+fa	Persian	Arabic	می‌رود	قطار B-4 ساعت ۱۲ به تهران می‌رود.
+ur	Urdu	Arabic	کتاب	اس کتاب کے ۲۳ صفحات ہیں۔ V2
+yi	Yiddish	Hebrew	בוך	דאָס בוך ליגט אויפֿן טיש. 27-A
+zh-Hans	Chinese	Simplified Han	图书馆	小猫在图书馆门口等朋友。
+zh-Hant	Chinese	Traditional Han	圖書館	小貓在圖書館門口等朋友。
+ja	Japanese	Han, Hiragana and Katakana	カバン	青いカバンの中に鍵があります。
+ko	Korean	Hangul and Han	기차	서울행 기차와 漢字 표지판.
+hi	Hindi	Devanagari	किताब	नीली किताब मेज़ पर है।
+bn	Bengali	Bengali	বইটি	নীল বইটি টেবিলে আছে।
+pa-Guru	Punjabi	Gurmukhi	ਕਿਤਾਬ	ਨੀਲੀ ਕਿਤਾਬ ਮੇਜ਼ ਉੱਤੇ ਹੈ।
+pa-Arab	Punjabi	Arabic	کتاب	نیلی کتاب میز اُتے اے۔
+gu	Gujarati	Gujarati	પુસ્તક	વાદળી પુસ્તક ટેબલ પર છે.
+mr	Marathi	Devanagari	पुस्तक	निळे पुस्तक टेबलावर आहे.
+ta	Tamil	Tamil	புத்தகம்	நீலப் புத்தகம் மேசையில் உள்ளது.
+te	Telugu	Telugu	పుస్తకం	నీలి పుస్తకం బల్ల మీద ఉంది.
+kn	Kannada	Kannada	ಪುಸ್ತಕ	ನೀಲಿ ಪುಸ್ತಕ ಮೇಜಿನ ಮೇಲಿದೆ.
+ml	Malayalam	Malayalam	പുസ്തകം	നീല പുസ്തകം മേശപ്പുറത്തുണ്ട്.
+ne	Nepali	Devanagari	किताब	नीलो किताब टेबलमा छ।
+si	Sinhala	Sinhala	පොත	නිල් පොත මේසය මත ඇත.
+th	Thai	Thai	หนังสือ	หนังสือสีน้ำเงินอยู่บนโต๊ะ
+lo	Lao	Lao	ປຶ້ມ	ປຶ້ມສີຟ້າຢູ່ເທິງໂຕະ
+km	Khmer	Khmer	សៀវភៅ	សៀវភៅពណ៌ខៀវនៅលើតុ។
+my	Burmese	Myanmar	စာအုပ်	အပြာရောင်စာအုပ်က စားပွဲပေါ်မှာ ရှိတယ်။
+am	Amharic	Ethiopic	መጽሐፍ	ሰማያዊው መጽሐፍ ጠረጴዛው ላይ ነው።
+bo	Tibetan	Tibetan	དཔེ་ཆ	དཔེ་ཆ་སྔོན་པོ།
+mn	Mongolian	Cyrillic	ном	Цэнхэр ном ширээн дээр байна.
+en	English	Latin	ﬂight	The clock missed its ﬂight — twice. 🕰
