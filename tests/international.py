@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 DATA = Path(__file__).parent / "data"
@@ -151,15 +152,59 @@ def measure(folder, rows, cli, search):
         raise SystemExit(1)
 
 
+def check_stories(folder, cli, reuse):
+    """Check named document regions independently of Writer's paragraph padding."""
+    binary = folder / "doc"
+    reference = folder / "reference"
+    document = binary / "stories.doc"
+    if not reuse:
+        binary.mkdir(parents=True)
+        reference.mkdir()
+        writer(folder, [DATA.resolve() / "stories.fodt"], binary, "doc:MS Word 97")
+        writer(folder, [document], reference, "fodt")
+    # Verify that the independent writer can still find the intended features
+    # after exporting and reopening the binary. Skip no missing feature silently.
+    root = ElementTree.parse(reference / "stories.fodt")
+    expected = [
+        ("a", "over here"), ("annotation", "Annotation not copied"),
+        ("table-cell", "North"), ("table-cell", "South"),
+        ("note-body", "Bottom of page"), ("header", "Header — sky"),
+        ("footer", "Footer — grass"), ("note-body", "End of document"),
+        ("text-box", "In the box"),
+    ]
+    for tag, phrase in expected:
+        if not any(phrase in "".join(e.itertext()) for e in root.findall(".//{*}" + tag)):
+            raise ValueError(f"Writer could not recover the expected {tag} from its export.")
+    recovered = offline([cli, document], 5)
+    body = recovered.stdout.decode("utf-8")
+    ordered = [
+        "Key and lock.", "Look over here.", "North\tSouth\t", "Closing\nline",
+        "Bottom of page", "Header — sky", "Footer — grass", "End of document", "In the box",
+    ]
+    position = 0
+    for phrase in ordered:
+        if body.count(phrase) != 1 or body.find(phrase, position) < 0:
+            raise ValueError("A document region is missing, duplicated or out of order.")
+        position = body.index(phrase, position) + len(phrase)
+    if recovered.returncode or "example.invalid" in body or "Annotation not copied" in body:
+        raise ValueError("Unexpected status, field instruction or annotation in extracted text.")
+    print("All nine passages appeared once in order. The link target and comment were absent.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="New folder for generated files and results")
-    parser.add_argument("--tatoeba", type=Path, help="Use CC0 exports from this directory instead of the original cases")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stories", action="store_true", help="Check secondary text and table structure instead")
+    mode.add_argument("--tatoeba", type=Path, help="Use CC0 exports from this directory instead of the original cases")
     parser.add_argument("--reuse", action="store_true", help="Retest the original exports")
     parser.add_argument("--cli", type=Path, default=Path("target/release/acwrd2tx"))
     parser.add_argument("--search", type=Path, default=Path("target/release/search"))
     args = parser.parse_args()
     folder = args.folder.resolve()
+    if args.stories:
+        check_stories(folder, args.cli.resolve(), args.reuse)
+        raise SystemExit(0)
     rows = list(external_cases(args.tatoeba) if args.tatoeba else cases())
     if not args.reuse:
         generate(folder, rows)

@@ -16,6 +16,7 @@ permissions:
 jobs:
   freebsd:
     name: FreeBSD
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -41,12 +42,14 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: FreeBSD
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.pkg
           if-no-files-found: error
           retention-days: 7
 
   openbsd:
     name: OpenBSD
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -70,12 +73,14 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: OpenBSD
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.tgz
           if-no-files-found: error
           retention-days: 7
 
   linux:
     name: Linux
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -88,6 +93,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: Linux
+    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.tar.gz
           if-no-files-found: error
           retention-days: 7
@@ -127,3 +133,20 @@ jobs:
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 7
+
+  desktop:
+    name: Windows 11 desktop
+    needs: windows
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: Windows
+          path: dist
+      - name: Install and exercise the x64 program on Windows 11
+        shell: pwsh
+        run: ./packaging/windows/desktop.ps1

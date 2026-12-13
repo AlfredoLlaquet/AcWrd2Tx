@@ -9,8 +9,9 @@ cargo test --offline --locked
 cargo build --offline --locked --release
 work=$(mktemp -d)
 mount="$work/volume"
+attached=no
 cleanup() {
-    if mount | grep -Fq " on $mount "; then hdiutil detach "$mount"; fi
+    if [ "$attached" = yes ]; then hdiutil detach "$mount" || return 1; fi
     rm -rf "$work"
 }
 trap cleanup EXIT
@@ -23,6 +24,9 @@ hdiutil create -quiet -volname 'AcWrd2Tx 0.0.1' -srcfolder "$work/image" \
     -format UDZO -fs HFS+ "dist/$name.dmg"
 hdiutil verify "dist/$name.dmg"
 hdiutil attach -nobrowse -readonly -mountpoint "$mount" "dist/$name.dmg"
+attached=yes
 sudo installer -pkg "$mount/$name.pkg" -target /
 pkgutil --pkg-info org.thecrumbs.acwrd2tx
 sh tests/installed.sh /usr/local
+hdiutil detach "$mount"
+attached=no

@@ -24,11 +24,15 @@ The [project sentences](../tests/data/languages.tsv) represent 72 named language
 | Bengali, Gurmukhi, Gujarati, Tamil, Telugu, Kannada, Malayalam and Sinhala | 1/1 each |
 | Thai, Lao, Khmer, Myanmar, Ethiopic and Tibetan | 1/1 each |
 
-The two longer mixed cases tested text that crossed paragraph and script boundaries. They included Arabic and Hebrew alongside Latin letters, digits and punctuation, a search string spanning a tab, a nonbreaking space, direction marks and a zero-width non-joiner. The tests distinguish a precomposed accented letter from a letter followed by a combining mark. They also cover characters represented by UTF-16 surrogate pairs. The reader preserved the stored logical order. We did not test page composition, vertical layout or conversion from legacy visual order.
+The two mixed cases tested text that crossed paragraph and script boundaries. They included Arabic and Hebrew alongside Latin letters, digits and punctuation, a search string spanning a tab, a nonbreaking space, direction marks and a zero-width non-joiner. The tests distinguish a precomposed accented letter from a letter followed by a combining mark. They also cover characters represented by UTF-16 surrogate pairs. The reader preserved the stored logical order. We did not test page composition, vertical layout or conversion from legacy visual order.
 
 The [test program](../tests/international.py) prepared flat OpenDocument XML and a separate UTF-8 text file before opening Writer. Each paragraph contributed one line feed, including the last paragraph. A tab contributed one tab character. We did not trim, case-fold, normalize or substitute characters. We compared the entire result both with Writer's own readback and with the original. The original, independent of both programs, determined the expected bytes. Writer's readback checked for changes during export and import.
 
 We used LibreOfficeDev 26.8.0.0.alpha0, build `2c87e51eeaa2b413ff4ae097b2705eea1995d8e5`, on Debian 13 for x86-64 with the C.UTF-8 locale and default fonts. Writer calls the export filter “MS Word 97”. The [header probe](../corpus/identify.py) identified **the Word 2002 binary revision in all 82 exports**. These are modern Unicode exports. We did not have historical localized Word installations. Evidence about older encodings comes from [mapping checks](encodings.md), [earlier compound files](word6.md) and [flat formats](early.md).
+
+### A separate test of secondary text
+
+Writer exported one more [project document](../tests/data/stories.fodt) with two table cells, a hyperlink, a comment, two kinds of note, a header, a footer and a text box. We reopened the binary in Writer and checked the corresponding XML elements to establish which features survived export. AcWrd2Tx returned all nine expected passages once, in the specified order. Tabs separated the table cells and a line feed preserved a manual break. The hyperlink label appeared, while its destination and the comment did not. We made no exact claim about padding between these regions. This structural test is separate from the 82 byte comparisons.
 
 ### Reproduce the controlled checks
 
@@ -39,6 +43,7 @@ cargo build --release --locked --offline
 c++ -std=c++17 -Iinclude examples/search.cpp -Ltarget/release -lacwrd2tx \
     -Wl,-rpath,"$PWD/target/release" -o target/release/search
 python3 tests/international.py ../controlled/writer
+python3 tests/international.py ../controlled/regions --stories
 ```
 
 For the independent texts we used the December 12, 2026 [Tatoeba CC0 exports](https://downloads.tatoeba.org/exports/per_language/). The [selection table](../tests/data/tatoeba.tsv) records the original compressed hashes, sentence identifiers in order and the SHA-256 digest of each expected UTF-8 passage. The selection includes two Arabic, five Catalan, 23 Hebrew, two Japanese and 37 Spanish sentences. Each sentence occupies one paragraph. The source archives change over time, so the script verifies the selected text separately and stops if a sentence disappears or changes.
@@ -55,7 +60,7 @@ done
 python3 tests/international.py ../controlled/tatoeba-writer --tatoeba ../controlled/external
 ```
 
-Each run leaves the originals, binary files, reference output, Writer version and `results.tsv` in the selected directory. The table gives per-document hashes, lengths, language, script, exit code and comparison results. To test a different library build against the same exports, repeat the corresponding Python command with `--reuse`. The program checks the earlier binary hashes before testing. Regenerating a document can change metadata even if the text is identical.
+Each byte comparison leaves the originals, binary files, reference output, Writer version and `results.tsv` in the selected directory. The table gives per-document hashes, lengths, language, script, exit code and comparison results. To test a different library build against the same exports, repeat the corresponding Python command with `--reuse`. The program checks the earlier binary hashes before testing. Regenerating a document can change metadata even if the text is identical.
 
 ## Public documents and an independent reader
 

@@ -140,3 +140,9 @@ The initial reserved set at `7c2123e` returned text from 58 of 58 files. That re
 - `tests/limits.rs` exercises limits and concurrent calls. `tests/check_cli.py` checks bounded command-line processes. `docs/robustness.md` records the checks and limits of the evidence.
 
 Run [49169628961](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49169628961) tests `e4845c6`. Check the FreeBSD, OpenBSD, Ubuntu, macOS and Windows jobs individually. The additional controlled document in `tests/data/stories.fodt` is ready to include with the next changes. Its nine passages appeared once and in the expected order, without the field target or comment.
+
+### Installer tests
+
+Run 49169628961 completed the Linux archive, native OpenBSD port and Windows Server 2025 x64 installation checks. FreeBSD started with the new provider. The macOS 15.8.3 installer and both consumers worked. Cleanup then failed because the mount listing did not match the temporary directory path. Track successful attachment directly and detach explicitly before removing the directory. Test the Windows installer on Windows 11 Arm as well, using `packaging/windows/desktop.ps1` to run the same x64 binary through emulation. The next push checks just those installers while the FreeBSD job continues. Check both jobs and the Windows desktop result before building the full distribution set. No release or promotion yet.
+
+The additional structural test in `tests/data/stories.fodt` passed. The two public comparisons produced the same measurements after the DOS change. All 82 exact international comparisons, 164 searches and 40 command-line cases passed again.
