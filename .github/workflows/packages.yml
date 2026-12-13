@@ -16,7 +16,7 @@ permissions:
 jobs:
   freebsd:
     name: FreeBSD
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
+    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -42,14 +42,13 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: FreeBSD
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.pkg
           if-no-files-found: error
           retention-days: 7
 
   openbsd:
     name: OpenBSD
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
+    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -73,14 +72,13 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: OpenBSD
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.tgz
           if-no-files-found: error
           retention-days: 7
 
   linux:
     name: Linux
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
+    if: github.event.head_commit.message != 'Check the two installers and Windows 11'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -93,7 +91,6 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: Linux
-    if: github.event.head_commit.message != 'Verify the macOS and Windows installers'
           path: dist/*.tar.gz
           if-no-files-found: error
           retention-days: 7
