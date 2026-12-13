@@ -17,6 +17,30 @@ AcWrd2Tx reads an old Microsoft Word document and gives you its text. You can sa
 
 We built AcWrd2Tx to replace Antiword for one job, plain-text extraction. AcWrd2Tx has its own command line. It does not print documents or reproduce their appearance. The library needs no office suite. Hello Needle is an intended consumer and remains a separate project.
 
+## Contents
+
+- [What you can read](#what-you-can-read)
+- [Download version 0.0.1](#download-version-001)
+- [Install the reader](#install-the-reader)
+- [Recover a document](#recover-a-document)
+- [Build from source](#build-from-source)
+  - [FreeBSD](#freebsd)
+  - [OpenBSD](#openbsd)
+  - [Linux](#linux)
+  - [macOS](#macos)
+  - [Compile on BSD, Linux or macOS](#compile-on-bsd-linux-or-macos)
+  - [Windows 10 and 11](#windows-10-and-11)
+- [About the Author](#about-the-author)
+- [Nerd Section](#nerd-section)
+  - [How the library works](#how-the-library-works)
+  - [How we tested version 0.0.1](#how-we-tested-version-001)
+    - [Historical evidence](#historical-evidence)
+    - [Which documents we tried](#which-documents-we-tried)
+    - [Languages, encodings and known originals](#languages-encodings-and-known-originals)
+    - [Where readers disagree](#where-readers-disagree)
+    - [Damaged inputs and interrupted work](#damaged-inputs-and-interrupted-work)
+    - [BSD first and the installed libraries](#bsd-first-and-the-installed-libraries)
+
 ## What you can read
 
 The best-tested reader handles the Word 97–2003 binary format. Experimental readers handle selected Word 6 and 95 documents and earlier Windows, DOS and Macintosh files. A template or backup can work if the underlying document uses a recognized format.
@@ -37,24 +61,24 @@ Each package includes the command, the shared and static libraries, the C header
 | macOS 15, Apple silicon | [Disk image with installer](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-macOS-15-arm64.dmg) | macOS 15.8.3 |
 | Windows 10 and 11, x64 | [Windows installer](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-Windows-10-11-x64.exe) | Windows Server 2025 x64 and Windows 11 on Arm using x64 emulation. Windows 10 remains untested. |
 
-Download [SHA256SUMS](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/SHA256SUMS) and open it as text. In the folder where you saved the package, calculate its SHA-256 checksum. Replace `FILENAME« with the exact name of the download. Use `sha256 -q FILENAME« on either BSD, `sha256sum FILENAME« on Linux, `shasum -a 256 FILENAME« on macOS or `Get-FileHash FILENAME -Algorithm SHA256« in Windows PowerShell. Compare all 64 characters with the entry for that filename. Capitalization makes no difference. Stop if the values differ.
+Download [SHA256SUMS](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/SHA256SUMS) and open it as text. In the folder where you saved the package, calculate its SHA-256 checksum. Replace `FILENAME` with the exact name of the download. Use `sha256 -q FILENAME` on either BSD, `sha256sum FILENAME` on Linux, `shasum -a 256 FILENAME` on macOS or `Get-FileHash FILENAME -Algorithm SHA256` in Windows PowerShell. Compare all 64 characters with the entry for that filename. Capitalization makes no difference. Stop if the values differ.
 
 ## Install the reader
 
-**FreeBSD.** Run the following command as root in the download directory. The package manager records the installed files under `/usr/local«.
+**FreeBSD.** Run the following command as root in the download directory. The package manager records the installed files under `/usr/local`.
 
 ```sh
 pkg add ./acwrd2tx-0.0.1-FreeBSD-15.1-amd64.pkg
 ```
 
-**OpenBSD.** We built this local package with the [OpenBSD ports system](https://github.com/AlfredoLlaquet/AcWrd2Tx/tree/v0.0.1/packaging/openbsd). OpenBSD did not sign the package. In a new folder containing only the verified download, restore the package name that the ports system assigned. Then install that copy under `/usr/local«.
+**OpenBSD.** We built this local package with the [OpenBSD ports system](https://github.com/AlfredoLlaquet/AcWrd2Tx/tree/v0.0.1/packaging/openbsd). OpenBSD did not sign the package. In a new folder containing only the verified download, restore the package name that the ports system assigned. Then install that copy under `/usr/local`.
 
 ```sh
 mv acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz acwrd2tx-0.0.1.tgz
 doas pkg_add -D unsigned ./acwrd2tx-0.0.1.tgz
 ```
 
-**Ubuntu.** The following commands install the complete archive for your account. Choose a new directory so you keep any previous installation. The last line adds the command to the search path for the current terminal session. The header goes in `include« and the two libraries in `lib« under the same directory.
+**Ubuntu.** The following commands install the complete archive for your account. Choose a new directory so you keep any previous installation. The last line adds the command to the search path for the current terminal session. The header goes in `include` and the two libraries in `lib` under the same directory.
 
 ```sh
 prefix="$HOME/.local/acwrd2tx-0.0.1"
@@ -63,13 +87,13 @@ mkdir "$prefix" && tar -xzf acwrd2tx-0.0.1-Ubuntu-24.04-x86_64.tar.gz --strip-co
 export PATH="$prefix/bin:$PATH"
 ```
 
-**macOS.** Open the disk image, then the package inside it. The installer places the command in `/usr/local/bin«, the libraries in `/usr/local/lib« and the header in `/usr/local/include«. Eject the disk image after installation. The installer has no publisher signature or Apple notarization. If your system declines the installer, you can build from source.
+**macOS.** Open the disk image, then the package inside it. The installer places the command in `/usr/local/bin`, the libraries in `/usr/local/lib` and the header in `/usr/local/include`. Eject the disk image after installation. The installer has no publisher signature or Apple notarization. If your system declines the installer, you can [build from source](#build-from-source).
 
-**Windows.** Run the downloaded installer. The default destination is `%LOCALAPPDATA%\Programs\AcWrd2Tx«. The installer has no publisher signature and leaves your command search path alone. The Start menu entry opens the [Windows instructions](https://github.com/AlfredoLlaquet/AcWrd2Tx/blob/v0.0.1/packaging/windows/README.md).
+**Windows.** Run the downloaded installer. The default destination is `%LOCALAPPDATA%\Programs\AcWrd2Tx`. The installer has no publisher signature and leaves your command search path alone. The Start menu entry opens the [Windows instructions](https://github.com/AlfredoLlaquet/AcWrd2Tx/blob/v0.0.1/packaging/windows/README.md).
 
 ## Recover a document
 
-In a terminal, open the folder that contains your Word document. Replace `Letter.doc« with its name. **Choose a new name for the text.** The shell empties the destination before starting the reader, even if extraction fails. Never redirect output to the source document.
+In a terminal, open the folder that contains your Word document. Replace `Letter.doc` with its name. **Choose a new name for the text.** The shell empties the destination before starting the reader, even if extraction fails. Never redirect output to the source document.
 
 On FreeBSD, OpenBSD, Ubuntu or macOS, run the following command.
 
@@ -83,19 +107,122 @@ In Windows Command Prompt, use the path you selected during installation. For th
 "%LOCALAPPDATA%\Programs\AcWrd2Tx\bin\acwrd2tx.exe" "Letter.doc" > "Recovered letter.txt"
 ```
 
-Open `Recovered letter.txt« in a text editor that reads UTF-8. The program sends warnings to the terminal so they stay out of the text. A warning means you should check the result against the document. For example, a missing character can make a surname impossible to find.
+Open `Recovered letter.txt` in a text editor that reads UTF-8. The program sends warnings to the terminal so they stay out of the text. A warning means you should check the result against the document. For example, a missing character can make a surname impossible to find.
 
-For a file whose name starts with a dash, use `acwrd2tx -- "-Letter.doc"«. To read a stream of bytes, use `acwrd2tx -«. Use `acwrd2tx --help« for the complete command syntax and `acwrd2tx --version« to check the installed version.
+For a file whose name starts with a dash, use `acwrd2tx -- "-Letter.doc"`. To read a stream of bytes, use `acwrd2tx -`. Use `acwrd2tx --help` for the complete command syntax and `acwrd2tx --version` to check the installed version.
 
 ## Build from source
 
-On FreeBSD, install Rust with `pkg install rust« as root. As an ordinary account, open the extracted source directory and run the following commands. The other systems use the same Cargo commands with Rust 1.80 or later and a native linker. See the [build and test report](docs/verification.md) for the machines and compilers we used.
+You can build the reader and both libraries yourself. You need Rust 1.80 or later, Cargo (the build program that comes with Rust) and your system’s compiler tools. You can run the reader directly from the folder where you build it.
+
+1. Download the [AcWrd2Tx 0.0.1 source code as a ZIP file](https://github.com/AlfredoLlaquet/AcWrd2Tx/archive/refs/tags/v0.0.1.zip). Extract the archive into a folder you can write to.
+2. Find the folder named `AcWrd2Tx-0.0.1` that contains `Cargo.toml`, `Cargo.lock` and the `src` folder. This is the **source folder**. Leave those files together.
+3. Follow the instructions for your system below. Install any missing tools first. Use your regular account to compile the reader. Once the tools are installed, you can build and run the tests without an Internet connection.
+
+### FreeBSD
+
+On FreeBSD 15.1, open a terminal as root and install Rust. The standard FreeBSD installation supplies the system compiler. You can check it with `cc --version`.
 
 ```sh
+pkg install rust
+```
+
+Return to your regular account and follow [Compile on BSD, Linux or macOS](#compile-on-bsd-linux-or-macos).
+
+### OpenBSD
+
+On OpenBSD 8.0, use an installation that includes the [compiler set](https://www.openbsd.org/faq/faq4.html) (`comp80.tgz`). Check that `cc --version` prints a compiler version. Install Rust with the following command.
+
+```sh
+doas pkg_add rust
+```
+
+If your account does not use `doas`, run `pkg_add rust` as root. As your regular account, follow [Compile on BSD, Linux or macOS](#compile-on-bsd-linux-or-macos). You only need the ports tree if you want to [build an OpenBSD package](packaging/openbsd/README.md).
+
+### Linux
+
+On Ubuntu or Debian, open a terminal and install the compiler tools and the download program `curl`.
+
+```sh
+sudo apt update
+sudo apt install build-essential curl
+```
+
+On other distributions, use the system package manager to install GCC or Clang, the C library development files and `curl`.
+
+If `rustc --version` reports a version earlier than 1.80 or the command is missing, install Rust with the [official Rust installer](https://rust-lang.org/tools/install/). Run the following command as your regular account, choose the standard installation and reopen the terminal.
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Continue with [Compile on BSD, Linux or macOS](#compile-on-bsd-linux-or-macos).
+
+### macOS
+
+Open **Terminal** from **Applications → Utilities**. Run the following command to install Apple’s Command Line Tools. If macOS says the tools are already installed, continue with Rust.
+
+```sh
+xcode-select --install
+```
+
+Wait for Apple’s installer to finish. If you need Rust, run the following command from the [Rust installation page](https://rust-lang.org/tools/install/). Choose the standard installation, then quit and reopen Terminal.
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Continue with [Compile on BSD, Linux or macOS](#compile-on-bsd-linux-or-macos).
+
+### Compile on BSD, Linux or macOS
+
+Open a terminal and go to the source folder. If you extracted the ZIP file directly into your home folder, run `cd "$HOME/AcWrd2Tx-0.0.1"`. Otherwise, use `cd` followed by the path to the folder containing `Cargo.toml`.
+
+Run each command in order. Check that Rust is at least 1.80 and that the tests report no failures before building the release version.
+
+```sh
+rustc --version
+cargo --version
 cargo test --locked --offline
 cargo build --release --locked --offline
-target/release/acwrd2tx --version
+./target/release/acwrd2tx --version
 ```
+
+The last command should print `acwrd2tx 0.0.1`. You can now [recover a document](#recover-a-document) without installing the reader. For example, if you have a Word file named `Letter.doc` in your home folder, the following command writes the text to `Recovered letter.txt` in the same folder. Choose a new output name to avoid overwriting an existing file.
+
+```sh
+./target/release/acwrd2tx "$HOME/Letter.doc" > "$HOME/Recovered letter.txt"
+```
+
+Cargo also puts the static library `libacwrd2tx.a` and the shared library in `target/release`. The shared library is `libacwrd2tx.so` on FreeBSD, OpenBSD and Linux, and `libacwrd2tx.dylib` on macOS. The C header is `include/acwrd2tx.h`.
+
+### Windows 10 and 11
+
+These instructions build the 64-bit x86 version. We tested the build on Windows Server 2025 x64 and ran the resulting program on Windows 11 through x64 emulation. We have not tested Windows 10.
+
+1. Follow [Microsoft’s instructions for installing the C++ Build Tools](https://learn.microsoft.com/en-us/windows/dev-environment/rust/setup). Select **Desktop development with C++** and include the x64 compiler and Windows SDK. Skip this step if you already have those tools.
+2. Download and run the [64-bit Rust installer for Windows](https://rust-lang.org/tools/install/). Choose the default installation for an x64 computer with Microsoft’s compiler tools.
+3. In File Explorer, open the source folder that contains `Cargo.toml`. Click the address bar, type `cmd` and press Enter. Windows opens Command Prompt in that folder.
+4. Run the following commands in order. The `set` command includes the Microsoft runtime in the build. The setting lasts only for this Command Prompt window. Stop if a command fails.
+
+```bat
+rustc --version
+cargo --version
+set "RUSTFLAGS=-C target-feature=+crt-static"
+cargo test --locked --offline --target x86_64-pc-windows-msvc
+cargo build --release --locked --offline --target x86_64-pc-windows-msvc
+target\x86_64-pc-windows-msvc\release\acwrd2tx.exe --version
+```
+
+The last command should print `acwrd2tx 0.0.1`. You can now [recover a document](#recover-a-document) in this window. For example, if `Letter.doc` is in your Windows account folder, the following command writes `Recovered letter.txt` beside it. Choose a new output name to avoid overwriting an existing file.
+
+```bat
+target\x86_64-pc-windows-msvc\release\acwrd2tx.exe "%USERPROFILE%\Letter.doc" > "%USERPROFILE%\Recovered letter.txt"
+```
+
+Cargo puts `acwrd2tx.exe`, the shared library `acwrd2tx.dll`, its import library `acwrd2tx.dll.lib` and the static library `acwrd2tx.lib` in `target\x86_64-pc-windows-msvc\release`. The C header is `include\acwrd2tx.h`.
+
+See the [build and test report](docs/verification.md) for the machines we used and the separate steps for creating installers and system packages.
 
 ## About the Author
 
@@ -109,7 +236,7 @@ Word can save the beginning of a letter near the end of a file. A later edit can
 
 In the later formats AcWrd2Tx returns the body first, then footnotes, running heads and footers, endnotes, text boxes and header text boxes. Table markers become tabs. A paragraph ends with a line feed. Fields contribute their stored results. The reader never evaluates a field instruction. It leaves out the comment story and cannot reproduce page layout. See the [text and encoding rules](docs/encodings.md) for the exact treatment of controls, unresolved characters and blank lines.
 
-The Rust library has no third-party crate dependencies. The [C header](include/acwrd2tx.h) defines a result that owns its UTF-8 text and diagnostics. Pass the original bytes and their length to `acwrd2tx_extract«. Supply a null options pointer for the defaults. Read each returned span using its byte length. Release the result once with `acwrd2tx_free«, even on error. Each call has its own state. The optional callback can wait for a resume signal or cancel the operation. The [C++ example](examples/search.cpp) uses the same interface to find a literal sequence and report its byte position.
+The Rust library has no third-party crate dependencies. The [C header](include/acwrd2tx.h) defines a result that owns its UTF-8 text and diagnostics. Pass the original bytes and their length to `acwrd2tx_extract`. Supply a null options pointer for the defaults. Read each returned span using its byte length. Release the result once with `acwrd2tx_free`, even on error. Each call has its own state. The optional callback can wait for a resume signal or cancel the operation. The [C++ example](examples/search.cpp) uses the same interface to find a literal sequence and report its byte position.
 
 | Command status | What a calling program should do |
 | --- | --- |
