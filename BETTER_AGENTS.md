@@ -104,3 +104,5 @@ The coordinator integrates local changes and maintains this record. No specialis
 ### FreeBSD baseline
 
 The first automated build tests the byte reader and budget before adding parsers. Check the native job for compilation and both tests. No document extraction, consumer or distribution checks have run yet. Continue with the reader modules and the C and command-line interfaces.
+
+FreeBSD baseline run [49168251507](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49168251507) tests commit `f465160`. Inspect the native job before extending the checks.
