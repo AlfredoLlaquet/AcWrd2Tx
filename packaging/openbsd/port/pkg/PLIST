@@ -1,0 +1,11 @@
+@bin bin/acwrd2tx
+include/acwrd2tx.h
+@static-lib lib/libacwrd2tx.a
+@lib lib/libacwrd2tx.so.${LIBacwrd2tx_VERSION}
+share/doc/acwrd2tx/
+share/doc/acwrd2tx/LICENSE
+share/doc/acwrd2tx/README.md
+share/doc/acwrd2tx/bsd-first.svg
+share/doc/acwrd2tx/examples/
+share/doc/acwrd2tx/examples/search.cpp
+share/doc/acwrd2tx/docs/

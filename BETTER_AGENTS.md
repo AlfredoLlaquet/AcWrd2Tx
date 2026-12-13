@@ -123,3 +123,18 @@ The first FreeBSD job failed while downloading the 15.1 virtual machine image, b
 - `tests/international.py` and `tests/data/` hold the independent multilingual checks and source examples. The first combined local Rust test run passed all 50 tests. Additional checks and documentation are in progress.
 
 Native package run [49168998225](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49168998225) tests commit `7c2123e`. Inspect the package job and installation checks. The local build has recovered text from 76 unencrypted development inputs and refused six controls and four encrypted files.
+
+### Native package trials
+
+Run 49168998225 again stopped before FreeBSD booted. The runner recovered from stale Ubuntu package indexes but failed to retrieve the 15.1 disk image. The combined workflow now uses a different provider with documented FreeBSD 15.1 and OpenBSD 8.0 guests. The first job was requested for FreeBSD. The first successful compilation was on Linux. Keep that distinction in public accounts.
+
+The initial reserved set at `7c2123e` returned text from 58 of 58 files. That result measures extraction only. The controlled suite matched all 82 independent originals. Read the outstanding comparisons in `docs/accuracy.md`. The updated DOS reader declines separate note tables because the deletion rules are uncertain. All 51 unit tests and five integration tests pass locally. Check each system's actual install log and retained package next. A successful upload alone does not establish a working installer. No release has been published.
+
+- `.gitattributes` keeps the source and test data consistent across systems.
+- `.github/workflows/packages.yml` replaces the initial FreeBSD workflow. It runs the five builders on relevant changes. Documentation by itself does not trigger a build.
+- `packaging/linux/build.sh` checks the extracted Ubuntu archive. `packaging/macos/build.sh` creates the Apple silicon installer, mounts the disk image and tests installation.
+- `packaging/openbsd/build.sh` uses the real ports framework. `packaging/openbsd/port/Makefile` builds the program. Its `pkg/DESCR` and `pkg/PLIST` describe the package and list the files. `packaging/openbsd/README.md` explains the process.
+- `packaging/windows/build.ps1` builds and exercises the installer defined in `installer.iss`. Its sibling files `verify.py`, `utf8.manifest` and `README.md` check installed programs, select UTF-8 for the example and document installation.
+- `docs/early.md`, `docs/word6.md` and `docs/encodings.md` explain the historical layouts and conversion evidence.
+- `corpus/manifest.csv` records provenance and file identities. `corpus/acquire.py` reproduces the collection described in `docs/corpus.md`. `tools/compare.py` measures agreement with an external reader. The international tests use `tests/data/languages.tsv` and `tests/data/tatoeba.tsv`. See `docs/accuracy.md` for the results.
+- `tests/limits.rs` exercises limits and concurrent calls. `tests/check_cli.py` checks bounded command-line processes. `docs/robustness.md` records the checks and limits of the evidence.

@@ -1,12 +1,12 @@
 """Generate controlled Word binaries and compare them with independent UTF-8 originals.
 
 Run from the repository root on Linux with LibreOffice Writer and unshare installed.
-Only the project-owned inputs below ever reach Writer. No public binary is opened.
+Writer opens only the controlled XML and the Word documents it creates.
 """
 import argparse
+import bz2
 import csv
 import hashlib
-import itertools
 import os
 from pathlib import Path
 import subprocess
@@ -35,6 +35,32 @@ def cases():
     )
 
 
+def external_cases(archives):
+    """Use only the selected CC0 sentences if their combined text is unchanged."""
+    with (DATA / "tatoeba.tsv").open(encoding="utf-8") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            code = row["id"]
+            archive = archives / f"{code}_sentences_CC0.tsv.bz2"
+            if archive.stat().st_size > 500_000:
+                raise ValueError(f"{code} exceeds the selected download size.")
+            selected = row["sentences"].split(",")
+            lines = {}
+            with bz2.open(archive, "rb") as stream:
+                raw = stream.read(4_000_001)
+                if len(raw) > 4_000_000:
+                    raise ValueError(f"{code} exceeds the unpacked size limit.")
+                for line in raw.decode().splitlines():
+                    key, language, sentence, _ = line.split("\t")
+                    if language == code and key in selected:
+                        lines[key] = sentence
+            if len(lines) != len(selected):
+                raise ValueError(f"{code} no longer contains all selected CC0 sentences.")
+            text = "\n".join(lines[key] for key in selected)
+            if hashlib.sha256((text + "\n").encode()).hexdigest() != row["utf8_sha256"]:
+                raise ValueError(f"The selected {code} text has changed.")
+            yield code, row["language"], row["script"], lines[selected[-1]], text
+
+
 def flat_document(text):
     paragraphs = []
     for line in text.split("\n"):
@@ -56,7 +82,8 @@ def writer(folder, paths, output, conversion):
             "soffice", "--headless", "-env:UserInstallation=" + Path(profile).as_uri(),
             "--convert-to", conversion, "--outdir", output,
         ]
-        for batch in itertools.batched(paths, 30):
+        for start in range(0, len(paths), 30):
+            batch = paths[start:start + 30]
             result = offline([*command, *batch], 40)
             if result.returncode:
                 raise RuntimeError(f"Writer exited with status {result.returncode}.")
@@ -73,7 +100,7 @@ def generate(folder, rows):
         (source / f"{name}.txt").write_bytes((text + "\n").encode())
     version = offline(["soffice", "--version"], 8).stdout
     (folder / "writer.txt").write_bytes(version)
-    print("Writing Word 97 documents with", version.decode().strip(), flush=True)
+    print("Using the MS Word 97 export filter with", version.decode().strip(), flush=True)
     writer(folder, sorted(source.glob("*.fodt")), binary, "doc:MS Word 97")
     print("Reading the exported files back as UTF-8 with Writer.", flush=True)
     writer(folder, sorted(binary.glob("*.doc")), reference, "txt:Text (encoded):UTF8,LF,,,false,false")
@@ -83,10 +110,20 @@ def measure(folder, rows, cli, search):
     fields = ["id", "language", "script", "sha256", "size", "characters",
               "writer_exact", "exit", "exact", "positive_search", "negative_search"]
     results = []
+    previous = {}
+    report_path = folder / "results.tsv"
+    if report_path.exists():
+        with report_path.open(encoding="utf-8") as history:
+            previous = {r["id"]: r["sha256"] for r in csv.DictReader(history, delimiter="\t")}
     for name, language, script, needle, text in rows:
         document = folder / "doc" / f"{name}.doc"
         source = (text + "\n").encode()
         raw = document.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if previous and previous.get(name) != digest:
+            raise ValueError(f"The original export for {name} has changed.")
+        if (folder / "source" / f"{name}.txt").read_bytes() != source:
+            raise ValueError(f"The expected source for {name} has changed.")
         if raw[:8] != bytes.fromhex("D0CF11E0A1B11AE1"):
             raise ValueError(f"Writer did not produce a compound file for {name}.")
         reference = (folder / "reference" / f"{name}.txt").read_bytes()
@@ -95,15 +132,16 @@ def measure(folder, rows, cli, search):
         negative = offline([search, document, "NoSuchMatch-9031"], 5)
         correct_offset = f"Found at byte {source.index(needle.encode())}.\n".encode()
         results.append([
-            name, language, script, hashlib.sha256(raw).hexdigest(), len(raw), len(text) + 1,
+            name, language, script, digest, len(raw), len(text) + 1,
             reference == source, extracted.returncode, extracted.stdout == source,
             positive.returncode == 0 and positive.stdout == correct_offset,
             negative.returncode == 1 and negative.stdout == b"No match.\n",
         ])
-    with (folder / "results.tsv").open("w", encoding="utf-8", newline="") as stream:
+    with report_path.open("w", encoding="utf-8", newline="") as stream:
         report = csv.writer(stream, delimiter="\t")
         report.writerow(fields)
         report.writerows(results)
+    print("Unicode code points including paragraph endings", sum(row[5] for row in results))
     for column in (6, 8, 9, 10):
         count = sum(row[column] for row in results)
         print(f"{fields[column]} {count}/{len(results)}")
@@ -116,12 +154,13 @@ def measure(folder, rows, cli, search):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="New folder for generated files and results")
+    parser.add_argument("--tatoeba", type=Path, help="Use CC0 exports from this directory instead of the original cases")
     parser.add_argument("--reuse", action="store_true", help="Retest the original exports")
     parser.add_argument("--cli", type=Path, default=Path("target/release/acwrd2tx"))
     parser.add_argument("--search", type=Path, default=Path("target/release/search"))
     args = parser.parse_args()
     folder = args.folder.resolve()
-    rows = list(cases())
+    rows = list(external_cases(args.tatoeba) if args.tatoeba else cases())
     if not args.reuse:
         generate(folder, rows)
     measure(folder, rows, args.cli.resolve(), args.search.resolve())

@@ -73,6 +73,7 @@ fn dos_file() -> Vec<u8> {
     data[14] = 134;
     data[18] = 2;
     data[20] = 3;
+    data[22] = 3;
     data[30..35].copy_from_slice(b"A.STY");
     data[116] = 5;
     data[126..128].copy_from_slice(&437u16.to_le_bytes());
@@ -92,6 +93,13 @@ fn dos_respects_code_page_and_document_end() {
     data[131] = b'e';
     data[116] = 0;
     assert_eq!(read(&data).unwrap().text, "cafe\n");
+}
+
+#[test]
+fn dos_declines_a_separate_note_table() {
+    let mut data = dos_file();
+    data[22] = 4;
+    assert!(matches!(read(&data), Err(Error::Unsupported(_))));
 }
 
 #[test]

@@ -1,0 +1,4 @@
+Ancient Word 2 Text extracts plain text from legacy Microsoft Word
+documents. It follows the stored text order and writes UTF-8. The
+package includes a command-line utility, a C interface, shared and
+static libraries, a C++ example and documentation.

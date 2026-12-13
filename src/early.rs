@@ -121,6 +121,13 @@ fn dos(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     if end > paragraphs || paragraphs > notes || notes > data.len() {
         return Err(BAD_RANGE);
     }
+    // The verified examples have no room for a separate note table. Without
+    // its deletion rules, reading all note text might include discarded notes.
+    if u16le(header, 20)? != u16le(header, 22)? {
+        return Err(Error::Unsupported(
+            "AcWrd2Tx cannot distinguish active and deleted notes in this Word for DOS layout.",
+        ));
+    }
     let body = data.get(128..end).ok_or(BAD_RANGE)?;
     if !body.is_empty() && !body.ends_with(b"\r\n") && !body.ends_with(b"\r\n\x0c") {
         return Err(BAD_RANGE);
