@@ -6,6 +6,9 @@ use crate::{Budget, Document, Error, Format, Result};
 use std::borrow::Cow;
 
 #[cfg(test)]
+mod mac_font_tests;
+mod mac_fonts;
+#[cfg(test)]
 mod tests;
 
 const BAD_RANGE: Error = Error::Malformed("The text offsets and story lengths disagree.");
@@ -88,7 +91,7 @@ fn windows(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
             1252
         }
     };
-    read_stories(stories, &lengths, b"\r\n", encoding, text, budget)
+    read_stories(stories, &lengths, b"\r\n", encoding, &[], text, budget)
 }
 
 // A Word for DOS file shares its prefix with Microsoft Write and some
@@ -189,16 +192,26 @@ fn macintosh(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     };
     let start = u32be(data, begin)? as usize;
     let end = u32be(data, end)? as usize;
-    if start != 256 || end < start || end > data.len() {
+    if end < start || end > data.len() {
         return Err(BAD_RANGE);
+    }
+    if start != 256 {
+        if start != 512 || complex || u16be(data, 2)? != 35 || u16be(data, 12)? != 25 {
+            return Err(BAD_RANGE);
+        }
+        mac_fonts::check_extended_header(data, end, budget)?;
     }
     let mut lengths = [0; 3];
     for (index, length) in lengths.iter_mut().enumerate() {
         *length = u32be(data, counts + 4 * index)? as usize;
     }
     let size = usize::from(u16be(data, directory + 4)?);
+    let mut fonts = mac_fonts::Fonts::read(data, budget)?;
     let stories = match (complex, size) {
-        (false, 0) => Cow::Borrowed(data.get(start..end).ok_or(BAD_RANGE)?),
+        (false, 0) => {
+            fonts.piece(start, 0..end - start, end - start, 0, budget)?;
+            Cow::Borrowed(data.get(start..end).ok_or(BAD_RANGE)?)
+        }
         (true, 0) | (false, _) => return Err(BAD_PIECES),
         (true, _) => {
             let at = u32be(data, directory)? as usize;
@@ -206,14 +219,27 @@ fn macintosh(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
                 return Err(BAD_PIECES);
             }
             let table = range(data, at, size)?;
-            Cow::Owned(mac_pieces(&data[..at], table, budget)?)
+            Cow::Owned(mac_pieces(&data[..at], table, &mut fonts, budget)?)
         }
     };
     let mut text = Text::new(Format::Mac);
     text.warn(
-        "Classic Macintosh Word support is experimental. AcWrd2Tx assumes Mac Roman and may include hidden text.",
+        "Classic Macintosh Word support is experimental. AcWrd2Tx assumes Mac Roman for most text. Other fonts may change the meaning of characters. Hidden text may appear.",
     );
-    read_stories(&stories, &lengths, b"\r", 10000, text, budget)
+    if fonts.uncertain {
+        text.warn(
+            "AcWrd2Tx could not verify the Macintosh font records and used Mac Roman throughout.",
+        );
+    }
+    read_stories(
+        &stories,
+        &lengths,
+        b"\r",
+        10000,
+        &fonts.active,
+        text,
+        budget,
+    )
 }
 
 // The earliest observed layout has no story directory. Verify the text
@@ -256,13 +282,19 @@ fn macintosh_one(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     text.finish(budget)
 }
 
-// Skip property records, then use the character positions to determine how
+// Record any font changes, then use the character positions to determine how
 // many bytes of each piece still belong to the document. Reading the old
 // contiguous area in a fast save could disclose text the writer removed.
-fn mac_pieces(data: &[u8], mut table: &[u8], budget: &mut Budget<'_>) -> Result<Vec<u8>> {
+fn mac_pieces(
+    data: &[u8],
+    mut table: &[u8],
+    fonts: &mut mac_fonts::Fonts,
+    budget: &mut Budget<'_>,
+) -> Result<Vec<u8>> {
     budget.charge(table.len())?;
     while table.first() == Some(&1) {
         let size = usize::from(u16be(table, 1)?);
+        fonts.remember(table.get(3..3 + size).ok_or(BAD_PIECES)?, budget)?;
         table = table.get(3 + size..).ok_or(BAD_PIECES)?;
     }
     if table.first() != Some(&2) || usize::from(u16be(table, 1)?) + 3 != table.len() {
@@ -291,6 +323,8 @@ fn mac_pieces(data: &[u8], mut table: &[u8], budget: &mut Budget<'_>) -> Result<
             return Err(BAD_PIECES);
         }
         let piece = range(data, offset, next - logical.len())?;
+        let change = u16be(records, descriptors + index * 8 + 6)?;
+        fonts.piece(offset, logical.len()..next, length, change, budget)?;
         for chunk in piece.chunks(4096) {
             budget.charge(chunk.len())?;
             logical.extend_from_slice(chunk);
@@ -304,6 +338,7 @@ fn read_stories(
     lengths: &[usize],
     terminator: &[u8],
     encoding: u16,
+    mut fonts: &[mac_fonts::Font],
     mut text: Text,
     budget: &mut Budget<'_>,
 ) -> Result<Document> {
@@ -323,7 +358,13 @@ fn read_stories(
         if index != 0 {
             text.boundary(budget)?;
         }
-        text.legacy(story, encoding, budget)?;
+        if fonts.is_empty() {
+            text.legacy(story, encoding, budget)?;
+        } else {
+            let selected = fonts.get(..size).ok_or(BAD_RANGE)?;
+            mac_fonts::decode(&mut text, story, selected, budget)?;
+            fonts = &fonts[size..];
+        }
     }
     // Secondary stories add one final paragraph mark outside their counts.
     // It carries no text, and printing it would add a spurious blank line.

@@ -146,6 +146,14 @@ impl Text {
         Ok(())
     }
 
+    /// Keep a Macintosh symbol under the same output limits as the surrounding text.
+    pub(crate) fn mac_glyph(&mut self, value: char, budget: &mut Budget<'_>) -> Result<()> {
+        if value == char::REPLACEMENT_CHARACTER {
+            self.warn("AcWrd2Tx could not identify some Macintosh symbols. It used a replacement character for each one.");
+        }
+        self.character(value, budget)
+    }
+
     /// A pair of surrogates may straddle adjacent UTF-16 pieces in a single story.
     pub(crate) fn utf16(
         &mut self,

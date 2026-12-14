@@ -215,3 +215,9 @@ The initial research run found 73 headers reporting revision 195 and 103 with a 
 The [collection report](docs/collections.md) explains the selective transfer trial and why we expanded it. `corpus/expand.py` verified every acquisition offline. The `corpus/expanded*.tsv` tables identify 11,269 acquisitions, the companion files, the unavailable URLs and the separate references. After duplicates, 11,090 files extend the previous collection. Of those, 482 have corroborated non-English labels. The verifier separated another eight of 22 OS/2 documents before inspection. Keep these records and the downloaded documents separate. The latter must stay out of Git.
 
 Continue the historical work, the targeted header tests and the independent evaluation. We have not started a package build.
+
+### Macintosh symbols and longer headers
+
+The [Macintosh investigation](docs/macintosh.md) documents the acquisition, original applications sought, packaging, regional limits and evidence for the three 512-byte headers. In the 153 newly decoded research files all outputs were available for comparison with libmwaw. The verifier still holds 47. Additional Mac documents came from the other collections. No resource fork was required for text.
+
+`src/early/mac_fonts.rs` applies direct and edited font selections to active byte ranges. Seven checks in `src/early/mac_font_tests.rs` distinguish symbols, letters and checkboxes and cover malformed records, limits and cancellations. The story decoder accepts an optional font selection and `src/text.rs` enforces the same output budget for mapped symbols. Keep the historical labels experimental. Complete the other early readers before recording the independent results.
