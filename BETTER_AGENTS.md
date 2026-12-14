@@ -182,7 +182,7 @@ We checked the five package downloads against the published checksums. On Debian
 
 ## December 14, 2026. Investigating version 0.0.2
 
-Alfredo authorized the eight assignments in the third version of the 0.0.2 plan. The coordinator keeps at most four specialists active at a time and controls all remote changes. See the [investigation register](docs/investigations.md) for sources, evidence and work to resume. Keep third-party documents and extracted passages outside the repository. The independent verifier assigns related specimens together before the reader authors inspect any new material. Reserve the first results before using them to guide fixes.
+Alfredo authorized the eight assignments in the third version of the 0.0.2 plan. The coordinator scheduled four specialists at a time by default and controls all remote changes. The historical laboratory, the reader authors and the independent verifier briefly overlapped to separate newly recovered disks before inspection. See the [investigation register](docs/investigations.md) for sources, evidence and work to resume. Keep third-party documents and extracted passages outside the repository. The independent verifier assigns related specimens together before the reader authors inspect any new material. Reserve the first results before using them to guide fixes.
 
 The published 0.0.1 commit is `375e213dbb78f38289f0f97ecdb510aaef38b516`. Both branches started at `fe9935cae8d22354be668ed333d577ff6e7ae13b`. Only this record, the guide and the verification notes changed between them. The original code passed 51 unit tests, five integration tests, 79 portable examples and 40 command-line cases on Debian 13 with Rust 1.85.1. Preserve the published manifest, results and reports for comparison. Next, reproduce the controlled and public measurements, isolate new evaluation groups, and review the format evidence. No new distribution has been built or approved for publication.
 
@@ -209,3 +209,9 @@ The first new split contains 7,793 research inputs and 3,297 reserved inputs, se
 `corpus/division-1.tsv` through `corpus/division-4.tsv` record the 11,090 assignments, including related editions. [Evaluation rules](docs/evaluation.md) explain how to reproduce and verify them. The 19 additional demonstration files come from separate Windows disks. The verifier held five back, making 3,349 previously unseen cases altogether. No evaluation outcomes were available when the groups were formed.
 
 The initial research run found 73 headers reporting revision 195 and 103 with a longer revision 257 extension. Both variants have consistent piece counts. Check their active text against independent imports before adding support. Keep the existing layout checks for all other documents. The historical specialists are investigating the newly acquired early saves.
+
+### Completing the public inventories
+
+The [collection report](docs/collections.md) explains the selective transfer trial and why we expanded it. `corpus/expand.py` verified every acquisition offline. The `corpus/expanded*.tsv` tables identify 11,269 acquisitions, the companion files, the unavailable URLs and the separate references. After duplicates, 11,090 files extend the previous collection. Of those, 482 have corroborated non-English labels. The verifier separated another eight of 22 OS/2 documents before inspection. Keep these records and the downloaded documents separate. The latter must stay out of Git.
+
+Continue the historical work, the targeted header tests and the independent evaluation. We have not started a package build.
