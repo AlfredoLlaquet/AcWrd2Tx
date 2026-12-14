@@ -1,6 +1,8 @@
 # AcWrd2Tx 0.0.1 build and test report
 
-The strongest evidence supports the common Word 97–2003 binary layouts and later saves of that format. The [compatibility matrix](compatibility.md) explains what earlier readers can recover. A successful extraction means the program produced text under the documented rules. Only a comparison with an independent original lets us measure every character.
+> This report records version 0.0.1. Use the [0.0.1 source](https://github.com/AlfredoLlaquet/AcWrd2Tx/tree/v0.0.1) to repeat the original tests. See the [version comparison](comparison.md) and [installation checks](../README.md#how-we-tested-the-packages) for 0.0.2.
+
+The strongest evidence supports the common Word 97–2003 binary layouts and later saves of that format. The [compatibility matrix](compatibility-0.0.1.md) explains what earlier readers can recover. A successful extraction means the program produced text under the documented rules. Only a comparison with an independent original lets us measure every character.
 
 ## What we measured
 

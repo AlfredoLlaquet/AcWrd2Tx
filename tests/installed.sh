@@ -8,6 +8,7 @@ trap 'rm -rf "$work"' EXIT
 python3 tests/fixture.py "$work"
 program="$prefix/bin/acwrd2tx"
 python3 tests/portable.py "$program"
+python3 tests/historical.py "$program"
 "$program" --version | grep -Fx 'acwrd2tx 0.0.2'
 "$program" "$work/example.doc" > "$work/actual.txt"
 cmp "$work/expected.txt" "$work/actual.txt"

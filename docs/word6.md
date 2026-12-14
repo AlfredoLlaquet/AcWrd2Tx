@@ -1,5 +1,7 @@
 # Reading Word 6 and Word 95 documents
 
+> This report records version 0.0.1. See the [findings for 0.0.2](word6-research.md) for the additional evidence and current limits.
+
 AcWrd2Tx has **experimental** support for the early compound-file formats. Word 6 and Word 95 saved most document information in one stream called `WordDocument`. The [reader](../src/word6.rs) recognizes two revisions of the file information block, the header that describes the stream. A revision identifies a layout. It cannot tell us for certain which application made the file.
 
 ## How the reader finds the current text

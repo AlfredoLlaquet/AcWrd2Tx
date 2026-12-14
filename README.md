@@ -47,7 +47,7 @@ You don’t need Microsoft Word or any other office suite. Programmers can use t
   - [Using the command in another program](#using-the-command-in-another-program)
   - [Where to find the libraries](#where-to-find-the-libraries)
   - [Calling the library](#calling-the-library)
-  - [How we tested version 0.0.1](#how-we-tested-version-001)
+  - [How we tested version 0.0.2](#how-we-tested-version-002)
     - [Which old documents we could read](#which-old-documents-we-could-read)
     - [How we checked every character](#how-we-checked-every-character)
     - [Where Antiword and AcWrd2Tx disagreed](#where-antiword-and-acwrd2tx-disagreed)
@@ -58,13 +58,13 @@ You don’t need Microsoft Word or any other office suite. Programmers can use t
 
 We’ve tested AcWrd2Tx most thoroughly with `.doc` files saved in the Word 97–2003 format. Later versions of Word could also save documents in that format. AcWrd2Tx looks inside the file to find out how Word stored the text, so a missing or misleading filename extension needn’t stop you from trying. A Word template or backup can work too, provided it contains a document in a format the reader recognizes.
 
-We’ve also recovered text from some Word 6 and Word 95 documents and from earlier versions of Word for Windows, DOS, and Macintosh. **Support for those older formats is experimental.** Check names, accents, and the order of the paragraphs carefully. The [compatibility guide](docs/compatibility.md) lists the versions we’ve tried and the parts of each document we could read.
+We’ve also recovered text from Word 6 and Word 95 documents, from early versions of Word for Windows, DOS, and Macintosh, and from files for OS/2 and SCO Xenix. **Support for those older formats is experimental.** Check names, accents, and the order of the paragraphs carefully. The [compatibility guide](docs/compatibility.md) lists the versions we’ve tried and the parts of each document we could read.
 
-Expect paragraphs, line breaks, and tabs. In many documents you’ll also find notes, headers, footers, and the contents of text boxes after the main text. A table may look like a series of words separated by tabs. Pictures, fonts, and page layout won’t appear in a plain text file.
+Expect paragraphs, line breaks, and tabs. In many documents you’ll also find notes, headers, footers, and the contents of text boxes after the main text. In a table, the reader usually puts a tab after each cell and starts each row on a new line. A merged cell can leave an extra tab. Pictures, fonts, and page layout won’t appear in a plain text file.
 
 AcWrd2Tx can’t open encrypted documents or read `.docx`, Rich Text Format, PDF, Microsoft Write, Microsoft Works, or WordPerfect files. Renaming one of them to end in `.doc` won’t convert it. The reader never follows links, opens objects embedded in the document, or runs the little programs Word calls macros.
 
-**Read the recovered text before sharing it.** Word can keep a sentence you deleted while tracking changes. It can also hide text from view. Both kinds of writing may turn up in your copy.
+**Read the recovered text before sharing it.** Word can keep a sentence you deleted while tracking changes. It can also hide text from view. Both kinds of writing may turn up in your copy, even if the program gave no warning.
 
 ## Choose a download
 
@@ -72,13 +72,13 @@ Find your operating system in the table and check which processor you have. The 
 
 On FreeBSD, OpenBSD, or Ubuntu, open **Terminal** from your applications menu. A terminal is a window where you can type commands. Type `uname -m` and press Enter. Compare the answer with the entry for your system.
 
-| Operating system | How to check your computer | Download version 0.0.1 |
+| Operating system | How to check your computer | Download version 0.0.2 |
 | --- | --- | --- |
-| FreeBSD 15.1 | Look for `amd64`. | [FreeBSD package](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-FreeBSD-15.1-amd64.pkg) |
-| OpenBSD 8.0 | Look for `amd64`. | [OpenBSD package](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz) |
-| Ubuntu 24.04 | Look for `x86_64`. | [Ubuntu archive](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-Ubuntu-24.04-x86_64.tar.gz) |
-| macOS 15 | Open **Apple menu → About This Mac**. Look for an Apple chip. | [Mac disk image](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-macOS-15-arm64.dmg) |
-| Windows 10 or 11 | Open **Settings → System → About**. Look under **System type** for an x64-based processor and 64-bit Windows. | [Windows installer](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/acwrd2tx-0.0.1-Windows-10-11-x64.exe) |
+| FreeBSD 15.1 | Look for `amd64`. | [FreeBSD package](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/acwrd2tx-0.0.2-FreeBSD-15.1-amd64.pkg) |
+| OpenBSD 8.0 | Look for `amd64`. | [OpenBSD package](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz) |
+| Ubuntu 24.04 | Look for `x86_64`. | [Ubuntu archive](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/acwrd2tx-0.0.2-Ubuntu-24.04-x86_64.tar.gz) |
+| macOS 15 | Open **Apple menu → About This Mac**. Look for an Apple chip. | [Mac disk image](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/acwrd2tx-0.0.2-macOS-15-arm64.dmg) |
+| Windows 10 or 11 | Open **Settings → System → About**. Look under **System type** for an x64-based processor and 64-bit Windows. | [Windows installer](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/acwrd2tx-0.0.2-Windows-10-11-x64.exe) |
 
 Each package includes the program, instructions, the [license](LICENSE), and [the libraries and an example](#where-to-find-the-libraries) for programmers. If your system isn’t listed or you prefer to compile the program yourself, see [Build from source](#build-from-source).
 
@@ -86,7 +86,7 @@ We tested the Windows installer on Windows Server 2025 with an x64 processor and
 
 ## Check the download
 
-Download [SHA256SUMS](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.1/SHA256SUMS) from the [release page](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/tag/v0.0.1) and open it in a text editor. Each line gives a number followed by a filename. That number, called a SHA-256 checksum, lets you check whether the file you received matches the one we published.
+Download [SHA256SUMS](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/SHA256SUMS) from the [release page](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/tag/v0.0.2) and open it in a text editor. Each line gives a number followed by a filename. That number, called a SHA-256 checksum, lets you check whether the file you received matches the one we published.
 
 Open a command window in the folder where you saved the package. Press Enter after each command. Later, use these same steps to work in the folder containing your Word document.
 
@@ -97,24 +97,24 @@ Run the command for your system. If your browser changed the name of the downloa
 
 | System | Command |
 | --- | --- |
-| FreeBSD | `sha256 -q acwrd2tx-0.0.1-FreeBSD-15.1-amd64.pkg` |
-| OpenBSD | `sha256 -q acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz` |
-| Ubuntu | `sha256sum acwrd2tx-0.0.1-Ubuntu-24.04-x86_64.tar.gz` |
-| macOS | `shasum -a 256 acwrd2tx-0.0.1-macOS-15-arm64.dmg` |
-| Windows | `certutil -hashfile acwrd2tx-0.0.1-Windows-10-11-x64.exe SHA256` |
+| FreeBSD | `sha256 -q acwrd2tx-0.0.2-FreeBSD-15.1-amd64.pkg` |
+| OpenBSD | `sha256 -q acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz` |
+| Ubuntu | `sha256sum acwrd2tx-0.0.2-Ubuntu-24.04-x86_64.tar.gz` |
+| macOS | `shasum -a 256 acwrd2tx-0.0.2-macOS-15-arm64.dmg` |
+| Windows | `certutil -hashfile acwrd2tx-0.0.2-Windows-10-11-x64.exe SHA256` |
 
 Compare all 64 characters of the result with the number beside your package in `SHA256SUMS`. Uppercase and lowercase letters count as the same letter. **If the numbers differ, leave the package unopened.** Check that you chose the right line, then download the package again.
 
 ## Install the reader
 
-Start in the folder where you checked the download. Follow the instructions for your system, one command at a time. Stop if a command fails. When the version check prints `acwrd2tx 0.0.1`, you’re ready to [recover a document](#recover-a-document).
+Start in the folder where you checked the download. Follow the instructions for your system, one command at a time. Stop if a command fails. When the version check prints `acwrd2tx 0.0.2`, you’re ready to [recover a document](#recover-a-document).
 
 ### Install on FreeBSD
 
 To install the package, use the administrator account, called `root` on FreeBSD. If you normally use `su` to switch to that account, enter `su` in the terminal and supply the root password when prompted. As root, run the following command and confirm the installation.
 
 ```sh
-pkg add ./acwrd2tx-0.0.1-FreeBSD-15.1-amd64.pkg
+pkg add ./acwrd2tx-0.0.2-FreeBSD-15.1-amd64.pkg
 ```
 
 If you used `su`, type `exit` to return to your account. Check that you can run the program.
@@ -130,8 +130,8 @@ We built the package with the [OpenBSD ports system](packaging/openbsd/README.md
 The first command copies the package under the shorter name that the package manager expects. If you’re asked to overwrite an existing copy, answer `n` and move the download to an empty folder before trying again. The second command uses `doas` to install the copy with administrator privileges. If you don’t use `doas`, run the second command as root without the word `doas`. Return to your regular account for the version check.
 
 ```sh
-cp -i acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz acwrd2tx-0.0.1.tgz
-doas pkg_add -D unsigned ./acwrd2tx-0.0.1.tgz
+cp -i acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz acwrd2tx-0.0.2.tgz
+doas pkg_add -D unsigned ./acwrd2tx-0.0.2.tgz
 /usr/local/bin/acwrd2tx --version
 ```
 
@@ -141,13 +141,13 @@ These commands install the program for your account in a folder under your home 
 
 ```sh
 mkdir -p "$HOME/.local"
-mkdir "$HOME/.local/acwrd2tx-0.0.1" && tar -xzf acwrd2tx-0.0.1-Ubuntu-24.04-x86_64.tar.gz --strip-components=1 -C "$HOME/.local/acwrd2tx-0.0.1"
+mkdir "$HOME/.local/acwrd2tx-0.0.2" && tar -xzf acwrd2tx-0.0.2-Ubuntu-24.04-x86_64.tar.gz --strip-components=1 -C "$HOME/.local/acwrd2tx-0.0.2"
 ```
 
 Use the full path below. The same command will work the next time you open a terminal.
 
 ```sh
-"$HOME/.local/acwrd2tx-0.0.1/bin/acwrd2tx" --version
+"$HOME/.local/acwrd2tx-0.0.2/bin/acwrd2tx" --version
 ```
 
 ### Install on macOS
@@ -191,7 +191,7 @@ Suppose the document is called `Letter.doc`. Replace that name in the command fo
 **Ubuntu**
 
 ```sh
-"$HOME/.local/acwrd2tx-0.0.1/bin/acwrd2tx" "Letter.doc" > "Recovered letter.txt"
+"$HOME/.local/acwrd2tx-0.0.2/bin/acwrd2tx" "Letter.doc" > "Recovered letter.txt"
 ```
 
 **Windows**
@@ -218,15 +218,15 @@ To read the letter on the screen without saving a file, leave out `> "Recovered 
 
 Compiling AcWrd2Tx turns the source code into a working program and two libraries on your computer. You need the Rust compiler, version 1.80 or later, and Cargo, the tool that comes with Rust and runs the build and tests. Each operating system also supplies tools that connect the compiled program to the system.
 
-Download the [source ZIP for version 0.0.1](https://github.com/AlfredoLlaquet/AcWrd2Tx/archive/refs/tags/v0.0.1.zip). **Keep this page open.** The ZIP includes the older README that shipped with the release.
+Download the [source ZIP for version 0.0.2](https://github.com/AlfredoLlaquet/AcWrd2Tx/archive/refs/tags/v0.0.2.zip).
 
 Choose an empty folder so you won’t overwrite any work from an earlier build. Extract the archive there.
 
-- **FreeBSD, OpenBSD, and Linux.** In your file manager, select the ZIP file and choose the option to extract it. If you use the command line and have `unzip` installed, put the ZIP in the empty folder, [open a terminal there](#check-the-download), and run `unzip AcWrd2Tx-0.0.1.zip`. Substitute the actual filename if your browser renamed the ZIP.
+- **FreeBSD, OpenBSD, and Linux.** In your file manager, select the ZIP file and choose the option to extract it. If you use the command line and have `unzip` installed, put the ZIP in the empty folder, [open a terminal there](#check-the-download), and run `unzip AcWrd2Tx-0.0.2.zip`. Substitute the actual filename if your browser renamed the ZIP.
 - **macOS.** Move the ZIP into the empty folder and double-click it in Finder.
 - **Windows.** Right-click the ZIP in File Explorer, select **Extract All**, and choose the empty folder as the destination.
 
-Find the folder named `AcWrd2Tx-0.0.1` that contains `Cargo.toml`, `Cargo.lock`, and the `src` folder. This is the **source folder**. Follow the instructions for your system below. Install any missing tools first. Use your regular account to build the program. Once the tools are installed, you can build and run the tests without an Internet connection.
+Find the folder named `AcWrd2Tx-0.0.2` that contains `Cargo.toml`, `Cargo.lock`, and the `src` folder. This is the **source folder**. Follow the instructions for your system below. Install any missing tools first. Use your regular account to build the program. Once the tools are installed, you can build and run the tests without an Internet connection.
 
 ### Prepare FreeBSD
 
@@ -283,7 +283,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ### Compile on BSD, Linux, or macOS
 
-The steps below work on FreeBSD, OpenBSD, Linux, and macOS. Open a terminal and use `cd` to go to the source folder. For instance, if you extracted the ZIP into an empty folder named `Word` in your home directory, type `cd "$HOME/Word/AcWrd2Tx-0.0.1"`. Adjust the path to match the folder you chose. Check that `ls` lists `Cargo.toml` before you continue.
+The steps below work on FreeBSD, OpenBSD, Linux, and macOS. Open a terminal and use `cd` to go to the source folder. For instance, if you extracted the ZIP into an empty folder named `Word` in your home directory, type `cd "$HOME/Word/AcWrd2Tx-0.0.2"`. Adjust the path to match the folder you chose. Check that `ls` lists `Cargo.toml` before you continue.
 
 Enter the commands one at a time. The first two show the versions of Rust and Cargo. If either command is missing, reopen the terminal after installation and return to the source folder. Check both versions again. Once Rust and Cargo are available, run the tests and look for `0 failed` in each group of results. Stop if a test fails. The last two commands build the program and ask it to identify itself.
 
@@ -295,7 +295,7 @@ cargo build --release --locked --offline
 ./target/release/acwrd2tx --version
 ```
 
-If you see `acwrd2tx 0.0.1`, you can run the program from the source folder without installing it. Type `echo "$HOME"` to see your home folder. Put a copy of `Letter.doc` there. The following command saves the text beside the letter. **Choose a different output name if `Recovered letter.txt` already exists.**
+If you see `acwrd2tx 0.0.2`, you can run the program from the source folder without installing it. Type `echo "$HOME"` to see your home folder. Put a copy of `Letter.doc` there. The following command saves the text beside the letter. **Choose a different output name if `Recovered letter.txt` already exists.**
 
 ```sh
 ./target/release/acwrd2tx "$HOME/Letter.doc" > "$HOME/Recovered letter.txt"
@@ -321,7 +321,7 @@ cargo build --release --locked --offline --target x86_64-pc-windows-msvc
 target\x86_64-pc-windows-msvc\release\acwrd2tx.exe --version
 ```
 
-The last command should print `acwrd2tx 0.0.1`. In the same window, type `echo %USERPROFILE%` to see your Windows account folder. If you put a copy of `Letter.doc` there, the command below saves the text beside it. **Choose a different output name if `Recovered letter.txt` already exists.**
+The last command should print `acwrd2tx 0.0.2`. In the same window, type `echo %USERPROFILE%` to see your Windows account folder. If you put a copy of `Letter.doc` there, the command below saves the text beside it. **Choose a different output name if `Recovered letter.txt` already exists.**
 
 ```bat
 target\x86_64-pc-windows-msvc\release\acwrd2tx.exe "%USERPROFILE%\Letter.doc" > "%USERPROFILE%\Recovered letter.txt"
@@ -343,19 +343,21 @@ A program that simply copied every stretch of printable text could put the greet
 
 AcWrd2Tx reads the instructions Word left for putting the letter back together. In formats that use a *piece table*, each entry identifies a stretch of text, tells us where to find it in the file, and gives it a place in the document. The reader visits the pieces in document order. It skips abandoned text that the table no longer mentions.
 
-That explains the privacy warning. A deletion recorded with **Track Changes** may still have a place in the document. Word can use formatting to hide it. AcWrd2Tx doesn’t decide whether to accept the change, so the words can appear in the text you recover.
+That explains the privacy warning. A deletion recorded with **Track Changes** may still have a place in the document. Word can use formatting to hide it. AcWrd2Tx leaves those words in the text. Version 0.0.2 [warns about one way Word records a deletion](docs/extensions.md#what-a-saved-deletion-means). Other changes can pass unnoticed.
 
 ### How the reader finds the text
 
 An old `.doc` can hold several named collections of bytes, called *streams*. Think of each as a file inside the document. The [code that opens these documents](src/cfb.rs) checks which blocks belong to each stream and whether their addresses and lengths fit inside the file. The [reader](src/lib.rs) looks for a stream named `WordDocument`. Its first few bytes tell us which set of rules to try.
 
 - [Word 97 and later](src/word97.rs) can keep the piece table in a separate stream named `0Table` or `1Table`. The document tells the reader which one to use. We followed Microsoft’s [Word binary format specification](https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/) and [compound file specification](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/).
-- [Word 6 and Word 95](docs/word6.md) can use the same kind of container while arranging the text and tables differently inside it. Applying the Word 97 rules would send the reader to the wrong addresses.
-- [Early Windows, DOS, and Macintosh files](docs/early.md) have their own ways of recording where the text starts and ends. Even the order of the bytes matters. Some Macintosh files store the number 256 as `01 00` in hexadecimal. A Windows reader using the opposite byte order would read those same bytes as 1. One Word 3 document arrived in MacBinary, a format that bundles the document with other Mac resources. AcWrd2Tx recognizes that particular layout, reads the document, and ignores the other resources.
+- [Word 6 and Word 95](docs/word6-research.md) can use the same kind of container while arranging the text and tables differently inside it. Applying the Word 97 rules would send the reader to the wrong addresses.
+- [Early Word for Windows and OS/2](docs/windows.md) stores the text in the document itself. Some Windows files have a list of edits. Following the list lets the reader put the words back in order and leave out passages the author removed.
+- [Word for DOS and SCO Xenix](docs/dos.md) can leave two independent records of where the writing ends. One describes the formatting of characters, the other the formatting of paragraphs. When a document lacks its final paragraph break, the two records can tell us whether we have the whole passage.
+- [Classic Macintosh Word](docs/macintosh.md) stores the document in what the Mac calls the *data fork*. A second part, the *resource fork*, can hold other information. AcWrd2Tx can open the data fork alone and recognizes one MacBinary layout that bundles the two together. If you have a BinHex archive, decode the archive first and keep the data fork.
 
 Word 97 and later divide the writing into parts called *stories*. AcWrd2Tx returns the main text first, followed by footnotes, headers and footers, endnotes, text boxes, and text boxes in headers. A footnote may therefore appear several pages’ worth of text after the sentence it explains. The reader skips the separate collection of comments.
 
-The reader puts a line break at the end of each paragraph and preserves manual line breaks. A table cell boundary usually becomes a tab.
+The reader puts a line break at the end of each paragraph and preserves manual line breaks. In a [Word table](docs/tables.md), the same character can mean either “end of cell” or “end of row.” The reader checks the formatting of that paragraph to decide whether to put a tab or a line break there.
 
 A Word *field* can hold both an instruction and the result Word last displayed. For a hyperlink, the reader keeps the displayed words and skips the instruction containing the address. It never recalculates a field, so the result can be out of date. The earliest DOS and Macintosh readers don’t interpret field instructions.
 
@@ -415,7 +417,7 @@ If you installed a package, use the following locations. On Windows the paths as
 | System | Where the installer puts the libraries and `acwrd2tx.h` | Where to find the C++ search example |
 | --- | --- | --- |
 | FreeBSD, OpenBSD, and macOS | The libraries go in `/usr/local/lib` and the header in `/usr/local/include`. | `/usr/local/share/doc/acwrd2tx/examples/search.cpp` |
-| Ubuntu | Look in the `lib` and `include` folders under `$HOME/.local/acwrd2tx-0.0.1`. | `$HOME/.local/acwrd2tx-0.0.1/share/doc/acwrd2tx/examples/search.cpp` |
+| Ubuntu | Look in the `lib` and `include` folders under `$HOME/.local/acwrd2tx-0.0.2`. | `$HOME/.local/acwrd2tx-0.0.2/share/doc/acwrd2tx/examples/search.cpp` |
 | Windows | Under `%LOCALAPPDATA%\Programs\AcWrd2Tx`, look in `lib` for the static library, `bin` for the shared library, and `include` for the header. | `%LOCALAPPDATA%\Programs\AcWrd2Tx\examples\search.cpp` |
 
 On Windows, the `lib` folder also contains `acwrd2tx.dll.lib`. Give that file to Microsoft’s linker when you want your program to load `acwrd2tx.dll` at run time. The [Windows guide](packaging/windows/README.md) explains which system libraries to include if you choose the static library instead.
@@ -443,7 +445,7 @@ The C++ example looks for an exact sequence of UTF-8 bytes and reports where the
 For a working example on Ubuntu, use the [installed package](#install-on-ubuntu) and the C++ compiler included in [the Linux build tools](#prepare-linux). Put a copy of `Letter.doc` in a new folder and open a terminal there. The first line names the installation folder. The `c++` command continues onto the next line, so copy both lines, including the backslash. It creates a program named `search-letter` that knows where to find the installed shared library. The last line runs the search.
 
 ```sh
-prefix="$HOME/.local/acwrd2tx-0.0.1"
+prefix="$HOME/.local/acwrd2tx-0.0.2"
 c++ -std=c++17 -I"$prefix/include" "$prefix/share/doc/acwrd2tx/examples/search.cpp" \
     -L"$prefix/lib" -Wl,-rpath,"$prefix/lib" -lacwrd2tx -o search-letter
 ./search-letter "Letter.doc" "Café"
@@ -451,105 +453,71 @@ c++ -std=c++17 -I"$prefix/include" "$prefix/share/doc/acwrd2tx/examples/search.c
 
 If the document begins with `Café`, you’ll see `Found at byte 0.` If the document contains only `café` with a lowercase `c`, you’ll see `No match.` Replace `Café` with any word or phrase you want to find.
 
-### How we tested version 0.0.1
+### How we tested version 0.0.2
 
-We wanted to answer three different questions. Can the reader make sense of files that people actually saved? When we know every character in advance, how much comes back? What does the program do when a document ends halfway through a word or a table?
+In one manuscript, version 0.0.1 found a hyperlink, printed the words leading up to it, and lost most of what followed. The program had returned text. A test that asked only whether the program could read the document would have counted that as a success.
+
+We kept three questions separate. How many documents could the program open? Where we knew what the author wrote, did we get every character back in order? Where we had no such copy, could we explain why two programs read the same document differently?
 
 #### Which old documents we could read
 
-We collected 146 publicly available files. Two collections contained an identical file, so we kept one copy. We left out another document because parts of it closely resembled parts of two files in a different collection. The three may have shared a template.
+We started with the [144 files from version 0.0.1](docs/corpus.md). We added 11,475 distinct files from public archives, official publications, historical software collections, and tests other programmers had assembled. The collection includes templates, damaged documents, and other kinds of files we expected the program to refuse. We counted identical copies once.
 
-We divided the remaining 144 files into two groups, keeping whole collections, related versions, and translations together. We set aside 58 files to find out how the reader would do on documents we had never used to improve it.
+| What happened with the same 11,619 files | Version 0.0.1 | Version 0.0.2 |
+| --- | ---: | ---: |
+| The reader returned text without a warning. | 9,888 | 9,846 |
+| The reader returned text with a warning. | 1,106 | 1,481 |
+| The reader couldn’t read the document. | 625 | 292 |
+| **Total successful readings** | **10,994** | **11,327** |
+| Of those, how many contained more than spaces, tabs, or line breaks? | 10,956 | 11,280 |
 
-| When we used the files | Sources | Files |
-| --- | --- | ---: |
-| While writing the reader | Apache POI (38), Sembiance (34), Open Preservation Foundation (8), libmwaw (5), and the World Wide Web Consortium (1) | 86 |
-| When we evaluated the reader | LibreOffice Writer (40), the World Intellectual Property Organization (13), and the International Telecommunication Union (5) | 58 |
+Version 0.0.2 could open **333 more files**. It still opened every file its predecessor could read. Some new warnings describe problems the earlier reader didn’t report. The [comparison report](docs/comparison.md) gives the results for each collection and instructions for repeating the tests.
 
-Of the first 86 files, 39 yielded text without warnings and 37 with warnings. AcWrd2Tx recognized four encrypted documents. It declined to read the other six files. The collections identified four of those as IBM DisplayWrite or WordPerfect documents. We couldn’t establish the format of the other two.
+As the collections arrived, an independent reviewer set aside related documents before the reader authors examined them. In all, we held back 3,401 files. On the first attempt, the new reader opened 3,282 of them, up from 3,191. We then used four of the remaining files to correct two mistakes. The program now recognizes the style sheet names in two German documents and can separate the text of two contracts from their glossaries. The [independent evaluation](docs/evaluation.md) preserves the first results so those four files won’t count as fresh evidence for the corrections they helped us make.
 
-We tried 57 of the files we had set aside, then repeated the test with a Word template added. The results for the first 57 stayed the same. All 58 yielded text without warnings. Only one used a Word 6 or Word 95 format. None came from the earliest DOS, Windows, or Macintosh families.
-
-In all, **AcWrd2Tx returned text from 134 unencrypted Word documents**, 97 without warnings and 37 with warnings. That tells us the reader could open those documents. To find out whether a particular name or footnote survived, we’d need a copy of the original text to compare it with.
-
-A [separate program](corpus/identify.py) examined the information Word recorded inside each file. The version numbers in the table identify the **file format**. A document can use the Word 97 format even if someone saved it years later. We couldn’t establish which program originally wrote each file.
-
-| Format | Documents that yielded text | What we learned |
-| --- | ---: | --- |
-| Word for DOS | 5 | Three files used an identifier shared by several early releases. Two came from the 5.0–5.4 family. We couldn’t verify Word 1 for DOS. |
-| Classic Macintosh | 14 | We found one possible Word 1.x document, three Word 3 documents, two Word 4 documents, and eight in a format shared by Word 5 and 5.1. |
-| Early Windows | 3 | One used the Word 1.x format and two used Word 2.0. All three were ordinary saves. |
-| Word 6 and 95 | 20 | The files included Macintosh and Japanese examples. Thirteen produced warnings. |
-| Word 97, 2000, and 2002 | 31 | Seven used the Word 97 format, seven used Word 2000, and 17 used Word 2002. All yielded text without warnings. |
-| Word 2003 | 28 | Two documents used unusual variations that produced warnings. |
-| Later saves in the Word 2007 binary format | 33 | All returned text without warnings. These were old-style binary documents, distinct from `.docx` files. |
-
-All 22 early DOS, Macintosh, and Windows files came with warnings. We couldn’t verify a genuine backup, a Word document from Xenix, or one from OS/2. Word 5.5 and 6 for DOS remain unsupported. The [compatibility guide](docs/compatibility.md) gives the evidence for each version. To repeat the tests, see the [collection notes](docs/corpus.md), [list of sources and file checksums](corpus/manifest.csv), and [individual results](corpus/results.tsv). We provide the information needed to identify each document and leave the documents with their publishers.
-
-An unusual opportunity to check the order of the words came from the World Wide Web Consortium. It publishes the 1989 proposal for the World Wide Web both as a [Word 4 document for the Macintosh](https://www.w3.org/History/1989/proposal) and as a [human transcription](https://www.w3.org/History/1989/proposal.html). Word had scattered the text across 202 pieces. We compared words and punctuation in order, ignoring spacing. We found 5,649 matches among 5,834 items in the recovered text and 5,857 in the transcription. The transcription adds an introduction. The Word document includes footnotes and headings that repeat at the top of the page. Our [comparison of the two editions](docs/early.md#independent-comparison-with-the-web-proposal) accounts for those differences.
+The [compatibility guide](docs/compatibility.md) explains how far the evidence takes us. Publishers’ descriptions and independent checks identified [500 non-English documents](docs/collections.md#which-languages-we-could-corroborate) in six languages. All 500 opened. We decoded all 200 Macintosh documents we had previously set aside because they came wrapped in BinHex. We recovered text from one document for SCO Xenix. The layout of the first Multi-Tool Word remains uncertain. Word 6 for DOS is unsupported.
 
 #### How we checked every character
 
-For most public documents, we had no independent copy of the text. So we designed [a second test](tests/international.py). We wrote down the text first, then used LibreOffice Writer to save it in Word format. We asked both Writer and AcWrd2Tx to read the resulting documents. Comparing each program’s answer with the text we started with let us check whether Writer itself had changed anything in the process.
+For 26 of the public documents we had a complete comparison ready before the test. One came from a separate plain text copy. For the other 25, a reviewer worked out the text directly from the stored bytes. Version 0.0.1 matched 14. The first attempt with the new reader matched 22. After the corrections, **25 of the 26 matched exactly**.
 
-We made 75 short documents covering 72 languages. Serbian appears in both Latin and Cyrillic, Punjabi in Gurmukhi and Shahmukhi, and Chinese in simplified and traditional characters. Two more documents mixed languages and scripts. We made the last five from [69 sentences](tests/data/tatoeba.tsv) that contributors to Tatoeba had placed in the public domain through the CC0 dedication.
+The remaining document illustrates how even a carefully prepared answer can go astray. The reviewer found 45 capital Ys. The Macintosh document selected a font called Symbol for those letters. In that font, a Y stands for the Greek letter Ψ. Both AcWrd2Tx and an independent Macintosh reader called libmwaw returned Ψ in all 45 places. We kept the original comparison and reported the disagreement.
 
-The [examples](tests/data/languages.tsv) include Catalan middle dots, Vietnamese accents, Japanese and Korean text, and Arabic and Hebrew alongside Latin letters, numbers, and punctuation. We checked the order in which the characters were stored. We didn’t try to reproduce vertical writing or rearrange older text saved in the order it appeared on the printed page.
+For a separate test, we used [our own passages in 72 languages](tests/data/languages.tsv) and [69 public-domain sentences from Tatoeba](docs/accuracy.md#documents-with-known-text). We saved 82 Word documents with LibreOffice Writer. **All 155,558 characters came back in order**, including spaces, accents, tabs, and paragraph breaks. In every document the C++ example found a phrase at the expected position and correctly reported that a second phrase was absent.
 
-We expected one line break at the end of each paragraph, including the last. A tab had to remain a tab. Spaces, capitalization, and the original way of writing each accent had to survive. **Both programs reproduced the text of all 82 documents byte for byte in UTF-8.** AcWrd2Tx issued no warnings. In each document the C++ example found the first occurrence of a phrase at the expected byte and correctly reported that a second phrase was absent.
-
-Unicode assigns a number, called a *code point*, to each letter, mark, or other symbol it defines. We compared 155,558 code points in all. One long document accounted for 147,456 of them. Its 4,096 numbered paragraphs repeated the word for “book” in several languages. That document tested whether characters stayed in order over a long stretch of text. The short examples gave us most of the variety.
-
-We used [one more document](tests/data/stories.fodt) to check where text from different parts of a page ended up. All nine passages appeared once and in the expected order. A tab separated two table cells. The words of a hyperlink survived. Its address and a comment stayed out. This test checked the placement of the passages without requiring an exact amount of space between them.
-
-Writer calls its export option “MS Word 97,” but **all 82 documents used the Word 2002 binary format**. We had no historical editions of Word in those languages to test. In the public collection, the World Intellectual Property Organization and the International Telecommunication Union identified 18 non-English documents representing 15 distinct works. Four each were in Arabic, Chinese, and Russian, and three each in French and Spanish. We kept 11 tentative language identifications out of that count.
-
-To check the older character tables separately, we compared 8,184 entries across 33 single-byte tables with Microsoft’s and Apple’s published mappings. All matched, including 128 positions with no assigned character. All 7,915 assigned values in Microsoft’s Japanese code page 932 also matched. Choosing the right table for a particular file is harder. In one Japanese document the same code, `0x20A5`, appeared four times. We still don’t know which character the author meant. AcWrd2Tx warned us and inserted a replacement character at each position. The reader can handle Chinese and Korean in Unicode, but it can’t yet decode the older character sets for those languages.
-
-The [accuracy report](docs/accuracy.md) explains how to repeat the comparisons. The [results for each document](tests/data/controlled.tsv) include the language, writing system, length, and outcome of each search.
+Writer used the Word 2002 binary format for all 82 documents. Our [experiments with historical software](docs/laboratory.md) yielded sample documents, but we couldn’t establish permission to install and run an original copy of Word. We therefore [constructed examples](tests/historical.py) to test individual features of earlier formats. The distinction matters. An example we build can tell us whether the reader follows a particular set of instructions. Only a document from the original application can show us whether Word ever wrote those instructions that way.
 
 #### Where Antiword and AcWrd2Tx disagreed
 
-We used [a comparison program](tools/compare.py) to run AcWrd2Tx and a separate copy of Antiword 0.37-17 on the public collection. Both programs returned text for 106 files. None of those pairs matched byte for byte.
+We [examined all 106 original comparisons](docs/disagreements.md). In 47, neither reader’s sequence of letters and digits appeared intact in the other’s result. Moving one table cell ahead of another can produce that discrepancy even when both programs recover every letter. In 14 of the 47 the programs made different choices about what to include. In two, Antiword misread characters. Thirty had more than one cause. We still can’t explain a single extra digit in the last document.
 
-- In six pairs the only difference was an extra line break at the beginning of Antiword’s output.
-- In another 25 pairs the characters matched in order after we removed ordinary spaces, tabs, and line endings from both copies.
-- In the remaining 75 pairs the content or order differed. Antiword produced more vertical bars in 40 of those cases, often to draw tables. In one file, Word recorded 34 positions for the main text. AcWrd2Tx returned 34 characters. Antiword returned 1,462, including 40 vertical bars.
+We found another problem even in documents where the letters and digits agreed. In a [table we made to test the problem](docs/tables.md), a reader looking for the words “North” and “South” could find both. A reader trying to tell where the table ended would have found the next paragraph on the same line. Checking how Word marked the end of each row changed the separators in 39 of the original documents.
 
-We also compared just the letters and digits in those 75 pairs. In 15 pairs they matched. In 11, AcWrd2Tx’s output contained Antiword’s entire sequence of letters and digits. In two, Antiword’s output contained AcWrd2Tx’s entire sequence. In the remaining 47, neither sequence contained the other. That last comparison throws away punctuation and some accents. It helped us locate differences, but it can’t tell us which reader was right. The [examples in the report](docs/accuracy.md#public-documents-and-an-independent-reader) show how we investigated differences involving headers, Cyrillic letters, and Japanese text.
+In the [manuscript with the hyperlink](docs/extensions.md#what-happened-to-the-text-after-a-hyperlink), Word had recorded a list of fields. Checking that list let us distinguish the real fields from 13 characters the old reader mistook for the start of another field. The new reader recovered the rest of the manuscript. **All 46,779 letters and digits** in the main text agreed in order with an independent reading by Writer. That comparison leaves punctuation and spacing open.
 
 #### How the reader handles damaged files
 
-We ran 51 tests of individual parts of the Rust code and five tests of how those parts work together. We repeated them with the build used for debugging and with the optimized build intended for distribution. All passed.
+We ran 102 tests of individual parts of the reader and five tests of how those parts work together. We repeated them with the build used for debugging and with the optimized build intended for distribution. All passed.
 
-One [test](tests/limits.rs) generated 4,096 Word 2 for Windows examples from a known set of characters. We removed the end of each document to make 4,096 damaged copies. We also generated 4,096 sequences of bytes that didn’t start like any recognized document. The reader recovered the expected text from every complete example, identified every shortened copy as damaged, and rejected every unrecognized sequence. We ran all 12,288 cases twice with each build and got the same answers both times.
+We also [generated documents in 40 layouts](tests/layouts.py). First we checked the exact text. Then we cut each document short. Finally we gave the reader the intact document but allowed one byte less than it needed to return the text. In the last two trials, the reader had to report the problem and return no text. All 7,680 trials across the two builds gave the expected results.
 
-The [command-line tests](tests/check_cli.py) included encrypted files, incomplete characters, and damaged links between blocks of data. We ran 40 cases twice per build, allowing each process five seconds to finish. No process timed out. We marked two input files as read-only and checked their contents and modification times after the tests. Both remained unchanged. We also checked that a paused reader could wait while a second reader finished and that cancellation discarded the unfinished result.
-
-A small file can still make a reader do a great deal of work. Besides limiting the input to 64 MiB and the text to 32 MiB, AcWrd2Tx keeps two counts for each document.
-
-- It adds up requests for space to hold data as it works. The limit is 384 MiB. Freeing a buffer doesn’t erase the earlier request from the count. You can’t use this number to predict how much memory the program will need at any one time.
-- It counts work such as reading bytes from streams and processing table entries. The limit is 536,870,912 units of work. How long that takes depends on the computer.
-
-We also tested a field containing another field, which in turn contained another, and so on. The reader returned the expected text with 64 levels. At 65, it reported that it had reached a limit and returned no text.
-
-We used AddressSanitizer and UndefinedBehaviorSanitizer to check the C program that called each library. These tools can catch errors such as reading past the end of a block of memory. They found no such errors in the C program. They didn’t check the Rust library itself. Our test environment prevented a third tool, LeakSanitizer, from checking whether the program left memory allocated after it had finished using it. The [robustness report](docs/robustness.md) gives the exact limits, commands, and results. Other forms of damage may still expose problems we haven’t seen.
+The [command-line tests](tests/check_cli.py) checked 40 cases twice, including encrypted documents, broken links between parts of a file, and incomplete characters. The [report on damaged documents](docs/robustness.md) explains how the program limits memory requests and the work it will do, and how to repeat the checks.
 
 #### How we tested the packages
 
-FreeBSD was the first system we designed for and the first one we asked GitHub to build on. Twice, the download of the FreeBSD virtual machine failed before the system could start. In the meantime, we completed the first successful compilation on Linux. We switched to another provider of virtual machines and built the packages inside FreeBSD 15.1 and OpenBSD 8.0.
+We [installed a preliminary build on six systems](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49192197158). The [release page](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/tag/v0.0.2) links to the separate run that builds the downloads. Publication requires all six installation checks to pass on the same revision.
 
-| System | What we installed and checked |
+| System | What the test does |
 | --- | --- |
-| [FreeBSD 15.1](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262252234) | We installed the native package in a fresh system. The package manager checked the installed files. The reader worked without Antiword or LibreOffice. |
-| [OpenBSD 8.0](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262251947) | We verified the signed list of checksums for the OpenBSD ports archive. The ports system compiled and tested the reader, made a package, and installed it. |
-| [Ubuntu 24.04](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262252336) | We unpacked the archive into an empty folder and ran the programs from that copy. |
-| [macOS 15.8.3 on Apple silicon](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262252337) | We checked the disk image, opened it, installed the package, verified the installation record, and ejected the image. |
-| [Windows Server 2025 on x64](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262252243) | We installed the reader in a folder whose name contained a space, ran the tests, and verified that the uninstaller removed the program. |
-| [Windows 11 on Arm](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151262621796) | We used the same x64 installer, checked the text returned by the program under emulation, and uninstalled it. |
+| FreeBSD 15.1 | Installs the native package and asks the package manager to check the installed files. |
+| OpenBSD 8.0 | Checks the ports archive, builds a package through the ports system, and installs the package. |
+| Ubuntu 24.04 | Unpacks the archive in an empty folder and runs the tests there. |
+| macOS 15 on Apple silicon | Checks and opens the disk image, installs the package inside it, checks the installation record, and ejects the image. |
+| Windows Server 2025 on x64 | Installs the program in a folder whose name contains a space, tests the installed copy, and checks that the uninstaller removes it. |
+| Windows 11 on Arm | Runs the same x64 installer and reader under emulation, checks the text, and removes the program. |
 
-These were automated installations. For example, the Mac test didn’t tell us what Finder would display when someone opened the unsigned package after downloading it in a browser.
+Each installation runs [121 portable examples](tests/portable.py) and [25 historical examples](tests/historical.py). The latter include four incomplete or unsupported documents the reader must refuse. On the five systems where we build packages, we also compile and run a [C program](tests/consumer.c) with each installed library. The [C++ example](examples/search.cpp) searches for words in several languages, a phrase that crosses a row boundary, and passages that should have disappeared after editing.
 
-On the five systems where we built packages, we compiled and ran the C test program twice, once with each installed library. The [Unix installation tests](tests/installed.sh) and the [Windows build script](packaging/windows/build.ps1) show the commands. The C++ example searched for accented words, Arabic and Hebrew text, and Japanese characters. We also checked that searches missed a discarded passage and a hyperlink instruction.
+These are automated tests. They can’t tell us what Finder will show when someone opens a downloaded, unsigned installer. We haven’t tested Windows 10 or Windows 11 on an x64 processor.
 
-All six installations produced exactly the same bytes for the same [79 examples](tests/portable.py). The [publication job](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49171225945/job/151263246189) checked the files attached to the draft release, published version 0.0.1, and downloaded the packages again to verify their checksums. The [build and test report](docs/verification.md) explains how to repeat the tests and make each package.
+The [publication program](packaging/release.py) checks every file attached to the draft against the tested build. After publication it checks that GitHub has made the release immutable, that the tag identifies the tested source, and that every download in this guide matches its checksum.

@@ -1,5 +1,7 @@
 # Word files from before compound documents
 
+> This report records version 0.0.1. See the [findings for 0.0.2](compatibility.md) for the additional evidence and current limits.
+
 AcWrd2Tx reads a limited set of early Word layouts. Every successful extraction from these formats carries a warning. A document’s header can identify a layout without telling us which application, update, language or computer wrote the document. A DOS version byte of zero spans several releases. Certifying a document as a Word 1.0 original on that evidence would give a single zero the authority of a notary public.
 
 ## What we checked

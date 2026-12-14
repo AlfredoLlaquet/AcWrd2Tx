@@ -1,5 +1,7 @@
 # How closely does AcWrd2Tx recover the text?
 
+> This report records version 0.0.1. See the [findings for 0.0.2](comparison.md) for the additional evidence and current limits.
+
 We used two different kinds of evidence. For documents we made, we knew the original text before writing any Word files. We could count every difference. For existing public documents, an independent reader gave us a second interpretation. A disagreement between readers often takes more work to explain than a mismatch with a known original.
 
 ## Documents with known text

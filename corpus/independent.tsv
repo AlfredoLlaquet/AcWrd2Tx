@@ -1,0 +1,107 @@
+scope	group	input	version	status	expected	received	assessment	missing	extra	substitutions	moved
+Original	DOS-early	ef12725eb0fdc1675f84	0.0.1	1	15	15	Exact	0	0	0	0
+Original	DOS-early	ef12725eb0fdc1675f84	First	1	15	15	Exact	0	0	0	0
+Original	DOS-5	05158815e4c81b57471c	0.0.1	1	6	6	Exact	0	0	0	0
+Original	DOS-5	05158815e4c81b57471c	First	1	6	6	Exact	0	0	0	0
+Original	DOS-5-850	c78d4e4af39dce653331	0.0.1	1	9	9	Exact	0	0	0	0
+Original	DOS-5-850	c78d4e4af39dce653331	First	1	9	9	Exact	0	0	0	0
+Original	Windows-1	981fde05672c19d76ae8	0.0.1	1	26	26	Exact	0	0	0	0
+Original	Windows-1	981fde05672c19d76ae8	First	1	26	26	Exact	0	0	0	0
+Original	Windows-2	3720764bb3100ac675b6	0.0.1	1	11	11	Exact	0	0	0	0
+Original	Windows-2	3720764bb3100ac675b6	First	1	11	11	Exact	0	0	0	0
+Original	Mac-3-full	a5402b20c92d69a7d47b	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-3-full	a5402b20c92d69a7d47b	First	1	18	18	Exact	0	0	0	0
+Original	Mac-4-full	19ca2f1d135097dfe393	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-4-full	19ca2f1d135097dfe393	First	1	18	18	Exact	0	0	0	0
+Original	Mac-5-full	22d28457f6c1c0ada215	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-5-full	22d28457f6c1c0ada215	First	1	18	18	Exact	0	0	0	0
+Original	Word-101-full	d2d97d84d6a3199f6845	0.0.1	1	17	17	Exact	0	0	0	0
+Original	Word-101-full	d2d97d84d6a3199f6845	First	1	17	17	Exact	0	0	0	0
+Original	Word-104-full	1371c316a42f1b210231	0.0.1	1	17	17	Exact	0	0	0	0
+Original	Word-104-full	1371c316a42f1b210231	First	1	17	17	Exact	0	0	0	0
+Original	Mac-3-edited	ac8890a5a827a3c1fe75	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-3-edited	ac8890a5a827a3c1fe75	First	1	18	18	Exact	0	0	0	0
+Original	Mac-4-edited	59c96e4f21a71e21603d	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-4-edited	59c96e4f21a71e21603d	First	1	18	18	Exact	0	0	0	0
+Original	Mac-5-edited	541010aec8ce6998821a	0.0.1	1	18	18	Exact	0	0	0	0
+Original	Mac-5-edited	541010aec8ce6998821a	First	1	18	18	Exact	0	0	0	0
+Original	Word-101-edited	93517fa1080a4b859c68	0.0.1	1	17	17	Exact	0	0	0	0
+Original	Word-101-edited	93517fa1080a4b859c68	First	1	17	17	Exact	0	0	0	0
+Original	Word-104-edited	82759cb104623e9e97d2	0.0.1	1	17	17	Exact	0	0	0	0
+Original	Word-104-edited	82759cb104623e9e97d2	First	1	17	17	Exact	0	0	0	0
+Original	empty	5b3071a45aa6e772fd52	0.0.1	0	28	28	Different	0	0	3	0
+Original	empty	5b3071a45aa6e772fd52	First	0	28	28	Exact	0	0	0	0
+Original	paragraphs	ba2a2635274926c7063f	0.0.1	0	32	32	Different	0	0	2	0
+Original	paragraphs	ba2a2635274926c7063f	First	0	32	32	Exact	0	0	0	0
+Original	nested	0f115893ecb5c39a0be7	0.0.1	0	44	44	Different	0	0	6	0
+Original	nested	0f115893ecb5c39a0be7	First	0	44	44	Exact	0	0	0	0
+Original	DOS-5.5	780f2daecd3c1383e577	0.0.1	3	15	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	DOS-5.5	780f2daecd3c1383e577	First	3	15	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	OS2	a532d4f45f1051d59cbe	0.0.1	3	11	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	OS2	a532d4f45f1051d59cbe	First	3	11	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	Windows-1-edited	f9ad65b2fab6fe582e25	0.0.1	3	17	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	Windows-1-edited	f9ad65b2fab6fe582e25	First	1	17	17	Exact	0	0	0	0
+Original	Windows-2-edited	e281c17f8a813d8b2025	0.0.1	3	17	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Original	Windows-2-edited	e281c17f8a813d8b2025	First	1	17	17	Exact	0	0	0	0
+Public	Macintosh	041766c12a7d8f0fc537	0.0.1	1	1148	1148	Exact	0	0	0	0
+Public	Macintosh	041766c12a7d8f0fc537	First	1	1148	1148	Exact	0	0	0	0
+Public	Macintosh	bd6a2421a87cb224a87b	0.0.1	1	3022	3022	Exact	0	0	0	0
+Public	Macintosh	bd6a2421a87cb224a87b	First	1	3022	3022	Exact	0	0	0	0
+Public	Macintosh	06e5103181790b5891d9	0.0.1	1	5226	5226	Exact	0	0	0	0
+Public	Macintosh	06e5103181790b5891d9	First	1	5226	5226	Exact	0	0	0	0
+Public	Macintosh	3799b05ef45ca8b0d23b	0.0.1	1	1404	1404	Exact	0	0	0	0
+Public	Macintosh	3799b05ef45ca8b0d23b	First	1	1404	1404	Exact	0	0	0	0
+Public	Macintosh	3e8473ca786dfd7a4c64	0.0.1	1	1756	1756	Exact	0	0	0	0
+Public	Macintosh	3e8473ca786dfd7a4c64	First	1	1756	1756	Different	0	0	45	0
+Public	Swedish Windows 2.x	92a7a272c4997da4bee2	0.0.1	1	307	307	Exact	0	0	0	0
+Public	Swedish Windows 2.x	92a7a272c4997da4bee2	First	1	307	307	Exact	0	0	0	0
+Public	Swedish Windows 2.x	193d36ca6409092b2960	0.0.1	1	1204	1204	Exact	0	0	0	0
+Public	Swedish Windows 2.x	193d36ca6409092b2960	First	1	1204	1204	Exact	0	0	0	0
+Public	Swedish Windows 2.x	f033bafd786a1b4396f7	0.0.1	1	521	521	Exact	0	0	0	0
+Public	Swedish Windows 2.x	f033bafd786a1b4396f7	First	1	521	521	Exact	0	0	0	0
+Public	Swedish Windows 2.x	b50472de0ce660caf9c8	0.0.1	1	404	404	Exact	0	0	0	0
+Public	Swedish Windows 2.x	b50472de0ce660caf9c8	First	1	404	404	Exact	0	0	0	0
+Public	Swedish Windows 2.x	d9891c2751baf9f32662	0.0.1	1	1890	1890	Exact	0	0	0	0
+Public	Swedish Windows 2.x	d9891c2751baf9f32662	First	1	1890	1890	Exact	0	0	0	0
+Public	Swedish Windows 2.x	4f7c307a80aad6216b99	0.0.1	1	484	484	Exact	0	0	0	0
+Public	Swedish Windows 2.x	4f7c307a80aad6216b99	First	1	484	484	Exact	0	0	0	0
+Public	Swedish Windows 2.x	38619d8f3c3cf7634406	0.0.1	1	397	397	Exact	0	0	0	0
+Public	Swedish Windows 2.x	38619d8f3c3cf7634406	First	1	397	397	Exact	0	0	0	0
+Public	Swedish Windows 2.x	0951e2ef0fa18134f736	0.0.1	1	586	586	Exact	0	0	0	0
+Public	Swedish Windows 2.x	0951e2ef0fa18134f736	First	1	586	586	Exact	0	0	0	0
+Public	Windows 1.x	10689c1f0ca75366ff9b	0.0.1	1	729	754	Different	0	25	0	0
+Public	Windows 1.x	10689c1f0ca75366ff9b	First	1	729	729	Exact	0	0	0	0
+Public	Windows 1.x	3398665d5a2bed654524	0.0.1	3	601	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	Windows 1.x	3398665d5a2bed654524	First	3	601	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	27862fce311d1860f22c	0.0.1	3	601	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	27862fce311d1860f22c	First	3	601	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	24a97bac801fe5e85a08	0.0.1	3	47	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	24a97bac801fe5e85a08	First	1	47	47	Exact	0	0	0	0
+Public	OS/2	39bb2b7e195ae3c695e6	0.0.1	3	63	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	39bb2b7e195ae3c695e6	First	1	63	63	Exact	0	0	0	0
+Public	OS/2	9098f97acb9c9ca477e1	0.0.1	3	113	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	9098f97acb9c9ca477e1	First	1	113	113	Exact	0	0	0	0
+Public	OS/2	a11f5b100048982d66e3	0.0.1	3	113	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	a11f5b100048982d66e3	First	1	113	113	Exact	0	0	0	0
+Public	OS/2	d7410035d26a94f55c5a	0.0.1	3	163	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	d7410035d26a94f55c5a	First	1	163	163	Exact	0	0	0	0
+Public	OS/2	ea720e84ef07666f53ce	0.0.1	3	163	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	OS/2	ea720e84ef07666f53ce	First	1	163	163	Exact	0	0	0	0
+Public	Windows 2.x fast	48cbd29697c84fac604a	0.0.1	3	1373	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	Windows 2.x fast	48cbd29697c84fac604a	First	1	1373	1373	Exact	0	0	0	0
+Public	Windows 2.x fast	c0ea5fdc6eef2dafef5f	0.0.1	3	1950	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	Windows 2.x fast	c0ea5fdc6eef2dafef5f	First	1	1950	1950	Exact	0	0	0	0
+Public	DOS 5.5	6c9d3cfcf7190f0d94b1	0.0.1	3	1912	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	DOS 5.5	6c9d3cfcf7190f0d94b1	First	3	1912	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Public	Apache	1a669e07ed942a41d36c	0.0.1	0	1810	1810	Exact	0	0	0	0
+Public	Apache	1a669e07ed942a41d36c	First	0	1810	1810	Exact	0	0	0	0
+Regression	Windows 1.x	3398665d5a2bed654524	Revised	1	601	601	Exact	0	0	0	0
+Regression	OS/2	27862fce311d1860f22c	Revised	1	601	601	Exact	0	0	0	0
+Regression	DOS 5.5	6c9d3cfcf7190f0d94b1	Revised	1	1912	1912	Exact	0	0	0	0
+Regression	DOS newsletter	2133e6f22f073bb69fd6	Revised	1	5727	5727	Exact	0	0	0	0
+Follow-up	DOS-5-DFV	a775e4444f3164a26d92	Revised	1	11	11	Exact	0	0	0	0
+Follow-up	DOS-5.5-DFV	a3d46fa6bde73ef0ae04	Revised	1	8	8	Exact	0	0	0	0
+Follow-up	Windows-glossary	eb44d4813e2b4e014e0b	Revised	3	14	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Follow-up	OS2-glossary	420912aa2b8e7317c134	Revised	3	14	unavailable	No text	unavailable	unavailable	unavailable	unavailable
+Follow-up	Windows-indexed	858871e76d02fd68c71d	Revised	1	14	14	Exact	0	0	0	0
+Follow-up	OS2-indexed	38bff36e4a6b856d46bb	Revised	1	14	14	Exact	0	0	0	0

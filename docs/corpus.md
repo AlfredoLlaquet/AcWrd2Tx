@@ -1,5 +1,7 @@
 # The public document collection
 
+> This report records version 0.0.1. See the [findings for 0.0.2](collections.md) for the additional evidence and current limits.
+
 The [manifest](../corpus/manifest.csv) identifies 144 distinct files, totaling 17,740,633 bytes. The files came from eight public collections. Some are published historical documents. Others are examples or regression tests. The collection includes 134 apparently unencrypted Word files, four encrypted Word files and six comparison files. A recognized header alone cannot establish that a document is intact or that a particular version of Microsoft Word wrote it.
 
 ## Reproduce the collection

@@ -45,8 +45,11 @@ def checksum_list(hashes):
 def check_readme():
     readme = Path("README.md").read_text(encoding="utf-8")
     require("(" + BASE + "/releases/tag/" + TAG + ")" in readme, "Missing release link.")
-    for name in FILES:
-        require("(" + DOWNLOAD + name + ")" in readme, "Missing download link for " + name)
+    links = set(re.findall(r"\((" + re.escape(BASE + "/releases/download/") + r"[^)]+)\)", readme))
+    require(links == {DOWNLOAD + name for name in FILES},
+            "The download links must point to exactly the six files in this release.")
+    require("(" + BASE + "/archive/refs/tags/" + TAG + ".zip)" in readme,
+            "The source archive must match the release tag.")
 
 
 def assemble(folder):
