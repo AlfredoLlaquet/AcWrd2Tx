@@ -17,6 +17,7 @@ use crate::cfb::Compound;
 use crate::text::Text;
 use crate::{Budget, Document, Error, Format, Result};
 
+mod fields;
 mod tables;
 
 #[cfg(test)]
@@ -29,7 +30,7 @@ pub(crate) fn parse(
 ) -> Result<Document> {
     let header = Header::read(word)?;
     let table = container.stream(header.table_name, budget)?;
-    header.extract(&table, budget)
+    header.extract(&table, Some(container), budget)
 }
 
 // The first 93 offset and length pairs (FibRgFcLcb97) are common to all
@@ -38,6 +39,7 @@ const PAIRS_START: usize = 154;
 const FOOTNOTES: usize = 3;
 const HEADERS: usize = 11;
 const PARAGRAPH_PAGES: usize = 13;
+const MAIN_FIELDS: usize = 16;
 const COMPLEX_FILE_INFORMATION: usize = 33;
 const ENDNOTES: usize = 47;
 const TEXT_BOXES: usize = 56;
@@ -91,7 +93,21 @@ impl<'a> Header<'a> {
         // FibRgCswNew.nFibNew takes precedence. Some exporters put the
         // effective version directly in FibBase and omit the extension.
         let version = u16le(word, if extra_words == 0 { 2 } else { extension + 2 })?;
+        // The 176 research examples in docs/extensions.md use one of two
+        // four-word extensions. Accept only the observed combinations. The
+        // common prefix, story lengths and active text still have to agree.
+        let four_word_extension = extra_words == 4
+            && u16le(word, 2)? == 0x00c1
+            && u16le(word, 12)? == 0x00bf
+            && word[18..24] == [1, 17, 0, 1, 0, 1]
+            && u16le(word, extension + 4)? == 15
+            && matches!(
+                (version, pairs, u16le(word, extension + 6)?),
+                (0x00c3, 108, 0x00e5) | (0x0101, 136, 0x0104)
+            )
+            && u16le(word, extension + 8)? <= 2;
         let expected = match version {
+            0x00c3 if four_word_extension => (108, 4),
             0x00c0..=0x00c2 => (93, 0), // Word 97 variants, §2.5.2 product note 11.
             0x00d9 => (108, 2),
             0x0101 => (136, 2),
@@ -106,10 +122,11 @@ impl<'a> Header<'a> {
         // Two Open Preservation Foundation specimens (SHA-256 prefixes
         // 877d1dcf08b9 and 7aee318e450b) use different extension sizes.
         // Both have an intact common prefix and matching logical lengths.
-        let unusual_header = matches!(
-            (version, pairs, extra_words),
-            (0x010c, 163, 2) | (0x010c, 183, 7)
-        );
+        let unusual_header = four_word_extension
+            || matches!(
+                (version, pairs, extra_words),
+                (0x010c, 163, 2) | (0x010c, 183, 7)
+            );
         if !unusual_header
             && (pairs != expected.0 || (extra_words != 0 && extra_words != expected.1))
         {
@@ -147,7 +164,12 @@ impl<'a> Header<'a> {
         range(table, u32le(self.word, pair)? as usize, size)
     }
 
-    fn extract(&self, table: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
+    fn extract(
+        &self,
+        table: &[u8],
+        container: Option<&Compound<'_>>,
+        budget: &mut Budget<'_>,
+    ) -> Result<Document> {
         let mut text = Text::new(Format::Word97);
         if self.unusual_header {
             text.warn("The Word header has a nonstandard extension. AcWrd2Tx used the common text records.");
@@ -156,10 +178,19 @@ impl<'a> Header<'a> {
         // Section 2.3 requires one additional, undisplayed paragraph mark
         // whenever there is a secondary part. No story includes that mark.
         let guard = usize::from(self.total > self.lengths[0]);
-        let paragraphs =
-            tables::Paragraphs::read(self.record(table, PARAGRAPH_PAGES), budget, &mut text)?;
+        let paragraphs = tables::Paragraphs::read(
+            self.record(table, PARAGRAPH_PAGES),
+            container,
+            budget,
+            &mut text,
+        )?;
         let mut pieces = Pieces::read(self, clx, self.total + guard, paragraphs, budget)?;
-        pieces.emit(0, self.lengths[0], &mut text, budget)?;
+        pieces.main_story(
+            self.lengths[0],
+            self.record(table, MAIN_FIELDS),
+            &mut text,
+            budget,
+        )?;
         let mut start = self.lengths[0];
         let parts = [
             FOOTNOTES,
@@ -340,14 +371,22 @@ impl<'a> Pieces<'a> {
 
     fn emit(
         &mut self,
+        from: usize,
+        to: usize,
+        text: &mut Text,
+        budget: &mut Budget<'_>,
+    ) -> Result<()> {
+        text.boundary(budget)?;
+        self.emit_range(from, to, text, budget)
+    }
+
+    fn emit_range(
+        &mut self,
         mut from: usize,
         to: usize,
         text: &mut Text,
         budget: &mut Budget<'_>,
     ) -> Result<()> {
-        if from != 0 {
-            text.boundary(budget)?;
-        }
         while from < to {
             budget.charge(12)?;
             let (start, end, offset, width) = self.location(self.index)?;

@@ -3,8 +3,10 @@
 //! that distinguish them. We only change separators, never select text here.
 
 use crate::bytes::{range, u16le, u32le};
+use crate::cfb::Compound;
 use crate::text::Text;
 use crate::{Budget, Error, Result};
+use std::cell::OnceCell;
 
 const UNCERTAIN: &str =
     "AcWrd2Tx could not verify some paragraph formatting. Table rows or cells may run together.";
@@ -15,17 +17,26 @@ const INVALID: Error = Error::Malformed(UNCERTAIN);
 pub(super) struct Paragraphs<'a> {
     index: &'a [u8],
     pages: usize,
+    container: Option<&'a Compound<'a>>,
+    data: OnceCell<Vec<u8>>,
 }
 
 impl<'a> Paragraphs<'a> {
     pub(super) fn read(
         record: Result<&'a [u8]>,
+        container: Option<&'a Compound<'a>>,
         budget: &mut Budget<'_>,
         text: &mut Text,
     ) -> Result<Self> {
+        let empty = Self {
+            index: &[],
+            pages: 0,
+            container,
+            data: OnceCell::new(),
+        };
         if let Ok(index) = record {
             if index.is_empty() {
-                return Ok(Self { index, pages: 0 });
+                return Ok(empty);
             }
             if index.len() % 8 == 4 && index.len() >= 12 {
                 let pages = index.len() / 8;
@@ -35,21 +46,19 @@ impl<'a> Paragraphs<'a> {
                     let next = u32le(index, 4 * i)?;
                     if previous >= next {
                         text.warn(UNCERTAIN);
-                        return Ok(Self {
-                            index: &[],
-                            pages: 0,
-                        });
+                        return Ok(empty);
                     }
                     previous = next;
                 }
-                return Ok(Self { index, pages });
+                return Ok(Self {
+                    index,
+                    pages,
+                    ..empty
+                });
             }
         }
         text.warn(UNCERTAIN);
-        Ok(Self {
-            index: &[],
-            pages: 0,
-        })
+        Ok(empty)
     }
 
     fn properties(
@@ -123,7 +132,21 @@ impl<'a> Paragraphs<'a> {
         } else {
             (location + 1, 2 * count - 1)
         };
-        let properties = range(lengths, begin, size)?.get(2..).ok_or(INVALID)?;
+        let paragraph = range(lengths, begin, size)?;
+        let properties = paragraph.get(2..).ok_or(INVALID)?;
+        if properties.starts_with(&[0x46, 0x66]) {
+            // In a formatting page this must be the only property and the
+            // style must be zero. Other data may contain unrelated pictures.
+            if properties.len() != 6 || u16le(paragraph, 0)? != 0 {
+                return Err(INVALID);
+            }
+            if self.data.get().is_none() {
+                let bytes = self.container.ok_or(INVALID)?.stream("Data", budget)?;
+                self.data.set(bytes).map_err(|_| Error::Internal)?;
+            }
+            let data = self.data.get().ok_or(Error::Internal)?;
+            return external(data, u32le(properties, 2)? as usize, budget);
+        }
         Flags::read(properties, budget)
     }
 
@@ -237,6 +260,29 @@ impl Run<'_> {
     }
 }
 
+// MS-DOC §2.6.2 sprmPHugePapx and PrcData. A reference supplies properties,
+// never text. Refuse a repeated or excessively long chain without recursion.
+fn external(data: &[u8], mut at: usize, budget: &mut Budget<'_>) -> Result<Flags> {
+    let mut seen = [0; 16];
+    for depth in 0..seen.len() {
+        budget.charge(16)?;
+        if seen[..depth].contains(&at) {
+            return Err(INVALID);
+        }
+        seen[depth] = at;
+        let size = usize::from(u16le(data, at)?);
+        if !(10..=0x3fa2).contains(&size) {
+            return Err(INVALID);
+        }
+        let properties = range(data, at.checked_add(2).ok_or(INVALID)?, size)?;
+        if !properties.starts_with(&[0x46, 0x66]) {
+            return Flags::read(properties, budget);
+        }
+        at = u32le(properties, 2)? as usize;
+    }
+    Err(INVALID)
+}
+
 fn boolean(value: u8) -> Result<bool> {
     match value {
         0 => Ok(false),
@@ -281,9 +327,9 @@ impl Flags {
                 0x2417 => flags.row = Some(boolean(first)?),
                 0x244b => flags.inner_cell = Some(boolean(first)?),
                 0x244c => flags.inner_row = Some(boolean(first)?),
-                // Use the inline properties after sprmPTableProps. Word also
-                // permits a separate copy in the Data stream. A huge
-                // paragraph with no inline copy needs a warning instead.
+                // Use the inline copy after sprmPTableProps. The only
+                // sprmPHugePapx we can follow is at the start of a page
+                // property list or the start of a referenced record.
                 0x6646 => return Err(INVALID),
                 _ => {}
             }
@@ -300,5 +346,35 @@ impl Flags {
             13 if edit.inner_cell.or(self.inner_cell) == Some(true) => 7,
             _ => marker,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn large_paragraphs_obey_record_sizes_and_ignore_unused_bytes() {
+        let data = [
+            11, 0, 5, 0xc6, 5, 0, 0x17, 0x24, 0, 0, 0x17, 0x24, 1, 0x17, 0x24, 0,
+        ];
+        let mut budget = Budget::default();
+        assert_eq!(external(&data, 0, &mut budget).unwrap().row, Some(true));
+        for n in 0..13 {
+            assert!(external(&data[..n], 0, &mut budget).is_err());
+        }
+        for low in [0, 1, 8, 9] {
+            let mut short = data;
+            short[0] = low;
+            assert!(external(&short, 0, &mut budget).is_err());
+        }
+        let mut cycle = data;
+        cycle[2..8].copy_from_slice(&[0x46, 0x66, 0, 0, 0, 0]);
+        assert!(external(&cycle, 0, &mut budget).is_err());
+        budget.remaining.work = 15;
+        assert!(matches!(
+            external(&data, 0, &mut budget),
+            Err(Error::Limit(_))
+        ));
     }
 }

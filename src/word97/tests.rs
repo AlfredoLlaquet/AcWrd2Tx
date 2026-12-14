@@ -50,7 +50,7 @@ fn pieces(ends: &[u32], offsets: &[u32]) -> Vec<u8> {
 }
 
 fn read(word: &[u8], table: &[u8]) -> Result<Document> {
-    Header::read(word)?.extract(table, &mut Budget::default())
+    Header::read(word)?.extract(table, None, &mut Budget::default())
 }
 
 #[test]
@@ -272,13 +272,13 @@ fn table_separators_obey_output_and_work_limits() {
     let mut budget = Budget::default();
     budget.remaining.work = 120;
     assert!(matches!(
-        header.extract(&table, &mut budget),
+        header.extract(&table, None, &mut budget),
         Err(Error::Limit(_))
     ));
     let mut budget = Budget::default();
     budget.remaining.output_bytes = 15;
     assert!(matches!(
-        header.extract(&table, &mut budget),
+        header.extract(&table, None, &mut budget),
         Err(Error::Limit(_))
     ));
 }
@@ -305,4 +305,84 @@ fn an_unindexed_return_inside_a_paragraph_keeps_its_line_break() {
     let result = read(&word, &table).unwrap();
     assert_eq!(result.text, "A\t\t\n\n\tC\t\n\t\nDone\n");
     assert!(result.warnings.is_empty());
+}
+
+#[test]
+fn four_extra_words_require_a_recognized_prefix_and_active_pieces() {
+    for (count, version, marker) in [(108, 195, 229), (136, 257, 260)] {
+        let mut word = header([4, 0, 0, 0, 0, 0, 0]);
+        short(&mut word, 12, 191);
+        word[18..24].copy_from_slice(&[1, 17, 0, 1, 0, 1]);
+        short(&mut word, 152, count);
+        let extension = 154 + 8 * usize::from(count);
+        for (i, value) in [4, version, 15, marker, 2].into_iter().enumerate() {
+            short(&mut word, extension + 2 * i, value);
+        }
+        short(&mut word, 2048, '雪' as u16);
+        short(&mut word, 2050, 13);
+        word[2052..2056].copy_from_slice(b"old!");
+        word[2060..2062].copy_from_slice(&[0x93, 0xe9]);
+        let mut table = Vec::new();
+        record(
+            &mut word,
+            &mut table,
+            33,
+            &pieces(&[2, 4], &[0x4000_1018, 2048]),
+        );
+        let doc = read(&word, &table).unwrap();
+        assert_eq!(doc.text, "“é雪\n");
+        assert_eq!(doc.warnings.len(), 1);
+        for offset in [
+            2,
+            12,
+            18,
+            19,
+            20,
+            23,
+            extension + 4,
+            extension + 6,
+            extension + 8,
+        ] {
+            let mut other = word.clone();
+            other[offset] ^= 0x40;
+            assert!(read(&other, &table).is_err());
+        }
+        long(&mut word, 76, 5);
+        assert!(matches!(read(&word, &table), Err(Error::Malformed(_))));
+        short(&mut word, 10, 0x1300);
+        assert!(matches!(read(&word, &table), Err(Error::Encrypted)));
+    }
+}
+
+#[test]
+fn an_unindexed_start_inside_an_instruction_does_not_hide_the_manuscript() {
+    // Word stores the result across two pieces. A control byte embedded
+    // inside the instruction has no corresponding field in the index.
+    let mut word = header([14, 0, 0, 0, 0, 0, 0]);
+    word[2100..2107].copy_from_slice(b"\x13a\x13b\x14RE");
+    for (i, c) in "AD\u{15} me\r".encode_utf16().enumerate() {
+        short(&mut word, 2048 + 2 * i, c);
+    }
+    let mut table = vec![];
+    record(
+        &mut word,
+        &mut table,
+        33,
+        &pieces(&[7, 14], &[0x4000_1068, 2048]),
+    );
+    let mut fields = positions(&[0, 4, 9, 14]);
+    fields.extend([19, 88, 20, 0, 21, 0]);
+    record(&mut word, &mut table, 16, &fields);
+    let doc = read(&word, &table).unwrap();
+    assert_eq!(doc.text, "READ me\n");
+    assert_eq!(doc.warnings.len(), 1);
+    // A bad offset or contradictory record cannot authorize a recovery.
+    let at = table.len() - fields.len();
+    for index in [0, 4, 8, 16, 18, 20] {
+        let mut bad = table.clone();
+        bad[at + index] = 77;
+        let fallback = read(&word, &bad).unwrap();
+        assert_eq!(fallback.text, "");
+        assert!(!fallback.warnings.is_empty());
+    }
 }

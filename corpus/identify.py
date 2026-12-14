@@ -1,6 +1,6 @@
 """Identify the pinned public samples by header, independently of AcWrd2Tx.
 
-This limited probe reads no more than the first 2 KiB of WordDocument. It
+Classification reads only the first 2 KiB of WordDocument. This probe
 recognizes the small containers in the collection, not arbitrary Office files.
 See docs/corpus.md for the evidence and the limits of these identifications.
 """
@@ -17,6 +17,10 @@ def short(data, offset):
 
 
 def word_header(data):
+    return sample_stream(data, "WordDocument", 2048)
+
+
+def sample_stream(data, name, maximum):
     """Follow MS-CFB directory and allocation chains only as far as needed."""
     shift = short(data, 30)
     count = number(data, 44)
@@ -52,22 +56,23 @@ def word_header(data):
         seen.add(index)
         entry = directory[128 * index : 128 * (index + 1)]
         queue.extend([number(entry, 68), number(entry, 72)])
-        if entry[66] == 2 and entry.startswith("WordDocument\0".encode("utf-16le")):
+        if entry[66] == 2 and entry.startswith((name + "\0").encode("utf-16le")):
             break
     else:
-        raise ValueError("The root directory has no WordDocument stream.")
+        raise ValueError(f"The root directory has no {name} stream.")
 
     length = number(entry, 120)
     first = number(entry, 116)
+    limit = min(length, maximum)
     if length >= 4096:
-        return b"".join(chain(first, 4))[:2048]
+        return b"".join(chain(first, (limit + size - 1) // size))[:limit]
     small_table = b"".join(chain(number(data, 60), 64))
     small_stream = b"".join(chain(number(root, 116), 512))
 
     def mini_sector(index):
         return small_stream[64 * index : 64 * (index + 1)]
 
-    return b"".join(chain(first, 32, small_table, mini_sector))[:length]
+    return b"".join(chain(first, (limit + 63) // 64, small_table, mini_sector))[:limit]
 
 
 def classify(data):

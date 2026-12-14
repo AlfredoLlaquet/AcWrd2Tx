@@ -90,3 +90,27 @@ if __name__ == "__main__":
     (folder / "expected.txt").write_bytes(EXPECTED.encode("utf-8"))
     (folder / "table.doc").write_bytes(rows())
     (folder / "table.txt").write_bytes(TABLE_TEXT.encode("utf-8"))
+
+
+def large_rows():
+    """The row flags occupy a separate Data stream. Two rows share one record."""
+    data = rows()
+    # Append a regular stream of eight sectors at sector 18. Data sorts
+    # to the left of 1Table in the compound directory.
+    pack_into("<8I", data, 512 + 4 * 18, *range(19, 26), END)
+    pack_into("<I", data, 1024 + 76, 2)
+    pack_into("<I", data, 1024 + 128 + 68, FREE)
+    data[1024 + 128 + 67] = 0
+    pack_into("<II", data, 1024 + 2 * 128 + 68, 3, 1)
+    data[1024 + 3 * 128:1536] = entry("Data", 2, 18, 4096)
+    data[1024 + 3 * 128 + 67] = 0
+    data[1024 + 2 * 128 + 67] = 1
+    page = 1536 + 2048
+    # Zero style, one property pointing to byte 11 in the Data stream.
+    pack_into("<BBHHI", data, page + 200, 0, 4, 0, 0x6646, 11)
+    extra = bytearray(4096)
+    # A border-like variable operand, then the active row flag.
+    group = b"\x05\xc6\x05\x00\x17\x24\x00\x00\x17\x24\x01"
+    pack_into("<H", extra, 11, len(group))
+    extra[13:13 + len(group)] = group
+    return data + extra
