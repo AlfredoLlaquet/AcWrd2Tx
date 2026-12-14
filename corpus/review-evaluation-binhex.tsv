@@ -1,0 +1,48 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+29f78eaeaba51b3835a3	1	1	libmwaw	0	identical	content differs	different	8564	8558	0	0	0	content differs	different	8564
+1293a308158865f13a10	1	1	libmwaw	0	identical	content differs	different	6223	6231	3291	0	0	content differs	different	6223
+4ba55a68b9e8fc3358ad	1	1	libmwaw	0	text differs	content differs	different	12527	12523	0			content differs	different	12527
+d3c8017f4d5a824ac1d1	1	1	libmwaw	0	identical	spacing differs	same	8544	8542	4866	0	0	spacing differs	same	8544
+410bd4e753d2580b4434	1	1	libmwaw	0	identical	spacing differs	same	1294	1293	1293	0	0	spacing differs	same	1294
+ba0443500692d175d0ef	1	1	libmwaw	0	identical	spacing differs	same	17193	17194	3086	0	0	spacing differs	same	17193
+041766c12a7d8f0fc537	1	1	libmwaw	0	identical	identical	same	1148	1148		0	0	identical	same	1148
+a593d41061aa9a80b646	1	1	libmwaw	0	identical	content differs	different	3086	3079	0	0	0	content differs	different	3086
+3b332c9d4107dcf87560	1	1	libmwaw	0	identical	content differs	different	5270	5267	0	0	0	content differs	different	5270
+37f01c67510d4e78df48	1	1	libmwaw	0	identical	spacing differs	same	2736	2732	1	0	0	spacing differs	same	2736
+e8febf786e72c53959db	1	1	libmwaw	0	identical	content differs	different	5338	5331	0	0	0	content differs	different	5338
+3d5711b2ecd8d4aa2d3c	1	1	libmwaw	0	identical	content differs	different	5651	5644	0	0	0	content differs	different	5651
+b4afc423333d7921b28d	1	1	libmwaw	0	identical	spacing differs	same	2337	2336	2336	0	0	spacing differs	same	2337
+ce7038d949676c47c68c	1	1	libmwaw	0	identical	spacing differs	same	2337	2336	2336	0	0	spacing differs	same	2337
+bd6a2421a87cb224a87b	1	1	libmwaw	0	identical	identical	same	3022	3022		0	0	identical	same	3022
+06e5103181790b5891d9	1	1	libmwaw	0	identical	identical	same	5226	5226		0	0	identical	same	5226
+dc4efd4e4943eed2d501	1	1	libmwaw	0	identical	spacing differs	same	10653	10652	10652	0	0	spacing differs	same	10653
+bec00c9155b8ee7139d5	1	1	libmwaw	0	identical	spacing differs	same	2613	2614	2355	0	0	spacing differs	same	2613
+3799b05ef45ca8b0d23b	1	1	libmwaw	0	identical	identical	same	1404	1404		0	0	identical	same	1404
+946dc930e40c3408ad4a	1	1	libmwaw	0	identical	content differs	different	8620	8614	0	0	0	content differs	different	8620
+7981ccf486407079a45d	1	1	libmwaw	0	identical	spacing differs	same	20742	20731	0	0	0	spacing differs	same	20742
+5c8f9e1bdb43987760dd	1	1	libmwaw	0	identical	spacing differs	same	1312	1310	1310	0	0	spacing differs	same	1312
+0cdc9df9bf8804fbc7a8	1	1	libmwaw	0	identical	identical	same	1504	1504		0	0	identical	same	1504
+48bbae21354ede398aac	1	1	libmwaw	0	identical	identical	same	4148	4148		0	0	identical	same	4148
+5f37fd5e923f794d4224	1	1	libmwaw	0	identical	spacing differs	same	3974	3971	0	0	0	spacing differs	same	3974
+65e964cbba967e149330	1	1	libmwaw	0	text differs	spacing differs	same	7592	7589	0			content differs	different	7592
+159b89095f8c8da59bb0	1	1	libmwaw	0	identical	spacing differs	same	1998	1997	1997	0	0	spacing differs	same	1998
+195aa05609087ee12e08	1	1	libmwaw	0	identical	spacing differs	same	22316	22300	1631	0	0	spacing differs	same	22316
+3e8473ca786dfd7a4c64	1	1	libmwaw	0	text differs	identical	same	1756	1756				content differs	different	1756
+99a98fcb3ea01eb68ab2	1	1	libmwaw	0	identical	content differs	different	6109	6103	0	0	0	content differs	different	6109
+304ff31a722017892c96	1	1	libmwaw	0	identical	content differs	different	6436	6432	0	0	0	content differs	different	6436
+699cdd3e45b37147dc50	1	1	libmwaw	0	identical	content differs	different	4006	4003	0	0	0	content differs	different	4006
+7e149a511f0bca2b3c64	1	1	libmwaw	0	identical	content differs	different	4399	4395	0	0	0	content differs	different	4399
+4b43fb2459ee0f37f72a	1	1	libmwaw	0	identical	content differs	different	3807	3803	0	0	0	content differs	different	3807
+869b17fa4711eeca0361	1	1	libmwaw	0	identical	content differs	different	5832	5828	0	0	0	content differs	different	5832
+0a62cb25105731a2d398	1	1	libmwaw	0	identical	content differs	different	6097	6093	0	0	0	content differs	different	6097
+7ffb839fb4bdb1c8615f	1	1	libmwaw	0	identical	content differs	different	3765	3761	0	0	0	content differs	different	3765
+96bb34a07a3693f6d28a	1	1	libmwaw	0	identical	content differs	different	6116	6112	0	0	0	content differs	different	6116
+ccb4cca10dcd91eb2756	1	1	libmwaw	0	text differs	content differs	different	2840	2835	0			content differs	different	2840
+a5643a2f2dc77bf85a30	1	1	libmwaw	0	identical	content differs	different	642	637	0	0	0	content differs	different	642
+22e24eeafeb5a45ef833	1	1	libmwaw	0	identical	content differs	different	20379	20362	0	0	0	content differs	different	20379
+f622de352d4d9756b012	1	1	libmwaw	0	identical	content differs	different	9296	9294	0	0	0	content differs	different	9296
+0253a858ccf6462e0810	1	1	libmwaw	0	identical	identical	same	494	494		0	0	identical	same	494
+f6ed45886050519a54e6	1	1	libmwaw	0	identical	identical	same	765	765		0	0	identical	same	765
+ff6edbb66390ea20312c	1	1	libmwaw	0	identical	spacing differs	same	1448	1447	1447	0	0	spacing differs	same	1448
+76070303fa994363769c	1	1	libmwaw	0	identical	spacing differs	same	14113	14115	3271	0	0	spacing differs	same	14113
+1e641e0f06963553a812	1	1	libmwaw	0	identical	spacing differs	same	5648	5647	5647	0	0	spacing differs	same	5648

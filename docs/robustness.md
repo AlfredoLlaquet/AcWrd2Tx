@@ -2,7 +2,22 @@
 
 A damaged file can end in the middle of a character, a table or an entire stream. We tested the difference between recoverable text and a document the reader must refuse. In one example we removed half of a supplementary Unicode character. The program had to preserve the rest of the text, identify the problem and insert one visible replacement character. When we cut off the table stream, the program had to return a damaged-document error and produce no text at all.
 
-## Measured results
+## Additional checks in 0.0.2
+
+The [layout generator](../tests/layouts.py) builds 36 cases per round, including ordinary and edited Windows and Macintosh saves, SCO Xenix, OS/2, DOS revisions, mixed-width pieces, Japanese and Traditional Chinese characters, a long Macintosh header, a table and two extended Word headers. Every case has a predetermined answer. We compare every UTF-8 byte, shorten the original enough to remove required data, then limit output to one byte less than the correct answer. The last two calls must give no text. On Linux the program has a five-second timeout, two seconds of processor time and at most 512 MiB of address space per call.
+
+In each build, 32 rounds produced 1,152 intact, 1,152 shortened and 1,152 output-limited trials. All 6,912 calls across both builds matched the expected results. The fixed seed varies the text while keeping the experiment repeatable. This checks selected reader paths, including failure behavior. It cannot certify every input.
+
+From the repository root, run these commands on Linux.
+
+```sh
+cargo build --locked --offline
+cargo build --locked --offline --release
+python3 tests/layouts.py target/debug/acwrd2tx
+python3 tests/layouts.py target/release/acwrd2tx
+```
+
+## Measured results for 0.0.1
 
 We ran these checks on Debian 13 for x86-64 with Rust 1.85.1, Python 3.12.16 and GCC 14.2.0. We tested the debug and optimized builds separately. The table gives results **for each build**.
 

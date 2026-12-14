@@ -1,0 +1,9 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+27862fce311d1860f22c	3	3	Antiword	1	neither read	unavailable							unavailable		
+650f29b5c8356daa6b36	3	1	Antiword	1	newly read	unavailable		142					unavailable		
+24a97bac801fe5e85a08	3	1	Antiword	1	newly read	unavailable		47					unavailable		
+39bb2b7e195ae3c695e6	3	1	Antiword	1	newly read	unavailable		63					unavailable		
+9098f97acb9c9ca477e1	3	1	Antiword	1	newly read	unavailable		113					unavailable		
+a11f5b100048982d66e3	3	1	Antiword	1	newly read	unavailable		113					unavailable		
+d7410035d26a94f55c5a	3	1	Antiword	1	newly read	unavailable		163					unavailable		
+ea720e84ef07666f53ce	3	1	Antiword	1	newly read	unavailable		163					unavailable		

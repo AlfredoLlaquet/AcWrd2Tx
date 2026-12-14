@@ -1,0 +1,6 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+56375adf32fbcfcff789	3	1	Antiword	1	newly read	unavailable		1756					unavailable		
+a7d39f7846a584b78479	3	1	Antiword	1	newly read	unavailable		1					unavailable		
+10689c1f0ca75366ff9b	1	1	Antiword	0	separator count	content differs	different	729	1418	0			content differs	different	754
+3398665d5a2bed654524	3	3	Antiword	0	neither read	unavailable			605				unavailable		
+cd67f69f7a4e67298bae	1	1	Antiword	0	separator count	content differs	different	7261	7857	0			content differs	different	7264

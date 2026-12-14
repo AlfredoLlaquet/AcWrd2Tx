@@ -1,0 +1,22 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+195c7676ba9b2a725f55	1	1	Antiword	0	identical	spacing differs	same	10996	10994	0	0	0	spacing differs	same	10996
+3d36bd880ff9475b25b7	1	1	Antiword	0	identical	spacing differs	same	10056	10055	0	0	0	spacing differs	same	10056
+92a7a272c4997da4bee2	1	1	Antiword	0	identical	one initial line feed	same	307	308	0	0	0	one initial line feed	same	307
+193d36ca6409092b2960	1	1	Antiword	0	identical	one initial line feed	same	1204	1205	0	0	0	one initial line feed	same	1204
+f033bafd786a1b4396f7	1	1	Antiword	0	identical	spacing differs	same	521	678	0	0	0	spacing differs	same	521
+b50472de0ce660caf9c8	1	1	Antiword	0	identical	one initial line feed	same	404	405	0	0	0	one initial line feed	same	404
+279fc52b97e91b25ee3a	1	1	Antiword	0	identical	spacing differs	same	1530	1525	0	0	0	spacing differs	same	1530
+1b1cc34ea1d8b3f1b535	1	1	Antiword	0	separator count	content differs	same	222	627	0			content differs	same	252
+d9891c2751baf9f32662	1	1	Antiword	0	identical	one initial line feed	same	1890	1891	0	0	0	one initial line feed	same	1890
+f899a3e4145b29912e87	1	1	Antiword	0	identical	spacing differs	same	543	541	0	0	0	spacing differs	same	543
+904a91613af9b6015087	1	1	Antiword	0	identical	spacing differs	same	10996	10994	0	0	0	spacing differs	same	10996
+4f7c307a80aad6216b99	1	1	Antiword	0	identical	spacing differs	same	484	484	0	0	0	spacing differs	same	484
+f04cc2e05dcb03e76ded	1	1	Antiword	0	identical	spacing differs	same	1837	1850	0	0	0	spacing differs	same	1837
+bb95f02ad23c2891b579	1	1	Antiword	0	identical	spacing differs	same	1533	1525	0	0	0	spacing differs	same	1533
+be00f890dac9b6613d3d	1	1	Antiword	0	separator count	content differs	same	222	627	0			content differs	same	252
+38619d8f3c3cf7634406	1	1	Antiword	0	identical	spacing differs	same	397	692	0	0	0	spacing differs	same	397
+0951e2ef0fa18134f736	1	1	Antiword	0	identical	one initial line feed	same	586	587	0	0	0	one initial line feed	same	586
+188092c18c682f9e2a71	1	1	Antiword	0	identical	spacing differs	same	561	558	0	0	0	spacing differs	same	561
+b3fa170ea43188146b5e	1	1	Antiword	0	identical	spacing differs	same	506	505	0	0	0	spacing differs	same	506
+795879ea8b16c21f662e	1	1	Antiword	0	separator count	content differs	different	293828	364289	2			content differs	different	295345
+0f75c7a891e38f9c58c4	3	1	Antiword	0	newly read	content differs	different	57	3	1			unavailable		

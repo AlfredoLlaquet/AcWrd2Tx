@@ -244,3 +244,11 @@ We froze the combined 0.0.2 reader before the 3,401 reserved public inputs were 
 - `tools/laboratory.py` and `tools/laboratory_unpack.c` reproduce the [historical samples](docs/laboratory.md). `corpus/dos.py` checks the additional DOS evidence. `tools/review_cases.py` supplies the third reading for `corpus/review-cases.tsv`. Follow the [comparison instructions](docs/disagreements.md) to run both releases separately on the assigned sets. No proprietary documents belong in Git.
 
 Next, complete the independent and regression runs, finish the research reports and check the five distribution types on their target systems. Keep publication disabled until all checks and the new guide are complete.
+
+### First evaluation and preliminary package checks
+
+The [reserved results](docs/evaluation.md) for frozen revision `54959a67aa86a31b998193884bfd0fef4f8f0d11` are in `corpus/review-evaluation-*.tsv`. Among 3,401 files we obtained 2,895 outputs without warnings and 387 with warnings. 119 inputs gave no output. The new reader recovered 91 that the old reader declined. No previous output became unavailable. All 82 earlier controlled exports, 164 searches and the nine structural passages passed again. Both builds passed all 6,912 [bounded checks](docs/robustness.md) combined.
+
+The [DOS](docs/dos.md), [Windows](docs/windows.md) and [Word 6](docs/word6-research.md) specialists recorded their evidence and limits. Two German style names and two contracts from the initial evaluation are now regression inputs. Preserve the first results separately. Investigate these four files, complete the independent controls and original comparisons, then finish the compatibility guide, release comparison and README. The current guide still describes 0.0.1.
+
+The next push starts the preliminary platform tests on the frozen reader. Record the run number in this document on the separate `release-records` branch. Check FreeBSD, OpenBSD, Ubuntu, macOS, Windows x64 and Windows 11 separately. This preliminary run cannot publish. Rebuild all five distributions from the final documented commit before publishing. The original default branch and v0.0.1 must stay intact.

@@ -148,7 +148,7 @@ jobs:
   publish:
     name: Verify the draft and publish the immutable release
     needs: [freebsd, openbsd, linux, macos, windows, desktop]
-    if: github.repository == 'AlfredoLlaquet/AcWrd2Tx' && github.event.head_commit.message == 'Build and publish the verified v0.0.1 distribution set'
+    if: github.repository == 'AlfredoLlaquet/AcWrd2Tx' && github.event.head_commit.message == 'Build and publish the verified v0.0.2 distribution set'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:

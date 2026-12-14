@@ -1,0 +1,1298 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+2eabd0a7476077832912	0	0	Antiword	0	identical	spacing differs	same	1010	834	2	0	0	spacing differs	same	1010
+2eafdeba96bbfe60e70e	0	0	Antiword	0	identical	one initial line feed	same	409	410	0	0	0	one initial line feed	same	409
+2eb06d6673d96c821150	0	0	Antiword	0	identical	content differs	different	7513	7536	1	0	0	content differs	different	7513
+2eb4f58b2cab651d6de2	0	0	Antiword	0	separators	content differs	different	20803	22701	1	2	0	content differs	different	20803
+2ebf2bde4018cbd36233	0	0	Antiword	0	separators	content differs	different	4240	8356	1	11	0	content differs	different	4240
+2ec2e1d9ccd954a04b22	0	0	Antiword	0	separators	content differs	different	34320	78803	1	89	0	content differs	different	34320
+2ec3fec54803c5845e3c	0	0	Antiword	0	identical	content differs	different	2825	2762	2	0	0	content differs	different	2825
+2ec53b9a530760ab30a5	0	0	Antiword	0	identical	spacing differs	same	5804	5787	0	0	0	spacing differs	same	5804
+2eced37f73d24bf58e40	0	0	Antiword	0	identical	content differs	only reference is contained	23627	23603	0	0	0	content differs	only reference is contained	23627
+2ed323f50ec9213bb065	0	0	Antiword	0	identical	spacing differs	same	1	3	1	0	0	spacing differs	same	1
+2eda04676ce913aad114	0	0	Antiword	0	identical	spacing differs	same	5810	5809	0	0	0	spacing differs	same	5810
+2edb5d3374c87deae803	0	0	Antiword	0	separators	content differs	different	11585	13387	2	2	0	content differs	different	11585
+2ee36f5a8cacad2f2dfd	4	1	Antiword	0	newly read	spacing differs	same	6825	6789	0			unavailable		
+2eea84bbf86383b1959f	1	1	Antiword	0	identical	content differs	only reference is contained	3154	3125	1	0	0	content differs	only reference is contained	3154
+2ef77c4071e0e45fcce3	0	0	Antiword	0	identical	content differs	only reference is contained	6712	6696	0	0	0	content differs	only reference is contained	6712
+2efa703d4aba37657285	0	0	Antiword	0	identical	content differs	only reference is contained	1285	1280	0	0	0	content differs	only reference is contained	1285
+2f05c4cd06eed2aa036b	0	0	Antiword	0	identical	spacing differs	same	2087	2084	0	0	0	spacing differs	same	2087
+2f1aa17294c7a3102777	0	0	Antiword	0	separators	content differs	different	51800	156120	0	1083	0	content differs	different	51800
+2f1e9f78cbcd054e3f0e	0	0	Antiword	0	separators	content differs	different	27695	84191	0	2	2	content differs	different	27695
+2f1ededdc3aaadedcf2f	0	0	Antiword	0	separators	content differs	different	23500	36044	0	108	0	content differs	different	23500
+2f2d8e89d4b8e0eaaf2b	0	0	Antiword	0	separators	content differs	different	6933	7980	0	1	0	content differs	different	6933
+2f2fdc85687797c52d1d	0	0	Antiword	0	identical	spacing differs	same	1512	1513	8	0	0	spacing differs	same	1512
+2f341a83bd105b48f585	1	1	Antiword	0	separators	content differs	different	7004	19067	0	82	0	content differs	different	7004
+2f35de20623de57a899e	1	1	Antiword	0	identical	content differs	different	94896	95285	1	0	0	content differs	different	94896
+2f3c8ab2d2b7ca949150	0	0	Antiword	0	identical	spacing differs	same	1352	1351	0	0	0	spacing differs	same	1352
+2f42cc8f107567c57ef9	0	0	Antiword	0	identical	spacing differs	same	509	509	0	0	0	spacing differs	same	509
+2f43d95467fcd6022e3c	1	1	Antiword	0	separators	content differs	different	49495	53196	0	22	0	content differs	different	49495
+2f509ae6e72f81e1a55f	0	0	Antiword	0	separators	content differs	only reference is contained	4357	18870	0	134	0	content differs	only reference is contained	4357
+2f5743e9c7c3e6d9a40f	0	0	Antiword	0	identical	content differs	different	10907	11181	7	0	0	content differs	different	10907
+2f59ff58aa781feb3cfb	0	0	Antiword	0	separators	content differs	different	20681	25669	0	63	0	content differs	different	20681
+2f5b90cd4cbd6eef651f	0	0	Antiword	0	separators	content differs	only reference is contained	74098	73944	0	2	0	content differs	only reference is contained	74098
+2f64a330ad67f16872d2	0	0	Antiword	0	separators	content differs	different	6649	7652	0	1	0	content differs	different	6649
+2f7c607cd7d2ffc2b53f	0	0	Antiword	0	identical	content differs	different	7604	7625	0	0	0	content differs	different	7604
+2f9359a4bb4268933cd0	1	1	Antiword	0	identical	content differs	different	1901	1904	1	0	0	content differs	different	1901
+2f93f97855529bf6a7e7	0	0	Antiword	0	separators	content differs	different	136521	236268	0	831	0	content differs	different	136521
+2f98b3c3fce20703e20f	0	0	Antiword	0	identical	content differs	different	3291	3311	0	0	0	content differs	different	3291
+2f9a7df99c2aeb676dcb	0	0	Antiword	0	separators	content differs	different	32047	53673	7	73	0	content differs	different	32047
+2f9fcdc7fd9f53c66fea	4	1	Antiword	0	newly read	content differs	only reference is contained	11993	11893	4			unavailable		
+2fa2c74be227374a86c8	0	0	Antiword	0	identical	content differs	different	8505	8392	0	0	0	content differs	different	8505
+2fa2fee21b0d4945bb36	0	0	Antiword	0	identical	content differs	different	2653	2676	1	0	0	content differs	different	2653
+2faab4e2bd7f1dd7bb3d	0	0	Antiword	0	identical	content differs	only reference is contained	405666	407041	0	0	0	content differs	only reference is contained	405666
+2fb5bd709500a16e8f90	0	0	Antiword	0	identical	one initial line feed	same	10717	10718	1	0	0	one initial line feed	same	10717
+2fb71f2ed4773c215db5	3	3	none	-	neither read	unavailable							unavailable		
+2fb741764c79ead01fa9	0	0	Antiword	0	separators	content differs	different	29253	30764	1	3	0	content differs	different	29253
+2fc484a22310ab2ad820	0	0	Antiword	0	identical	content differs	different	24965	25305	2	0	0	content differs	different	24965
+2fc79e5107ddcd2c087e	0	0	Antiword	0	separators	content differs	different	3905	3815	76	1	0	content differs	different	3905
+2fcca798c856f4ec281b	0	0	Antiword	0	separators	content differs	same	5645	13266	0	324	0	content differs	same	5645
+2fcec7665c7d3ac6dc51	0	0	Antiword	0	identical	content differs	different	21840	22129	0	0	0	content differs	different	21840
+2fd3577971b384dd2abc	0	0	Antiword	0	separators	content differs	different	99050	168986	1	809	0	content differs	different	99050
+2fda80661dc5cd7629d5	0	0	Antiword	0	separators	content differs	different	6776	8405	0	1	0	content differs	different	6776
+2fe2c0642c2b0289e5b2	0	0	Antiword	0	identical	spacing differs	same	2695	2748	1	0	0	spacing differs	same	2695
+2fe58189236c57c543ff	0	0	Antiword	0	identical	content differs	different	12349	13491	1	0	0	content differs	different	12349
+2fe73a5fbf192c6a22fc	4	4	none	-	neither read	unavailable							unavailable		
+2ff09667e25f3d4bfb12	0	0	Antiword	0	separators	content differs	different	11853	12225	0	6	0	content differs	different	11853
+2ff5ec08e9e61056e30d	0	0	Antiword	0	separators	content differs	different	8355	12408	0	9	0	content differs	different	8355
+3003a89a5be63092fa61	0	0	Antiword	0	separators	content differs	same	57	756	0	6	0	content differs	same	57
+300a4b129fa8d4bba87a	0	0	Antiword	0	separators	content differs	different	1062	3729	0	21	0	content differs	different	1062
+3013526afb380bd4fbae	0	0	Antiword	0	identical	content differs	different	46133	46769	1	0	0	content differs	different	46133
+3020b9fe754e65d8a10c	0	0	Antiword	0	identical	content differs	different	3451	3872	0	0	0	content differs	different	3451
+302cfb34918f8f448d8e	0	0	Antiword	0	separators	content differs	different	18531	21116	3	7	0	content differs	different	18531
+3038c97565d44319ae53	0	0	Antiword	0	identical	content differs	different	17937	18778	3	0	0	content differs	different	17937
+3038f00450bf2473886c	1	1	Antiword	0	separators	content differs	different	11293	12482	0	4	0	content differs	different	11293
+30486529db7a85721148	0	0	Antiword	0	identical	content differs	different	5541	5610	0	0	0	content differs	different	5541
+3048f0065246d0bbc3aa	0	0	Antiword	0	identical	content differs	different	7642	7740	0	0	0	content differs	different	7642
+30490ccf913aabe90972	0	0	Antiword	0	identical	spacing differs	same	14536	14521	0	0	0	spacing differs	same	14536
+3049b7c1c7d88e4d66d0	0	0	Antiword	0	separators	content differs	different	167029	313130	1	963	0	content differs	different	167029
+3049e082985fb6d9d041	0	0	Antiword	0	identical	content differs	different	6241	6496	0	0	0	content differs	different	6241
+304f6d408a136fe53dda	0	0	Antiword	0	identical	spacing differs	same	85792	85786	0	0	0	spacing differs	same	85792
+3051692b16a4c46f2ab3	0	0	Antiword	0	identical	content differs	different	13941	13945	2	0	0	content differs	different	13941
+305498b49cbb9325305a	0	0	Antiword	0	identical	content differs	different	1509	1114	0	0	0	content differs	different	1509
+305c90c19fa3864883a4	0	0	Antiword	0	separators	content differs	only reference is contained	3536	3579	0	5	0	content differs	only reference is contained	3536
+307655a51d963012bcb9	0	0	Antiword	0	identical	one initial line feed	same	1046	1047	0	0	0	one initial line feed	same	1046
+3081ba08abc538c9bdab	0	0	Antiword	0	identical	content differs	different	27235	27233	0	0	0	content differs	different	27235
+308474b8329e1a747b17	0	0	Antiword	0	separators	content differs	different	27053	31327	0	29	0	content differs	different	27053
+308b920980f86e8fff9e	0	0	Antiword	0	identical	spacing differs	same	2847	2849	0	0	0	spacing differs	same	2847
+30939a8f95ed4b48b2c0	0	0	Antiword	0	identical	content differs	different	9525	9860	0	0	0	content differs	different	9525
+30a1ba4bcfbfc47a7135	4	4	Antiword	0	neither read	unavailable			1				unavailable		
+30a5e663b6e0012c6069	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	3223	3471	0	0	0	content differs	only AcWrd2Tx is contained	3223
+30aa40df92525d920015	0	0	Antiword	0	identical	content differs	only reference is contained	8627	8573	0	0	0	content differs	only reference is contained	8627
+30ac21c2f37898acf679	1	1	Antiword	0	identical	content differs	only reference is contained	43278	43309	0	0	0	content differs	only reference is contained	43278
+30b060b7b3028548e9e2	0	0	Antiword	0	identical	content differs	different	22839	22979	0	0	0	content differs	different	22839
+30ba70405c65ae598c54	0	0	Antiword	0	identical	content differs	different	35109	35926	0	0	0	content differs	different	35109
+30bb8d9e1ae0aecf555d	0	0	Antiword	0	separators	content differs	different	17571	18638	0	1	0	content differs	different	17571
+30bf6a2320f5f792963c	0	0	Antiword	0	identical	content differs	different	9529	9459	0	0	0	content differs	different	9529
+30c6e696652eda6fe04a	0	0	Antiword	0	identical	content differs	different	17466	17883	1	0	0	content differs	different	17466
+30d468c09cafd58b2041	0	0	Antiword	0	separators	content differs	different	117848	132560	4	34	0	content differs	different	117848
+30dd024ceb4ffaf6e132	0	0	Antiword	0	identical	content differs	same	1205	1237	0	0	0	content differs	same	1205
+30dfc2ad88e218a3bda0	0	0	Antiword	0	identical	spacing differs	same	1720	1770	0	0	0	spacing differs	same	1720
+30ecd64a82a0b66e5fe1	0	0	Antiword	0	separators	content differs	different	2058	3258	0	8	0	content differs	different	2058
+30ed3bea98e5ab53e60c	0	0	Antiword	0	separators	content differs	different	67556	91263	2	221	0	content differs	different	67556
+30edb4b530e81a6e8d93	0	0	Antiword	0	separators	content differs	different	6995	12532	0	5	0	content differs	different	6995
+30edfb382035d4ce1686	0	0	Antiword	0	separators	content differs	different	25267	32189	7	201	0	content differs	different	25267
+30f1700c5525b3c89064	0	0	Antiword	0	separators	content differs	different	26805	27293	11	7	0	content differs	different	26805
+30f69523c1317fa55ee1	0	0	Antiword	0	identical	content differs	same	5173	5261	2	0	0	content differs	same	5173
+30f9569ab8259de9ab68	0	0	Antiword	0	separators	content differs	different	37459	43703	0	70	0	content differs	different	37459
+310056420c469aa553f2	1	1	Antiword	0	separators	content differs	only reference is contained	6084	31156	1	39	0	content differs	only reference is contained	6084
+31016fca6dd6894beb3f	0	0	Antiword	0	separators	content differs	different	9344	9256	2	3	0	content differs	different	9344
+310438e8385e1c0d4363	0	0	Antiword	0	separators	content differs	different	17419	18847	0	1	0	content differs	different	17419
+3106eb7ee9a53c75e410	0	0	Antiword	0	identical	content differs	only reference is contained	23587	26685	0	0	0	content differs	only reference is contained	23587
+310ea0b7c0c21de38274	0	0	Antiword	0	identical	content differs	different	5457	5545	0	0	0	content differs	different	5457
+3111287156306ccd789c	0	0	Antiword	0	separators	content differs	different	135627	225430	1	250	0	content differs	different	135627
+311c71b060daf01d6199	0	0	Antiword	0	identical	content differs	different	1943	1908	0	0	0	content differs	different	1943
+311ea4fc02989bc4e7d0	0	0	Antiword	0	separators	content differs	different	14353	15496	0	16	0	content differs	different	14353
+312474dff32f33eea7a6	0	0	Antiword	0	identical	spacing differs	same	6345	6337	11	0	0	spacing differs	same	6345
+312808019de1076a0f59	0	0	Antiword	0	identical	spacing differs	same	1520	1713	0	0	0	spacing differs	same	1520
+31494bf6a3f2cf38c525	4	4	none	-	neither read	unavailable							unavailable		
+31504782d9426807f255	1	1	Antiword	0	identical	content differs	only reference is contained	4932	5180	0	0	0	content differs	only reference is contained	4932
+3154bd1182bb6ed4df72	0	0	Antiword	0	separators	content differs	different	95467	203633	0	84	0	content differs	different	95467
+3154fbc3616d59f5de0b	0	0	Antiword	0	identical	content differs	different	5762	5878	3	0	0	content differs	different	5762
+3162c05ac28e44b55266	0	0	Antiword	0	separators	content differs	different	72449	57406	0	467	0	content differs	different	72449
+316ad56e049de3abef22	0	0	Antiword	0	separators	content differs	different	11525	12195	0	7	0	content differs	different	11525
+316f64d0c3175f4cb419	0	0	Antiword	0	identical	content differs	different	19127	19483	0	0	0	content differs	different	19127
+316fb08a828b75abb828	0	0	Antiword	0	identical	content differs	different	7252	7196	0	0	0	content differs	different	7252
+3172b69d48b74299c6aa	0	0	Antiword	0	separators	content differs	different	37113	38339	0	8	0	content differs	different	37113
+3176f5eb1be4d10a10d3	0	0	Antiword	0	identical	content differs	only reference is contained	10886	10956	0	0	0	content differs	only reference is contained	10886
+317d4261f74ac45896b0	0	0	Antiword	0	identical	spacing differs	same	4714	4734	0	0	0	spacing differs	same	4714
+3182d7d61240dd51366b	0	0	Antiword	0	identical	content differs	different	5364	5329	0	0	0	content differs	different	5364
+3188984f72c66ebb5d30	1	1	Antiword	0	identical	content differs	only reference is contained	8781	8772	0	0	0	content differs	only reference is contained	8781
+319949859a416c756f85	0	0	Antiword	0	identical	content differs	different	23567	23483	9	0	0	content differs	different	23567
+31a73e563b0ac2144c19	0	0	Antiword	0	separators	content differs	different	40788	58141	0	168	0	content differs	different	40788
+31b33b6edde8099fe807	0	0	Antiword	0	separators	content differs	different	8179	24712	12	199	0	content differs	different	8179
+31b6121939e43a91c8c1	1	1	Antiword	0	identical	spacing differs	same	11154	11135	4	0	0	spacing differs	same	11154
+31b65128af43040c9a48	0	0	Antiword	0	separators	content differs	only reference is contained	88600	92032	0	26	0	content differs	only reference is contained	88600
+31bdc0705306501c2b44	0	0	Antiword	0	separators	content differs	different	42181	44966	1	31	0	content differs	different	42181
+31be25c2dfc4f712dfec	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1720	1755	1	0	0	content differs	only AcWrd2Tx is contained	1720
+31c8866afd644cc3f236	0	0	Antiword	0	separators	content differs	different	14273	14812	1	1	0	content differs	different	14273
+31c9eaff98c726dc673e	0	0	Antiword	0	identical	content differs	only reference is contained	6006	5880	0	0	0	content differs	only reference is contained	6006
+31d431c1be70e4d30372	0	0	Antiword	0	separators	content differs	different	327850	346959	0	144	0	content differs	different	327850
+31dc7860b262b37439df	0	0	Antiword	0	separators	content differs	same	1102	3180	0	9	0	content differs	same	1102
+31de971ef40fe3f1b584	0	0	Antiword	0	identical	content differs	only reference is contained	24516	25028	5	0	0	content differs	only reference is contained	24516
+31e1b961153059e74b2c	0	0	Antiword	0	identical	spacing differs	same	5280	5272	0	0	0	spacing differs	same	5280
+31e23ea333979aa6c0ed	0	0	Antiword	0	separators	content differs	different	8143	9056	0	1	0	content differs	different	8143
+31ec70e050c0cb48f751	0	0	Antiword	0	separators	content differs	different	430	408	0	8	0	content differs	different	430
+31fa197f3ba13548d286	0	0	Antiword	0	separators	content differs	different	5098	6221	0	8	0	content differs	different	5098
+31faa438abfb72c84228	0	0	Antiword	0	identical	content differs	same	3309	3330	2003	0	0	content differs	same	3309
+31fd9861f4a6224a0b66	0	0	Antiword	0	identical	spacing differs	same	6386	6365	0	0	0	spacing differs	same	6386
+31fe3c27a91518ef34d4	0	0	Antiword	0	identical	content differs	different	20861	21246	1	0	0	content differs	different	20861
+3201d774384b0cc927fa	0	0	Antiword	0	identical	spacing differs	same	1616	1574	0	0	0	spacing differs	same	1616
+3206f0183baf65a4a14f	0	0	Antiword	0	separators	content differs	different	19950	19864	3	1	0	content differs	different	19950
+320b67833ae143255307	0	0	Antiword	0	separators	content differs	different	5577	6938	1	2	0	content differs	different	5577
+320b920239ffcd36e3df	0	0	Antiword	0	separators	content differs	different	7407	8643	0	11	0	content differs	different	7407
+320fed7805ac059fb033	1	1	Antiword	0	separators	content differs	different	14962	17048	0	26	0	content differs	different	14962
+320ff3d414449b35273f	0	0	Antiword	0	identical	content differs	different	3348	2771	1	0	0	content differs	different	3348
+321b136b50cabee26760	0	0	Antiword	0	identical	content differs	different	20218	21011	4	0	0	content differs	different	20218
+321eb9d07505541e775e	0	0	Antiword	0	identical	content differs	different	6847	7108	0	0	0	content differs	different	6847
+322e43c6db0dff195d9e	0	0	Antiword	0	identical	content differs	different	11360	11395	0	0	0	content differs	different	11360
+3235dea63197249ed902	1	1	Antiword	0	identical	content differs	only reference is contained	3131	2984	0	0	0	content differs	only reference is contained	3131
+32393d6c4a36cfc12364	0	0	Antiword	0	identical	content differs	different	6094	6187	296	0	0	content differs	different	6094
+323d2ba7990ce621a0b0	0	0	Antiword	0	separators	content differs	different	10534	10435	2	3	0	content differs	different	10534
+323fafe1425beabb8fb6	0	0	Antiword	0	identical	spacing differs	same	915	920	0	0	0	spacing differs	same	915
+32405508484550b20b51	0	0	Antiword	0	identical	content differs	different	2703	2707	0	0	0	content differs	different	2703
+3240f2edeeaa033d842c	0	0	Antiword	0	separators	content differs	same	17	425	0	3	0	content differs	same	17
+32447e650629902bc606	0	0	Antiword	0	identical	content differs	different	10754	11200	1	0	0	content differs	different	10754
+324a83c120c022ee7e8a	0	0	Antiword	0	identical	content differs	only reference is contained	46021	45930	0	0	0	content differs	only reference is contained	46021
+32519c6121038feb2050	0	0	Antiword	0	identical	content differs	only reference is contained	24529	24386	0	0	0	content differs	only reference is contained	24529
+325d2579f09adaa8c347	0	0	Antiword	0	identical	content differs	different	25713	26239	0	0	0	content differs	different	25713
+32766df033c6a2732d02	0	0	Antiword	0	separators	content differs	different	12071	12547	492	6	0	content differs	different	12071
+327890152aad2780ba4e	0	0	Antiword	0	identical	content differs	different	11035	11034	5	0	0	content differs	different	11035
+32797893887aaf28a951	0	0	Antiword	0	identical	content differs	different	2821	2974	0	0	0	content differs	different	2821
+327f88fbc306ad02327c	1	1	Antiword	0	identical	spacing differs	same	28116	28502	0	0	0	spacing differs	same	28116
+3282ba30d24ae55d9b43	0	0	Antiword	0	identical	content differs	different	1868	1911	0	0	0	content differs	different	1868
+32830090b58c32fd33c3	0	0	Antiword	0	identical	spacing differs	same	2432	2431	0	0	0	spacing differs	same	2432
+3288c6848bd8d4d2d31a	0	0	Antiword	0	separators	content differs	different	3639	4617	0	3	0	content differs	different	3639
+32967a5e42dd46363b4a	0	0	Antiword	0	identical	spacing differs	same	7401	7407	0	0	0	spacing differs	same	7401
+329f97afe2241f016673	0	0	Antiword	0	identical	content differs	different	3105	3315	1	0	0	content differs	different	3105
+32b089f5896b0138e870	0	0	Antiword	0	separators	content differs	different	108426	129729	2	122	0	content differs	different	108426
+32b3d7ba59c48b5b9eeb	0	0	Antiword	0	identical	content differs	different	7182	7239	0	0	0	content differs	different	7182
+32bcc6c827ac684af5ff	1	1	Antiword	0	identical	content differs	different	3579	3779	0	0	0	content differs	different	3579
+32bfc035c254fb49402b	0	0	Antiword	0	identical	content differs	different	2731	2730	0	0	0	content differs	different	2731
+32c1f09d3d59286e9081	0	0	Antiword	0	separators	content differs	different	35255	106837	1	53	0	content differs	different	35255
+32c97b3c503d9f887622	0	0	Antiword	0	identical	spacing differs	same	522	546	5	0	0	spacing differs	same	522
+32caadb6108ac0cd3f03	0	0	Antiword	0	identical	content differs	different	2442	2388	126	0	0	content differs	different	2442
+32cbad8ea56ab20800a2	0	0	Antiword	0	identical	spacing differs	same	2131	2130	0	0	0	spacing differs	same	2131
+32cd7b455bc7d224ed17	0	0	Antiword	0	separators	content differs	different	34085	40493	14	19	0	content differs	different	34085
+32d1d46d12b2fd22dcdd	0	0	Antiword	0	separators	content differs	different	8096	9587	0	2	0	content differs	different	8096
+32de22ac77ee83f3d530	0	0	Antiword	0	separators	content differs	different	12703	14068	0	2	0	content differs	different	12703
+32e1f7ea016af79a0bf6	0	0	Antiword	0	separators	content differs	different	3393	3947	0	4	0	content differs	different	3393
+32e932ecf597ca2fd27b	1	1	Antiword	0	identical	content differs	different	90924	90802	1	0	0	content differs	different	90924
+32f9088ceca42a57f2f5	4	1	Antiword	0	newly read	content differs	different	6995	7053	0			unavailable		
+32f9a34e9657b7f19b5f	0	0	Antiword	0	identical	content differs	same	7644	7720	0	0	0	content differs	same	7644
+32fcc6fb63d6cbc6876f	0	0	Antiword	0	identical	content differs	different	51719	54781	0	0	0	content differs	different	51719
+32fe3064cf01dddee118	0	0	Antiword	0	identical	content differs	different	57338	57357	2	0	0	content differs	different	57338
+32ff6479b7f54e8e172d	0	0	Antiword	0	separators	content differs	different	22865	31973	0	34	0	content differs	different	22865
+33003a2b6fa7ddecfe06	0	0	Antiword	0	identical	content differs	only reference is contained	12472	12471	0	0	0	content differs	only reference is contained	12472
+3307d7a4190e0eb32801	1	1	Antiword	0	identical	spacing differs	same	86435	86345	0	0	0	spacing differs	same	86435
+330b92bf5db2d420bf3a	1	1	Antiword	0	identical	content differs	different	9638	9710	0	0	0	content differs	different	9638
+3311c5b389993a0d4804	0	0	Antiword	0	separators	content differs	same	1840	2238	0	4	0	content differs	same	1840
+331442fb4679f2fa3254	0	0	Antiword	0	identical	content differs	different	12599	12619	2	0	0	content differs	different	12599
+331ebde24ee877feabee	3	3	none	-	neither read	unavailable							unavailable		
+331f2324f35b62c6d594	0	0	Antiword	0	identical	one initial line feed	same	140	141	0	0	0	one initial line feed	same	140
+33274ab285274ebda4ac	0	0	Antiword	0	identical	content differs	different	1	7	1	0	0	content differs	different	1
+3329a0bc4aa5a0d6e850	0	0	Antiword	0	identical	spacing differs	same	1455	1517	0	0	0	spacing differs	same	1455
+332b4e9a69ca6ba02627	0	0	Antiword	0	separators	content differs	different	6020	29989	11	103	0	content differs	different	6020
+3335f9e8e9f16785f2d4	0	0	Antiword	0	separators	content differs	different	3269	5013	0	13	0	content differs	different	3269
+333f39a014e12dcad6d5	1	1	Antiword	0	separators	content differs	different	57841	77158	3	65	0	content differs	different	57841
+334039bbee62302e8170	0	0	Antiword	0	identical	content differs	same	7265	7588	0	0	0	content differs	same	7265
+334b797214caff2b2ea7	0	0	Antiword	0	separators	content differs	different	91314	57795	1	845	0	content differs	different	91314
+3360286afb989f7bc78a	0	0	Antiword	0	identical	spacing differs	same	10225	10457	0	0	0	spacing differs	same	10225
+33648caa19070bfc9454	0	0	Antiword	0	identical	content differs	different	1600	1221	1	0	0	content differs	different	1600
+3367507c4dbfb151b3fa	0	0	Antiword	0	separators	content differs	different	25558	37199	1	226	0	content differs	different	25558
+33734fcf6c3fd9070041	0	0	Antiword	0	identical	content differs	different	10423	10574	1	0	0	content differs	different	10423
+33865a163c2164545cf5	0	0	Antiword	0	separators	content differs	different	2172	3497	0	2	0	content differs	different	2172
+338b1d6921c9402463f4	0	0	Antiword	0	identical	content differs	different	1823	1824	0	0	0	content differs	different	1823
+338d36a5d964a0f48446	0	0	Antiword	0	identical	spacing differs	same	4818	4798	0	0	0	spacing differs	same	4818
+338e0a832375db1ba59f	0	0	Antiword	0	identical	content differs	different	11469	11811	0	0	0	content differs	different	11469
+3394728545a5c6e9eee7	0	0	Antiword	0	separators	content differs	different	9347	21148	0	32	0	content differs	different	9347
+33965d921a9bf2af940d	1	1	Antiword	0	separators	content differs	different	11188	11401	7	3	0	content differs	different	11188
+339d3a096617790c21d3	1	1	Antiword	0	identical	spacing differs	same	58047	58006	0	0	0	spacing differs	same	58047
+33aa4bef6d0764d59d5d	0	0	Antiword	0	separators	content differs	different	2943	2606	0	1	0	content differs	different	2943
+33ac7b02ab276235d50d	0	0	Antiword	0	separators	content differs	same	3205	4044	0	8	0	content differs	same	3205
+33b30f6a93a404aacf4e	0	0	Antiword	0	identical	one initial line feed	same	978	979	0	0	0	one initial line feed	same	978
+33be83792b8ae16b05f1	0	0	Antiword	0	separators	content differs	different	28385	28922	0	3	0	content differs	different	28385
+33c2d0773f78f1975156	0	0	Antiword	0	identical	content differs	only reference is contained	8875	8636	0	0	0	content differs	only reference is contained	8875
+33c53945b3e1576f5d59	0	0	Antiword	0	separators	content differs	different	27185	38099	2	79	9	content differs	different	27185
+33ca7bf9cfd1b39eb9a6	0	0	Antiword	0	identical	content differs	different	31904	32174	0	0	0	content differs	different	31904
+33d3fefa81d752a82291	0	0	Antiword	0	identical	content differs	only reference is contained	14295	14005	9	0	0	content differs	only reference is contained	14295
+33d638d9dc781604d8ed	0	0	Antiword	0	separators	content differs	different	74189	91567	7	193	0	content differs	different	74189
+33d9eca7dc17e753db5a	0	0	Antiword	0	identical	content differs	only reference is contained	8750	8990	0	0	0	content differs	only reference is contained	8750
+33da088c968400c114c6	0	0	Antiword	0	identical	content differs	different	13052	13096	37	0	0	content differs	different	13052
+33dfb9bc2aac8a33fb87	0	0	Antiword	0	separators	content differs	different	3954	4102	1	63	0	content differs	different	3954
+33e2b2d48e8ff0098d1c	0	0	Antiword	0	identical	content differs	different	7369	7350	0	0	0	content differs	different	7369
+33e43ae4e4bdebe04683	0	0	Antiword	0	identical	spacing differs	same	10668	10682	0	0	0	spacing differs	same	10668
+33e6a68e279609f252e6	0	0	Antiword	0	identical	content differs	only reference is contained	3906	3983	0	0	0	content differs	only reference is contained	3906
+33ea97256926173e6459	0	0	Antiword	0	identical	content differs	only reference is contained	142093	117018	0	0	0	content differs	only reference is contained	142093
+33eae94e8e085c45e0b4	0	0	Antiword	0	separators	content differs	different	1351	4642	0	21	0	content differs	different	1351
+33f341ba32116c4cbe53	0	0	Antiword	0	separators	content differs	different	3351	8688	1	42	0	content differs	different	3351
+33f8f6b79d1231d80b86	0	0	Antiword	0	identical	content differs	different	16787	16744	7	0	0	content differs	different	16787
+33ff3ab2fc79c900ceae	0	0	Antiword	0	separators	content differs	only reference is contained	1931	2718	0	4	0	content differs	only reference is contained	1931
+340a7719fbf7cd3d95ca	0	0	Antiword	0	separators	content differs	different	94295	144311	15	207	0	content differs	different	94295
+340c934d47e8cbe3810e	0	0	Antiword	0	identical	content differs	only reference is contained	10914	10891	0	0	0	content differs	only reference is contained	10914
+341403bf5210b48f083a	0	0	Antiword	0	identical	spacing differs	same	4810	4859	0	0	0	spacing differs	same	4810
+3415d44ee32107adc121	0	0	Antiword	0	identical	content differs	different	9785	9884	0	0	0	content differs	different	9785
+3418268bd6bbb979edec	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	3245	3244	1	0	0	content differs	only AcWrd2Tx is contained	3245
+341d4e6e1be77ee471b3	0	1	Antiword	0	separators	content differs	only AcWrd2Tx is contained	4425	6008	0	14	0	content differs	only AcWrd2Tx is contained	4425
+3439c35003e19a0d7020	0	0	Antiword	0	identical	content differs	only reference is contained	3959	3922	0	0	0	content differs	only reference is contained	3959
+343c562d141d1e1a4312	4	1	Antiword	0	newly read	content differs	only reference is contained	3009	6788	0			unavailable		
+344142a83445e0f0fb96	4	4	none	-	neither read	unavailable							unavailable		
+3448915e0555466bd595	0	0	Antiword	0	identical	content differs	different	192625	195696	3	0	0	content differs	different	192625
+344f5a6f2f554daa84fa	0	0	Antiword	0	separators	content differs	different	11274	13086	1	2	0	content differs	different	11274
+344fb05a4562eb4ab100	0	0	Antiword	0	identical	content differs	only reference is contained	4800	4238	0	0	0	content differs	only reference is contained	4800
+344fc4af16e06eac2300	0	0	Antiword	0	identical	content differs	different	7779	7779	0	0	0	content differs	different	7779
+3456dd2192b4f0fb6392	0	0	Antiword	0	identical	content differs	only reference is contained	15257	15307	1	0	0	content differs	only reference is contained	15257
+3462a7a477f6f37bf207	0	0	Antiword	0	separators	content differs	different	35782	125454	0	55	0	content differs	different	35782
+346648047982751af444	0	0	Antiword	0	separators	content differs	different	17433	19778	0	2	0	content differs	different	17433
+3466e505a22e40f60c6f	0	0	Antiword	0	separators	content differs	different	9974	10911	0	1	0	content differs	different	9974
+3469635a0e6b7242bbb4	0	0	Antiword	0	separators	content differs	only reference is contained	2968	9108	0	1	36	content differs	only reference is contained	2968
+34760e6c5c508f783684	0	0	Antiword	0	identical	content differs	different	2866	3341	0	0	0	content differs	different	2866
+347b5451790e88e80c5e	0	0	Antiword	0	identical	content differs	different	18925	19018	2	0	0	content differs	different	18925
+347f5f4713277b15c2f1	0	0	Antiword	0	separators	content differs	same	713	784	0	5	0	content differs	same	713
+3486f6ff06661430540a	4	1	Antiword	0	newly read	content differs	only reference is contained	32871	33408	0			unavailable		
+348ccbffdff567b035f6	4	4	Antiword	1	neither read	unavailable							unavailable		
+348db7ac54293794bfaf	1	1	Antiword	0	separators	content differs	different	48336	51026	5	18	0	content differs	different	48336
+348eeed618d84f7cb117	0	0	Antiword	0	identical	content differs	same	21124	21125	1	0	0	content differs	same	21124
+3497c6e4de1c0465ee1d	0	0	Antiword	0	identical	content differs	only reference is contained	4070	3971	0	0	0	content differs	only reference is contained	4070
+3499fb59643a5e83f89f	0	0	Antiword	0	separators	content differs	different	8760	25002	3	11	0	content differs	different	8760
+34a12255398fcbde3245	0	0	Antiword	0	separators	content differs	only reference is contained	4829	9091	0	19	0	content differs	only reference is contained	4829
+34a5a0a8240ef9e7cea6	0	0	Antiword	0	separators	content differs	different	17293	18852	0	1	0	content differs	different	17293
+34a65c020d1815531269	0	0	Antiword	0	separators	content differs	different	21182	21753	0	1	0	content differs	different	21182
+34a7fc0b8e7aa2ccff8b	0	0	Antiword	0	separators	content differs	different	93894	96172	0	16	0	content differs	different	93894
+34b614930948e3402f94	0	0	Antiword	0	identical	spacing differs	same	4837	4830	0	0	0	spacing differs	same	4837
+34b8cb996904e8bdbcac	0	0	Antiword	0	identical	content differs	same	34355	34144	0	0	0	content differs	same	34355
+34bb0d965f127b2b61c4	0	0	Antiword	0	identical	content differs	different	20498	20541	0	0	0	content differs	different	20498
+34cab2832eafce6fe109	0	0	Antiword	0	separators	content differs	different	7443	26869	1	62	0	content differs	different	7443
+34d58501e5ef765ce243	0	0	Antiword	0	identical	content differs	same	2990	3055	0	0	0	content differs	same	2990
+34da52d58a8d6971d054	0	0	Antiword	0	identical	content differs	only reference is contained	16200	16355	1	0	0	content differs	only reference is contained	16200
+34dc3538950c1008b80f	0	0	Antiword	0	separators	content differs	different	3835	6301	7	29	0	content differs	different	3835
+34e022633eb3b9720ec0	0	0	Antiword	0	identical	spacing differs	same	1378	1402	5	0	0	spacing differs	same	1378
+34f32f2860357a8443f0	0	0	Antiword	0	separators	content differs	different	8018	8968	0	1	0	content differs	different	8018
+35053e20389079017761	0	0	Antiword	0	separators	content differs	only reference is contained	19379	46926	0	279	0	content differs	only reference is contained	19379
+3505fba4582bce2bed27	0	0	Antiword	0	identical	content differs	same	5279	5309	0	0	0	content differs	same	5279
+350cd3b703383ec1a480	0	0	Antiword	0	separators	content differs	different	34149	37537	7	13	0	content differs	different	34149
+352394e9f95700ae7f32	0	0	Antiword	0	separators	content differs	different	35848	38009	0	26	0	content differs	different	35848
+35305067977cbe0f9e7b	0	0	Antiword	0	identical	spacing differs	same	15052	15041	0	0	0	spacing differs	same	15052
+35355a044e631d6a7d19	0	0	Antiword	0	identical	content differs	only reference is contained	2078	2036	0	0	0	content differs	only reference is contained	2078
+3536518010636c5f3c0e	0	0	Antiword	0	identical	content differs	different	181332	183356	0	0	0	content differs	different	181332
+35379375351e40a08e82	0	0	Antiword	0	identical	content differs	different	3580	3498	1	0	0	content differs	different	3580
+35436aace1df2f191953	0	0	Antiword	0	identical	content differs	same	433	434	0	0	0	content differs	same	433
+35454fc3d25dbee9a7e7	0	0	Antiword	0	identical	content differs	same	364682	363436	0	0	0	content differs	same	364682
+35488e0df93052cb4d2d	0	0	Antiword	0	identical	content differs	different	6460	6550	0	0	0	content differs	different	6460
+354cb4d3b5b6bb18e547	0	0	Antiword	0	identical	content differs	different	5831	5927	0	0	0	content differs	different	5831
+3556918bdee55b7609e0	0	0	Antiword	0	identical	content differs	different	30853	33898	1	0	0	content differs	different	30853
+3563be5f09061a6dd673	0	0	Antiword	0	identical	content differs	only reference is contained	7264	7455	0	0	0	content differs	only reference is contained	7264
+3563f4ea2dff1cccf019	0	0	Antiword	0	separators	content differs	different	13324	73781	0	369	0	content differs	different	13324
+356e5da121749a31a23a	0	0	Antiword	0	identical	content differs	different	88260	94483	0	0	0	content differs	different	88260
+35803797b757fe2eaae4	0	0	Antiword	0	separators	content differs	different	18023	23160	0	5	30	content differs	different	18023
+3589a1eb5088083ed065	0	0	Antiword	0	identical	content differs	only reference is contained	5568	5563	0	0	0	content differs	only reference is contained	5568
+35938165a01294f5d2bc	0	0	Antiword	0	identical	content differs	different	6642	6897	7	0	0	content differs	different	6642
+359aaad2a644f0a498e1	0	0	Antiword	0	identical	content differs	different	12764	12825	1	0	0	content differs	different	12764
+359b3ed6be805fd17f9a	1	1	Antiword	0	identical	spacing differs	same	94880	96680	0	0	0	spacing differs	same	94880
+359fde8cedf7b81e4016	0	0	Antiword	0	identical	content differs	different	149078	155290	0	0	0	content differs	different	149078
+35a14b2e1a2955a72768	0	0	Antiword	0	identical	content differs	only reference is contained	27917	28028	0	0	0	content differs	only reference is contained	27917
+35ac9099de14fe19d551	0	0	Antiword	0	identical	spacing differs	same	5033	5023	0	0	0	spacing differs	same	5033
+35af9db1d12b5a60d7df	1	1	Antiword	0	separators	content differs	different	13657	15841	2	2	0	content differs	different	13657
+35b0b386b37350f9ec64	0	0	Antiword	0	identical	one initial line feed	same	856	857	0	0	0	one initial line feed	same	856
+35bc9d4710a5c8063981	0	0	Antiword	0	identical	content differs	same	4524	4544	0	0	0	content differs	same	4524
+35bdcf300cf33b6bb8f3	0	0	Antiword	0	identical	content differs	different	4479	4740	0	0	0	content differs	different	4479
+35bfc2d480d7797e62f1	0	0	Antiword	0	identical	content differs	different	7522	7600	1	0	0	content differs	different	7522
+35c10b894db02bfdfd29	0	0	Antiword	0	identical	spacing differs	same	4760	4763	0	0	0	spacing differs	same	4760
+35c10ef73e9b9c94463c	0	0	Antiword	0	identical	content differs	different	245923	245789	0	0	0	content differs	different	245923
+35cb3cb7cb2fc792c200	0	0	Antiword	0	identical	content differs	different	6391	6341	0	0	0	content differs	different	6391
+35d3550e17cd2359305c	0	0	Antiword	0	identical	content differs	different	95660	96756	0	0	0	content differs	different	95660
+35d8d763223cd03c8d8f	0	0	Antiword	0	identical	content differs	different	44435	44626	0	0	0	content differs	different	44435
+35da91eb32166f1a1138	0	0	Antiword	0	identical	spacing differs	same	691	691	0	0	0	spacing differs	same	691
+35debe1fa66d8ae38c9b	0	0	Antiword	0	identical	spacing differs	same	2850	2836	0	0	0	spacing differs	same	2850
+35f1aa060f06d944d69a	0	0	Antiword	0	separators	content differs	different	1072	1445	0	1	0	content differs	different	1072
+35fce8b8022b51d74e95	0	0	Antiword	0	identical	content differs	different	14218	14126	0	0	0	content differs	different	14218
+36023e702f24dddfdbc0	0	0	Antiword	0	identical	content differs	different	21282	21085	0	0	0	content differs	different	21282
+36031f32e095e0d41deb	0	0	Antiword	0	identical	content differs	only reference is contained	4170	4177	0	0	0	content differs	only reference is contained	4170
+36068ebbe8685bcbecf0	0	0	Antiword	0	separators	content differs	different	2344	3046	0	4	0	content differs	different	2344
+36091458d6f450f2d01d	0	0	Antiword	0	separators	content differs	different	9916	19287	1	30	0	content differs	different	9916
+3612c2d7e4c4ca0e91f3	0	0	Antiword	0	identical	spacing differs	same	1134	1134	0	0	0	spacing differs	same	1134
+36184c79153a6df31710	0	0	Antiword	0	separators	content differs	same	2681	8579	0	76	0	content differs	same	2681
+361de7208ecc43474b50	0	0	Antiword	0	separators	content differs	different	8290	8218	2	3	0	content differs	different	8290
+361e995921052373b9d1	0	0	Antiword	0	identical	spacing differs	same	86342	85825	0	0	0	spacing differs	same	86342
+362019f781e0280c9607	0	0	Antiword	0	identical	content differs	only reference is contained	30419	30384	2	0	0	content differs	only reference is contained	30419
+36208e16b802b8c8b701	1	1	Antiword	0	separators	content differs	different	54771	63467	0	116	0	content differs	different	54771
+3634a307cb7f02809a47	0	0	Antiword	0	separators	content differs	different	11721	12411	0	3	0	content differs	different	11721
+363d0fc659993d2381a0	1	1	Antiword	0	separators	content differs	different	47744	69583	32	189	0	content differs	different	47744
+363d5534ea3246e4b950	0	0	Antiword	0	separators	content differs	different	4949	5128	0	1	0	content differs	different	4949
+36479e6e63d5fc0b07cc	0	0	Antiword	0	identical	content differs	different	6536	6620	0	0	0	content differs	different	6536
+36546121f8cbde6386a7	0	0	none	-	identical	unavailable		174			0	0	unavailable		174
+365ab318b1f83fdbb05f	0	0	Antiword	0	separators	content differs	different	52055	58403	1	33	0	content differs	different	52055
+36697c6e41ff6c225d24	0	0	Antiword	0	identical	content differs	same	1872	1885	0	0	0	content differs	same	1872
+367ca3726aaf98ed2896	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2019	2733	2	0	0	content differs	only AcWrd2Tx is contained	2019
+367e948292fd79b97d6e	0	0	Antiword	0	separators	content differs	different	33328	33775	0	1	0	content differs	different	33328
+3681a0fb4d616c3fc950	0	0	Antiword	0	separators	content differs	different	3981	5994	0	42	0	content differs	different	3981
+369ea51b3ae2f6a4d302	0	0	Antiword	0	identical	content differs	different	2148	2367	0	0	0	content differs	different	2148
+36b18c1f0666969c7f46	0	0	Antiword	0	identical	content differs	only reference is contained	15581	15388	0	0	0	content differs	only reference is contained	15581
+36b4a5211f72c86fc004	1	1	Antiword	0	identical	content differs	different	333566	333424	0	0	0	content differs	different	333566
+36c06b9f293b707f362d	0	0	Antiword	0	identical	spacing differs	same	12827	13482	0	0	0	spacing differs	same	12827
+36c0b00eedb96a22906b	0	0	Antiword	0	identical	content differs	same	3032	3079	0	0	0	content differs	same	3032
+36c7a4b24f585b459b6f	0	0	Antiword	0	separators	content differs	different	17349	30273	10	128	0	content differs	different	17349
+36dff1effead620ef80a	0	0	Antiword	0	separators	content differs	different	76864	75241	6	49	0	content differs	different	76864
+36e01cfe7e4f7239c27f	0	0	Antiword	0	identical	content differs	only reference is contained	90272	93042	0	0	0	content differs	only reference is contained	90272
+36f0978a0fef40bfbae5	0	0	Antiword	0	separators	content differs	different	19030	22026	1	11	0	content differs	different	19030
+37043a4702826c46c1d5	0	0	Antiword	0	separators	content differs	different	20467	22147	29	12	0	content differs	different	20467
+371b73615cfb6c9138cd	1	1	Antiword	0	separators	content differs	different	70959	100178	1	88	0	content differs	different	70959
+371e248199844de04ab1	0	0	Antiword	0	separators	content differs	different	17634	17731	0	7	0	content differs	different	17634
+371e33f7e8bc6ee05eab	0	0	Antiword	0	identical	content differs	only reference is contained	7723	7895	0	0	0	content differs	only reference is contained	7723
+3722bfef8671a65fc9ec	0	0	Antiword	0	identical	content differs	only reference is contained	3017	3063	0	0	0	content differs	only reference is contained	3017
+3727b37d882819b36b76	0	0	Antiword	0	separators	content differs	same	3510	4612	0	12	0	content differs	same	3510
+373443d86531e7521eda	0	0	Antiword	0	separators	content differs	different	68309	307564	1	374	0	content differs	different	68309
+3739207ea5d602df8a61	0	0	Antiword	0	separators	content differs	different	56904	107816	0	52	0	content differs	different	56904
+373d79dfe987dc7c2d0c	0	0	Antiword	0	separators	content differs	different	16073	27749	8	46	0	content differs	different	16073
+374c500811c684e5873f	0	0	Antiword	0	identical	spacing differs	same	1986	1986	1	0	0	spacing differs	same	1986
+374efeb2d47488a72101	0	0	Antiword	0	identical	content differs	only reference is contained	2415	2296	0	0	0	content differs	only reference is contained	2415
+37710d60739127da8c76	0	0	Antiword	0	identical	content differs	different	7861	8640	0	0	0	content differs	different	7861
+377aed78052e6f066c48	0	0	Antiword	0	separators	content differs	different	12706	45342	1	144	0	content differs	different	12706
+379c798e6fa5e96d46ae	0	0	Antiword	0	identical	content differs	different	10403	10560	202	0	0	content differs	different	10403
+37a23fdf605e21a1a096	0	0	Antiword	0	separators	content differs	same	3482	12809	0	90	0	content differs	same	3482
+37bb6b94420beff5f654	0	0	Antiword	0	identical	content differs	only reference is contained	3339	3334	0	0	0	content differs	only reference is contained	3339
+37bda9a8d4f35f1be063	0	0	Antiword	0	separators	content differs	different	7160	8538	0	2	0	content differs	different	7160
+37bf06e70bbb232b0e2c	0	0	Antiword	0	separators	content differs	different	12611	14491	1	2	0	content differs	different	12611
+37c7ee01c5178318b07b	0	0	Antiword	0	separators	content differs	same	17285	17642	0	5	0	content differs	same	17285
+37cc2ccda4da726f459b	0	0	Antiword	0	separators	content differs	different	9750	28646	0	34	0	content differs	different	9750
+37cc6ed570171f414407	0	0	Antiword	0	separators	content differs	only reference is contained	1966	3640	0	15	0	content differs	only reference is contained	1966
+37cd2756df8c2aaa1b66	0	0	Antiword	0	identical	content differs	different	3215	3307	0	0	0	content differs	different	3215
+37ec5966a5a0454ceae8	1	1	Antiword	0	identical	spacing differs	same	27064	27021	0	0	0	spacing differs	same	27064
+37f4ee843cedeae2ee43	0	0	Antiword	0	identical	content differs	different	44	71	0	0	0	content differs	different	44
+37f586149d92fc3e44f0	0	0	Antiword	0	separators	content differs	same	1688	2295	0	4	0	content differs	same	1688
+37fcc881806bef3bf445	0	0	Antiword	0	identical	content differs	only reference is contained	42153	43764	6	0	0	content differs	only reference is contained	42153
+380d2dcbca82ee4eed10	0	0	Antiword	0	separators	content differs	different	4349	6006	0	2	0	content differs	different	4349
+380d338553a291bfa3b3	0	0	Antiword	0	identical	spacing differs	same	8294	8261	0	0	0	spacing differs	same	8294
+381f620556aa6884e902	3	3	none	-	neither read	unavailable							unavailable		
+382026c56e73fe5ad210	0	0	Antiword	0	identical	content differs	only reference is contained	5809	6334	0	0	0	content differs	only reference is contained	5809
+383484ebde1ccf581755	0	0	Antiword	0	separators	content differs	different	33076	35432	0	15	0	content differs	different	33076
+383885129653c94661ba	0	0	Antiword	0	identical	content differs	only reference is contained	75555	77853	0	0	0	content differs	only reference is contained	75555
+38399caa1a2d0fbb029b	0	0	Antiword	0	identical	one initial line feed	same	459	460	1	0	0	one initial line feed	same	459
+384c2bf2e7e70a8285fd	0	0	Antiword	0	identical	spacing differs	same	1042	1042	0	0	0	spacing differs	same	1042
+385f0edfbb81016283b4	0	0	Antiword	0	separators	content differs	different	3084	4611	1	2	0	content differs	different	3084
+387f17c0a551e36f4f09	0	0	Antiword	0	separators	content differs	different	12843	14276	0	2	0	content differs	different	12843
+38a1dd759993cc0cb6f2	1	1	Antiword	0	identical	content differs	only reference is contained	4166	4142	1	0	0	content differs	only reference is contained	4166
+38bfc67997bbff716143	0	0	Antiword	0	identical	content differs	different	11862	12255	1	0	0	content differs	different	11862
+38c76b63529a487d3d74	0	0	Antiword	0	identical	spacing differs	same	17744	17718	0	0	0	spacing differs	same	17744
+38ef3281330d6195ff45	3	3	none	-	neither read	unavailable							unavailable		
+38f9787c3256506ab55e	0	0	Antiword	0	identical	content differs	different	2239	2201	0	0	0	content differs	different	2239
+392b0955426621c3fc26	0	0	Antiword	0	identical	content differs	same	76033	75998	0	0	0	content differs	same	76033
+392f7a52f315f3009521	0	0	Antiword	0	identical	content differs	different	10392	10527	0	0	0	content differs	different	10392
+39b37c2d62d6877270bd	0	0	Antiword	0	identical	content differs	different	11012	11061	0	0	0	content differs	different	11012
+39bb8858cd20dffc5aa1	0	0	Antiword	0	separators	content differs	different	14782	16218	0	2	0	content differs	different	14782
+39cf13cfff88024bd6d6	1	1	libmwaw	0	identical	content differs	different	42889	42901	692	0	0	content differs	different	42889
+39ffd6255e8bf4c97cc5	0	0	Antiword	0	separators	content differs	different	3476	4586	0	2	0	content differs	different	3476
+3a76636b786bc6bcf121	0	0	Antiword	0	separators	content differs	different	1441	2383	0	2	0	content differs	different	1441
+3a7ba300bcc491556603	0	0	Antiword	0	identical	content differs	different	3519	3795	2	0	0	content differs	different	3519
+3a89ca7e8a393bc589b2	1	1	Antiword	0	separators	content differs	different	4675	6159	0	12	0	content differs	different	4675
+3aafa06eb9768ddca7d6	0	0	Antiword	0	identical	spacing differs	same	2928	2927	0	0	0	spacing differs	same	2928
+3ab7377e665f25670170	0	0	Antiword	0	separators	content differs	different	746	1682	0	2	0	content differs	different	746
+3abdaa07257f0301213c	1	1	Antiword	0	separators	content differs	different	53777	86694	0	135	0	content differs	different	53777
+3acb8deab1a36c57dc81	1	1	Antiword	0	identical	spacing differs	same	8938	8945	0	0	0	spacing differs	same	8938
+3afd37548e934fb1aa53	1	1	Antiword	0	identical	content differs	only reference is contained	16547	16490	0	0	0	content differs	only reference is contained	16547
+3b0a1120abd5c75ffe08	0	0	Antiword	0	separators	content differs	different	27342	29129	0	2	0	content differs	different	27342
+3b1a8ff84788e86efc39	0	0	Antiword	0	identical	content differs	same	8628	8840	0	0	0	content differs	same	8628
+3b49c9e3697b58b85ae8	0	0	Antiword	0	identical	content differs	different	1709	1783	1	0	0	content differs	different	1709
+3b5887e5041feed71759	0	0	Antiword	0	identical	content differs	only reference is contained	9448	9308	0	0	0	content differs	only reference is contained	9448
+3b590843c360230c654a	0	0	Antiword	0	separators	content differs	different	36054	37671	0	2	0	content differs	different	36054
+3bf8584ef5a4a5649b8f	0	0	Antiword	0	identical	content differs	different	12070	12018	2	0	0	content differs	different	12070
+3bf8a44095bdddb0d868	0	0	Antiword	0	separators	content differs	different	5565	6890	0	2	0	content differs	different	5565
+3c08597a662967cc1700	0	0	Antiword	0	separators	content differs	different	7307	8734	0	2	0	content differs	different	7307
+3c0ac6714856d007613f	0	0	Antiword	0	separators	content differs	different	2787	3840	0	2	0	content differs	different	2787
+3c9ab49c5c92fc4f5369	0	0	Antiword	0	identical	spacing differs	same	3774	3773	0	0	0	spacing differs	same	3774
+3c9fb41cd3190f5ef40a	0	0	Antiword	0	separators	content differs	different	12661	14223	0	2	0	content differs	different	12661
+3cb7605277ca6fa3df80	0	0	Antiword	0	separators	content differs	different	28568	59507	0	77	0	content differs	different	28568
+3d9afcfdeb414ea1570a	0	0	Antiword	0	identical	content differs	different	7853	7927	0	0	0	content differs	different	7853
+3e527277a1597a9a9214	0	0	Antiword	0	identical	spacing differs	same	1534	1545	0	0	0	spacing differs	same	1534
+3e61c23f6a28b8425140	0	0	Antiword	0	separators	content differs	only reference is contained	12134	16113	0	31	0	content differs	only reference is contained	12134
+3e63257e5688910e9a01	0	0	Antiword	0	identical	spacing differs	same	647	646	0	0	0	spacing differs	same	647
+3e88339b1909c9dda7c9	0	0	Antiword	0	identical	content differs	different	8345	8338	0	0	0	content differs	different	8345
+3f8f3274092f993f6c37	0	0	Antiword	0	separators	content differs	different	5687	6963	1	2	0	content differs	different	5687
+3fab941256e3819e99b1	0	0	Antiword	0	separators	content differs	different	25704	28667	0	9	0	content differs	different	25704
+3fc7bdf2b84344237cb4	0	0	Antiword	0	separators	content differs	different	13295	14923	0	2	0	content differs	different	13295
+3fdaa1cc7b5bde6e6a05	0	0	Antiword	0	identical	content differs	different	2292	2185	38	0	0	content differs	different	2292
+3feec8dc671654d8a1b8	0	0	Antiword	0	separators	content differs	different	200438	229468	0	214	0	content differs	different	200438
+3fff461c65b885ff9528	3	1	Antiword	0	newly read	content differs	only AcWrd2Tx is contained	2867	2979	1			unavailable		
+406922b781510d9ecf88	0	0	Antiword	0	separators	content differs	different	170416	268904	1	246	0	content differs	different	170416
+4080923977d344a83c8f	0	0	Antiword	0	identical	spacing differs	same	3289	3289	0	0	0	spacing differs	same	3289
+40c9d126fd8288122218	0	0	Antiword	0	separators	content differs	different	33630	42558	0	17	16	content differs	different	33630
+4106d32ec080269b49cf	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1825	1857	1	0	0	content differs	only AcWrd2Tx is contained	1825
+412e14bc7c7d7ae3af57	0	0	Antiword	0	separators	content differs	only reference is contained	2635	3435	0	4	0	content differs	only reference is contained	2635
+41833d22466ee3f4fefa	0	0	Antiword	0	identical	spacing differs	same	7910	7905	5	0	0	spacing differs	same	7910
+41be09463725943ea7b9	0	0	Antiword	0	separators	content differs	different	14033	15375	0	2	0	content differs	different	14033
+41ce966757dbd414863a	0	0	Antiword	0	separators	content differs	different	24827	27365	0	24	0	content differs	different	24827
+41d0f1a7ec2898605b05	0	0	Antiword	0	identical	one initial line feed	same	20	21	0	0	0	one initial line feed	same	20
+41ecdd9c8383cd5d487d	0	0	Antiword	0	separators	content differs	only reference is contained	14156	18179	0	31	0	content differs	only reference is contained	14156
+422a874074ab59a5596c	0	0	Antiword	1	identical	unavailable		1			0	0	unavailable		1
+4231859baa435d10649b	0	0	Antiword	0	identical	content differs	different	1377	1291	138	0	0	content differs	different	1377
+4244f9bb4e4f73293f5a	0	0	Antiword	0	separators	content differs	different	9865	11655	0	17	0	content differs	different	9865
+424cccc52c32d86cf3c6	1	1	libmwaw	0	identical	content differs	same	41929	41902	723	0	0	content differs	same	41929
+42b0c3bcc8e64e96d454	0	0	Antiword	0	separators	content differs	only reference is contained	3597	8651	0	19	0	content differs	only reference is contained	3597
+42d87ae8686c85466a78	0	0	Antiword	0	separators	content differs	different	5564	6973	0	2	0	content differs	different	5564
+42e9347664c4e0f79ae8	0	0	Antiword	0	identical	content differs	different	6578	6707	2	0	0	content differs	different	6578
+430efd376c2b42e57fab	0	0	Antiword	0	separators	content differs	different	2669	3676	0	2	0	content differs	different	2669
+4329813565d8468e1664	0	0	Antiword	0	separators	content differs	different	7056	7002	2	3	0	content differs	different	7056
+432a832e5c5fd526d50e	0	0	Antiword	0	identical	content differs	different	2929	2973	0	0	0	content differs	different	2929
+433de489e5f8097f668e	0	0	Antiword	0	separators	content differs	different	1287	4642	0	21	0	content differs	different	1287
+435b15fe86aeaf41f18f	0	0	Antiword	0	identical	content differs	only reference is contained	13377	13600	0	0	0	content differs	only reference is contained	13377
+44195339c3568645e709	0	0	Antiword	0	separators	content differs	different	10611	11889	0	2	0	content differs	different	10611
+444ed61b82a25ef4b037	0	0	Antiword	0	separators	content differs	different	35983	37914	0	2	0	content differs	different	35983
+4504f06841e439f5791f	0	0	Antiword	0	separators	content differs	only reference is contained	1531	3316	0	20	0	content differs	only reference is contained	1531
+4598f5ab844f50d2fa01	0	0	Antiword	0	separators	content differs	different	1089	2025	0	2	0	content differs	different	1089
+45c0ff1456989d42ef11	0	0	Antiword	0	identical	spacing differs	same	2759	2743	0	0	0	spacing differs	same	2759
+45dd82ce953389171bf0	0	0	Antiword	0	separators	content differs	different	8183	8996	134	6	0	content differs	different	8183
+45ff156526e1672c404b	1	1	Antiword	0	identical	content differs	only reference is contained	3343	3356	0	0	0	content differs	only reference is contained	3343
+460a48862fe035ff2527	0	0	Antiword	0	separators	content differs	different	14693	14572	2	3	0	content differs	different	14693
+4644c652ac6245a3cc90	0	0	Antiword	0	separators	content differs	different	8872	9023	2	1	0	content differs	different	8872
+468555515e003dc764b6	0	0	Antiword	0	identical	spacing differs	same	3405	3382	0	0	0	spacing differs	same	3405
+46b4b834738139baf944	0	0	Antiword	0	identical	content differs	different	3896	4004	3	0	0	content differs	different	3896
+4763a5161600dd75f08e	0	0	Antiword	0	separators	content differs	different	1374	4642	0	21	0	content differs	different	1374
+477fb19a3d36f545ef36	0	0	Antiword	0	identical	content differs	only reference is contained	9125	9001	0	0	0	content differs	only reference is contained	9125
+47ca767a149cba615cf0	0	0	Antiword	0	separators	content differs	different	7656	19588	0	24	0	content differs	different	7656
+4800bc8cf195e16aef2d	0	0	Antiword	0	separators	content differs	different	1921	2973	0	1	0	content differs	different	1921
+4851e0a08c720b740ed5	0	0	Antiword	0	identical	content differs	different	3732	3576	1	0	0	content differs	different	3732
+487df1d19dcff7019edb	0	0	Antiword	0	separators	content differs	only reference is contained	1321	1349	1	3	0	content differs	only reference is contained	1321
+49021a29c7aa7566ee73	0	0	Antiword	0	identical	content differs	different	6118	6255	1	0	0	content differs	different	6118
+49297ccb44369636a5d8	0	0	Antiword	0	identical	content differs	different	7005	6997	0	0	0	content differs	different	7005
+4945496f9291e705b6cf	0	0	Antiword	0	identical	content differs	different	2665	2683	0	0	0	content differs	different	2665
+496814b24832382c56be	3	3	none	-	neither read	unavailable							unavailable		
+497c9dc768e399681049	1	1	Antiword	0	separators	content differs	different	6016	15234	0	82	0	content differs	different	6016
+499be3ff97add8ad4b37	0	0	Antiword	0	separators	content differs	only reference is contained	7207	10387	0	5	0	content differs	only reference is contained	7207
+49f9c19191046db44cb1	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	883	1003	1	0	0	content differs	only AcWrd2Tx is contained	883
+4a0211dd3f2a54df522b	0	0	Antiword	0	identical	content differs	only reference is contained	5441	5473	0	0	0	content differs	only reference is contained	5441
+4a6c20ea3a0e5d792909	0	0	Antiword	0	identical	content differs	different	24212	24857	0	0	0	content differs	different	24212
+4aa0f5c4d25fb2d2015c	1	1	Antiword	0	separators	content differs	different	19631	28551	0	13	0	content differs	different	19631
+4aef08e24fe317b57604	0	0	Antiword	0	identical	spacing differs	same	3774	3773	0	0	0	spacing differs	same	3774
+4b49237d4295f2c01897	0	0	Antiword	0	separators	content differs	different	7556	8374	0	1	0	content differs	different	7556
+4b5907903b000c2db9d2	1	1	Antiword	0	separators	content differs	different	31219	34325	0	17	0	content differs	different	31219
+4b6730349c45f3ac3e9c	0	0	Antiword	0	identical	spacing differs	same	1046	1057	0	0	0	spacing differs	same	1046
+4b91d35ef46b4a94aba2	0	0	Antiword	0	identical	content differs	same	1188	1019	0	0	0	content differs	same	1188
+4bae3ab68bd0403d0b82	0	0	Antiword	0	identical	content differs	different	5638	5691	3	0	0	content differs	different	5638
+4bd0fc78f43f6c5b5d23	0	0	Antiword	0	identical	content differs	different	10732	11165	1	0	0	content differs	different	10732
+4bf52440e3963ae18d2a	0	0	Antiword	0	identical	content differs	different	2098	2191	0	0	0	content differs	different	2098
+4c3b89f76cc3b07c9953	0	0	Antiword	0	separators	content differs	different	10190	11819	0	2	0	content differs	different	10190
+4c87a14475f23aeaef06	0	0	Antiword	0	separators	content differs	different	5898	8504	1	43	0	content differs	different	5898
+4cd8ab8943f187cfbe7e	0	0	Antiword	0	separators	content differs	different	11564	33869	0	103	0	content differs	different	11564
+4d0cfb6d4aee6508c900	0	0	Antiword	0	identical	content differs	different	1763	1876	0	0	0	content differs	different	1763
+4d860db9cb397f705a09	0	0	Antiword	0	separators	content differs	different	69225	72373	0	2	0	content differs	different	69225
+4dc4aa8738dc59b19c4c	1	1	Antiword	0	identical	spacing differs	same	44530	44239	1	0	0	spacing differs	same	44530
+4e10b25f3df93a7bdf33	3	1	Antiword	0	newly read	content differs	only AcWrd2Tx is contained	2546	2671	1			unavailable		
+4e713bfa54a4969a7f15	0	0	Antiword	0	identical	content differs	only reference is contained	4516	4669	0	0	0	content differs	only reference is contained	4516
+4f4bd12a6052a6385cc9	0	0	Antiword	0	separators	content differs	different	11098	12556	0	2	0	content differs	different	11098
+4f5d5cbe1f4ee86922da	0	0	Antiword	0	separators	content differs	different	210909	377477	0	555	0	content differs	different	210909
+4fb6a1fa1fb85553a10f	0	0	Antiword	0	identical	content differs	only reference is contained	3236	2647	0	0	0	content differs	only reference is contained	3236
+4fe270f6f952fa1f7a02	0	0	Antiword	0	identical	content differs	different	1596	1556	36	0	0	content differs	different	1596
+5042357de48b45c44b92	0	0	Antiword	0	separators	content differs	different	7479	8798	0	2	0	content differs	different	7479
+50785b982c6d97250b13	0	0	Antiword	0	separators	content differs	different	2548	3821	0	2	0	content differs	different	2548
+508db67fa69b274ceb22	0	0	Antiword	0	separators	content differs	different	6559	20370	0	79	0	content differs	different	6559
+50a4b8014b3dc3c933bf	0	0	Antiword	0	identical	content differs	different	1755	1189	1	0	0	content differs	different	1755
+50ac9b907d7f9ae690e5	0	0	Antiword	0	identical	content differs	different	6578	6699	0	0	0	content differs	different	6578
+50c508d01283b461124f	0	0	Antiword	0	separators	content differs	different	3844	5169	0	2	0	content differs	different	3844
+50ea2c4453eaf68ec625	0	0	Antiword	0	identical	content differs	only reference is contained	15686	16789	0	0	0	content differs	only reference is contained	15686
+51131b42d4678f2daced	0	0	Antiword	0	separators	content differs	different	19231	20653	0	2	0	content differs	different	19231
+51228fcae63f290b4b68	0	0	Antiword	0	identical	spacing differs	same	4314	5138	0	0	0	spacing differs	same	4314
+5171575a884d0252cbed	0	0	Antiword	0	separators	content differs	different	7650	7594	2	3	0	content differs	different	7650
+5185c20776e162e8df2b	0	0	Antiword	0	identical	spacing differs	same	715	731	0	0	0	spacing differs	same	715
+521f34fc49e932b7865a	0	0	Antiword	0	separators	content differs	different	20979	23005	32	11	0	content differs	different	20979
+53654e06012f41fd64ac	0	0	Antiword	0	identical	content differs	different	29229	28775	1	0	0	content differs	different	29229
+53657d94c9b2635088f1	0	0	Antiword	0	identical	content differs	same	29454	31967	0	0	0	content differs	same	29454
+5393567fa074cceae6fd	0	0	Antiword	0	separators	content differs	different	5096	9507	0	17	0	content differs	different	5096
+5399d983285765fb1191	0	0	Antiword	0	separator count	content differs	different	2305	5889	0			content differs	different	2306
+53c56862cf05b87a9ef6	0	0	Antiword	0	identical	content differs	different	1616	1548	0	0	0	content differs	different	1616
+5405b18160c56a418f8d	0	0	Antiword	0	identical	content differs	only reference is contained	2990	2977	0	0	0	content differs	only reference is contained	2990
+54295a032ccd6d3a48c5	0	0	Antiword	0	separators	content differs	different	14764	16559	0	2	0	content differs	different	14764
+5470c46341ff1898d80f	0	0	Antiword	0	identical	content differs	only reference is contained	77368	77449	2	0	0	content differs	only reference is contained	77368
+548947218fadbba73977	0	0	Antiword	0	separators	content differs	different	1204	2327	0	2	0	content differs	different	1204
+549cb0f27de8f4905504	0	0	Antiword	0	separators	content differs	different	44775	68192	0	82	17	content differs	different	44775
+54cdfc83aa74939ca956	0	0	Antiword	0	separators	content differs	different	15153	16892	0	2	0	content differs	different	15153
+55371c6068069faeaf0e	3	3	none	-	neither read	unavailable							unavailable		
+553ca79f87f7931fd0e8	0	0	Antiword	0	separators	content differs	different	7621	9236	0	2	0	content differs	different	7621
+559905e7766d8696cd76	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	907	1057	1	0	0	content differs	only AcWrd2Tx is contained	907
+55fae1f117415db62360	0	0	Antiword	0	identical	content differs	different	11613	11239	0	0	0	content differs	different	11613
+56065af38cdd89be3e47	3	3	none	-	neither read	unavailable							unavailable		
+5646be0acd027d7ba9dd	4	4	Antiword	0	neither read	unavailable			14169				unavailable		
+56a11681e1477e9fa56c	0	0	Antiword	0	separators	content differs	only reference is contained	3132	5805	0	19	0	content differs	only reference is contained	3132
+56d90eb47a4c3d6ccf84	1	1	Antiword	0	separators	content differs	only reference is contained	769	1569	0	10	0	content differs	only reference is contained	769
+5711925cc8e25e6c418b	0	0	Antiword	0	identical	content differs	only reference is contained	9180	9243	1	0	0	content differs	only reference is contained	9180
+574e5542cc98b1ef77d5	0	0	Antiword	0	identical	content differs	different	8730	8877	0	0	0	content differs	different	8730
+5774c24e94b437df8a4f	0	0	Antiword	0	separators	content differs	different	33144	61266	1	94	0	content differs	different	33144
+5784b1a29360600c0204	0	0	Antiword	0	separators	content differs	different	9845	9754	2	3	0	content differs	different	9845
+578fc10792696d41492d	1	1	Antiword	0	separators	content differs	different	29084	29748	0	5	0	content differs	different	29084
+583ec68f41fa72035211	3	3	none	-	neither read	unavailable							unavailable		
+58714475cc7f5f714535	0	1	Antiword	0	separators	content differs	different	15928	24302	13	60	0	content differs	different	15928
+58853186b1427d238729	0	0	Antiword	0	identical	content differs	only reference is contained	1233	1227	0	0	0	content differs	only reference is contained	1233
+58b82aaa534db591b5e2	0	0	Antiword	0	separators	content differs	different	3741	6215	7	29	0	content differs	different	3741
+58ec1d33e7b10767ea45	0	0	Antiword	0	separators	content differs	only reference is contained	3123	2951	0	1	0	content differs	only reference is contained	3123
+591c3315b01f9abb6595	0	0	Antiword	0	separators	content differs	different	1021	9077	0	17	0	content differs	different	1021
+593ddb6c5947dc5b1ee8	0	0	Antiword	0	separators	content differs	different	2136	3400	0	3	0	content differs	different	2136
+596d87231c3f93dd004d	0	0	Antiword	0	separators	content differs	different	12111	31936	0	100	0	content differs	different	12111
+5976b9f5cce1c230c288	0	0	Antiword	0	identical	content differs	different	12552	12975	1	0	0	content differs	different	12552
+597e1a88ca485a4355e0	0	0	Antiword	0	identical	content differs	different	3018	3251	0	0	0	content differs	different	3018
+597e8829eecc0a671abd	3	3	none	-	neither read	unavailable							unavailable		
+5a59a2abc9aa7486ebfd	0	0	Antiword	0	identical	content differs	different	14570	14801	0	0	0	content differs	different	14570
+5a89f158a2db5771efa7	0	0	Antiword	0	separators	content differs	different	7958	9498	0	2	0	content differs	different	7958
+5b3bdaa900e8728dafa6	0	0	Antiword	0	separators	content differs	different	1829	2474	0	6	0	content differs	different	1829
+5b478e170e868db3004a	0	0	Antiword	0	identical	content differs	different	2106	2026	1	0	0	content differs	different	2106
+5b488b898c3074045551	0	0	Antiword	0	separators	content differs	different	35262	50516	0	244	0	content differs	different	35262
+5b83d4c1c20bb6d6b2a6	0	0	Antiword	0	separators	content differs	different	5359	7033	1	2	0	content differs	different	5359
+5b8bf9f17358111ac378	0	0	Antiword	0	separators	content differs	different	16109	64081	0	124	0	content differs	different	16109
+5c190a6faf4beb539e4a	0	0	Antiword	0	separators	content differs	different	16540	18343	1	2	0	content differs	different	16540
+5c3e5502f0fc08b6544a	0	0	Antiword	0	separators	content differs	different	97017	97655	1	861	0	content differs	different	97017
+5ca0a9cdfd0f9eee9f00	3	3	none	-	neither read	unavailable							unavailable		
+5cf422260b9a0705c9f2	0	0	Antiword	0	separators	content differs	different	1827	2803	0	6	0	content differs	different	1827
+5d40273a1f47745e6454	0	0	Antiword	0	separators	content differs	different	79496	82930	0	39	0	content differs	different	79496
+5d766bda6417f83933cf	0	0	Antiword	0	separators	content differs	only reference is contained	2650	3445	0	4	0	content differs	only reference is contained	2650
+5d7ace83cf5775b99076	0	0	Antiword	0	identical	spacing differs	same	395	395	0	0	0	spacing differs	same	395
+5e0ba302dd11bbfa8fcf	0	0	Antiword	0	separators	content differs	different	6097	7438	0	2	0	content differs	different	6097
+5e4685c8b238fda93cd1	0	0	Antiword	0	identical	content differs	different	3506	3603	0	0	0	content differs	different	3506
+5e4bd4f3507f86808645	0	0	Antiword	0	separators	content differs	different	24683	26921	11	9	0	content differs	different	24683
+5f019a70768124cd21b7	0	0	Antiword	0	identical	content differs	different	11613	12352	0	0	0	content differs	different	11613
+5f066470fe289926b281	4	4	none	-	neither read	unavailable							unavailable		
+5f5c7045cf191b88b055	0	0	Antiword	0	separators	content differs	different	4506	10604	0	51	0	content differs	different	4506
+5f781abbebe6a41b7916	0	0	Antiword	0	separators	content differs	different	23235	26095	0	9	0	content differs	different	23235
+5fbfc2f82d902c234166	0	0	Antiword	0	separators	content differs	different	6444	17351	0	12	0	content differs	different	6444
+600640870a317de779af	0	0	Antiword	0	separators	content differs	different	12352	28035	2	98	0	content differs	different	12352
+6062f139454e84bdbbed	0	0	Antiword	0	identical	content differs	different	2519	2294	29	0	0	content differs	different	2519
+60a66456a31d479f58c3	0	0	Antiword	0	separators	content differs	different	49469	52756	0	21	0	content differs	different	49469
+616794a6c100f8496061	0	0	Antiword	0	identical	content differs	different	2936	2840	0	0	0	content differs	different	2936
+61b50735c37b79231556	1	1	Antiword	0	identical	content differs	only reference is contained	593	519	1	0	0	content differs	only reference is contained	593
+61cf9b40ea8f437ead78	0	0	Antiword	0	identical	content differs	different	10777	10935	211	0	0	content differs	different	10777
+6232deae5e8d47144c8b	0	0	Antiword	0	identical	content differs	same	5417	5468	0	0	0	content differs	same	5417
+623c395cacaef6cdfea5	0	0	Antiword	0	separators	content differs	different	323678	597498	0	667	949	content differs	different	323678
+62713fa50eeb1d50caa3	0	0	Antiword	0	separators	content differs	different	4236	4419	1	1	0	content differs	different	4236
+62e50779aa8070ef5329	0	0	Antiword	0	identical	spacing differs	same	2235	2234	0	0	0	spacing differs	same	2235
+62ff6c664749f6ac177c	0	0	Antiword	0	identical	content differs	only reference is contained	6886	6924	0	0	0	content differs	only reference is contained	6886
+6314380872382ca8b687	0	0	Antiword	0	separators	content differs	different	124940	222433	0	151	0	content differs	different	124940
+632b87996a4517243545	0	0	Antiword	0	identical	content differs	only reference is contained	7407	7220	1	0	0	content differs	only reference is contained	7407
+635f8df2d2c511e1d6e5	0	0	Antiword	0	separators	content differs	different	3837	5123	0	2	0	content differs	different	3837
+636e9038dc7c4b555aac	0	0	Antiword	0	identical	content differs	different	4717	4761	0	0	0	content differs	different	4717
+63c03aca8cd290c552a8	0	0	Antiword	0	separators	content differs	different	4409	7119	1	40	0	content differs	different	4409
+63c0a6264bdb7c4c88d5	0	0	Antiword	0	identical	content differs	same	666	694	0	0	0	content differs	same	666
+6455da23aa1cdece9a74	4	4	Antiword	0	neither read	unavailable			2739				unavailable		
+645da02e8507d7458830	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1993	2801	2	0	0	content differs	only AcWrd2Tx is contained	1993
+64b5015413aca47d8cf2	0	0	Antiword	0	identical	spacing differs	same	1478	1503	0	0	0	spacing differs	same	1478
+64ddcf9450fb81ce3375	0	0	Antiword	0	separators	content differs	different	10087	11797	0	2	0	content differs	different	10087
+65a919a017a59e3356c4	0	0	Antiword	0	separators	content differs	different	69727	72408	0	2	0	content differs	different	69727
+65c9542894792ef2e4b2	0	0	Antiword	0	separators	content differs	different	3533	4823	0	2	0	content differs	different	3533
+65d8b08fce8efce7a50c	0	0	Antiword	0	identical	content differs	only reference is contained	15534	15093	0	0	0	content differs	only reference is contained	15534
+66334c1c1c37f89d4527	0	0	Antiword	0	identical	content differs	different	1835	1760	0	0	0	content differs	different	1835
+6659f5af347edc7deee7	0	0	Antiword	0	identical	content differs	only reference is contained	790	545	12	0	0	content differs	only reference is contained	790
+669601f3196f2d5635ed	0	0	Antiword	0	identical	content differs	different	1272	1298	2	0	0	content differs	different	1272
+66966478e2aef0fb6720	0	0	Antiword	0	separators	content differs	different	823	1781	0	2	0	content differs	different	823
+66bdbd1aa7e052132fc9	1	1	Antiword	0	identical	spacing differs	same	75724	75528	0	0	0	spacing differs	same	75724
+66c9800f53f01eaa30ac	0	0	Antiword	0	identical	content differs	different	46882	47207	0	0	0	content differs	different	46882
+66d93515a902d3d59a85	0	0	Antiword	0	separators	content differs	different	2833	4335	0	10	0	content differs	different	2833
+6710dfd81bf07b4282cb	0	0	Antiword	0	separators	content differs	different	1934	2271	0	2	0	content differs	different	1934
+673c3013ffaaceecffc3	0	0	Antiword	0	separators	content differs	different	12838	14218	0	2	0	content differs	different	12838
+6766717a786634accd75	0	0	Antiword	0	identical	content differs	different	6557	6805	6	0	0	content differs	different	6557
+677b729ebe6954aaabfb	0	0	Antiword	0	identical	content differs	different	6738	6752	0	0	0	content differs	different	6738
+67db92547518241e747f	0	0	Antiword	0	identical	content differs	different	8440	8458	1	0	0	content differs	different	8440
+680d4ee75aa9a963075b	0	0	Antiword	0	identical	content differs	different	3004	3098	120	0	0	content differs	different	3004
+684e840cefa10e2aa7a0	0	0	Antiword	0	separators	content differs	different	9456	22123	0	74	0	content differs	different	9456
+684fd0042d7ef04b894d	0	0	Antiword	0	separators	content differs	different	6584	8264	1	2	0	content differs	different	6584
+688ed8cd808c4b9762e8	0	0	Antiword	0	identical	spacing differs	same	2307	2304	0	0	0	spacing differs	same	2307
+69354f1ec6b1f5ae4215	0	0	Antiword	0	separators	content differs	different	1631	4342	0	8	0	content differs	different	1631
+698a6a69917295bb6b86	0	0	Antiword	0	identical	content differs	only reference is contained	4031	4006	3	0	0	content differs	only reference is contained	4031
+69e278b9f922c2b5f542	0	0	Antiword	0	separators	content differs	different	7717	19299	0	24	0	content differs	different	7717
+69f1c05045d015d8b8a5	4	4	Antiword	1	neither read	unavailable							unavailable		
+6a7348d0baefc2c3640d	0	0	Antiword	0	identical	content differs	different	5270	5443	2	0	0	content differs	different	5270
+6ab03332635f91b5a128	0	0	Antiword	0	separators	content differs	different	14957	16225	0	2	0	content differs	different	14957
+6ac4dd96a1e1111bbbfe	0	0	Antiword	0	separators	content differs	different	11838	32782	0	114	0	content differs	different	11838
+6ad3316ed40bfde9b43f	3	3	none	-	neither read	unavailable							unavailable		
+6ae47ee5d842912969d3	0	0	Antiword	0	separators	content differs	different	20784	22901	9	9	0	content differs	different	20784
+6b070eded4c3d7e9382c	4	1	Antiword	0	newly read	content differs	only AcWrd2Tx is contained	5166	5224	0			unavailable		
+6b15640e7bf927b0bfad	0	0	Antiword	0	identical	content differs	different	1436	1499	0	0	0	content differs	different	1436
+6bc05242c746ae197db3	0	0	Antiword	0	identical	content differs	different	1904	1882	0	0	0	content differs	different	1904
+6c2bd12107481434358a	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	3302	3686	2	0	0	content differs	only AcWrd2Tx is contained	3302
+6c3aca6f838d8262e345	0	0	Antiword	0	identical	content differs	different	3221	3311	0	0	0	content differs	different	3221
+6c6cc245f7f9ac765e77	0	0	Antiword	0	identical	spacing differs	same	13177	13566	0	0	0	spacing differs	same	13177
+6ceca47d225004cf1184	0	0	Antiword	0	separators	content differs	different	14270	15765	0	2	0	content differs	different	14270
+6cedffcae441ffc76508	0	0	Antiword	0	separators	content differs	different	5255	16326	1	54	0	content differs	different	5255
+6d0e69b704d8e30747a8	0	0	Antiword	0	separators	content differs	different	8290	9118	0	4	0	content differs	different	8290
+6d296e7579acb8685b48	0	0	Antiword	0	separators	content differs	different	51435	57826	0	460	0	content differs	different	51435
+6d547f9552ade75e946a	0	0	Antiword	0	separators	content differs	different	12407	13906	0	2	0	content differs	different	12407
+6d5e2ab11330ff0cc527	0	0	Antiword	0	identical	content differs	different	10228	10638	1	0	0	content differs	different	10228
+6d731a773bc1bdfc3f2c	0	0	Antiword	0	separators	content differs	different	6452	7792	0	2	0	content differs	different	6452
+6d7cb2703d22f1c2b788	0	0	Antiword	0	separators	content differs	different	54916	56826	0	2	0	content differs	different	54916
+6dccd23d6f25f95976bf	0	0	Antiword	0	identical	content differs	different	2956	3263	0	0	0	content differs	different	2956
+6dfb93b20c072250dfd9	0	0	Antiword	0	separators	content differs	different	4103	5684	1	2	0	content differs	different	4103
+6e147ef20b9341815b9a	0	0	Antiword	0	identical	content differs	different	3819	3972	0	0	0	content differs	different	3819
+6e4e01ecd866d6257ac6	0	0	Antiword	0	separators	content differs	different	4398	7522	0	20	0	content differs	different	4398
+6e533ab7385fbffc6e2f	3	3	none	-	neither read	unavailable							unavailable		
+6e6cbe343a2531fc9c01	0	0	Antiword	0	identical	content differs	different	6814	6872	51	0	0	content differs	different	6814
+6e86baa5a206307ab086	0	0	Antiword	0	separators	content differs	different	14906	26317	0	69	0	content differs	different	14906
+6e86c11d40288083aa9c	0	0	Antiword	0	separators	content differs	different	61826	95806	0	256	0	content differs	different	61826
+6e90c337c5008e43d3ba	0	0	Antiword	0	separators	content differs	different	13403	49986	0	67	0	content differs	different	13403
+6eb67798e54cb62e6bf5	1	1	Antiword	0	identical	content differs	only reference is contained	8285	7732	1	0	0	content differs	only reference is contained	8285
+6ebda60ee44203b80346	0	0	Antiword	0	separators	content differs	different	668	1527	0	2	0	content differs	different	668
+6ed2cebe0211aa06a406	0	0	Antiword	0	identical	content differs	different	2772	2772	0	0	0	content differs	different	2772
+6f0672496b6cc25c060f	0	0	Antiword	0	identical	content differs	different	7057	7718	2	0	0	content differs	different	7057
+6f1bf89acb6e36a4c14f	0	0	Antiword	0	identical	content differs	different	2881	2948	0	0	0	content differs	different	2881
+6f1fdcb2940b04a9d6c4	1	1	Antiword	1	identical	unavailable		196			0	0	unavailable		196
+6f2cebca5f2680f32828	0	0	Antiword	0	separators	content differs	different	48148	51022	1	2	0	content differs	different	48148
+6f74b286126552269657	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	4488	4588	1	0	0	content differs	only AcWrd2Tx is contained	4488
+6ff3459bfe0abcdb9c09	0	0	Antiword	0	identical	spacing differs	same	1575	1575	0	0	0	spacing differs	same	1575
+70436ef5d8bee61b18c0	0	0	Antiword	0	separators	content differs	different	7274	8447	0	2	0	content differs	different	7274
+704cfb90ce7fcc9cf421	1	1	Antiword	0	separators	content differs	different	39753	42033	0	169	0	content differs	different	39753
+7065468d16e1805f3c0d	0	0	Antiword	0	identical	content differs	different	38792	39617	0	0	0	content differs	different	38792
+7065fc1c08f1d134c053	0	0	Antiword	0	identical	content differs	only reference is contained	16485	16455	0	0	0	content differs	only reference is contained	16485
+7074a6ba49bfb3150fcc	0	0	Antiword	0	identical	content differs	different	25719	25257	1	0	0	content differs	different	25719
+709a9d94ee5a40f8291a	0	0	Antiword	0	identical	content differs	only reference is contained	142066	120575	551	0	0	content differs	only reference is contained	142066
+70a447a90ae075e6497f	0	0	Antiword	0	identical	content differs	different	8710	8608	0	0	0	content differs	different	8710
+70b92cdf174280e5c558	0	0	Antiword	0	separators	content differs	same	3575	3557	0	1	0	content differs	same	3575
+70bc1eb494b763a9c00f	0	0	Antiword	0	identical	content differs	different	7526	7515	0	0	0	content differs	different	7526
+7128763ab498296b826b	3	3	none	-	neither read	unavailable							unavailable		
+7164fcfa74fa98c0ba6b	0	0	Antiword	0	separators	content differs	different	10825	12256	0	2	0	content differs	different	10825
+716c635e64aa12d13a02	0	0	Antiword	0	separators	content differs	different	4691	5977	0	2	0	content differs	different	4691
+7179e946fb19f7f78281	0	0	Antiword	0	separators	content differs	different	1882	3434	1	2	0	content differs	different	1882
+7195b6a8019f6651c780	0	0	Antiword	0	separators	content differs	different	9598	11386	1	2	0	content differs	different	9598
+71efe8c006a75332493f	0	0	Antiword	0	identical	content differs	different	25501	25763	1	0	0	content differs	different	25501
+7227fb84b6a757dbe2d3	0	0	Antiword	0	separators	content differs	different	2820	4816	0	17	0	content differs	different	2820
+7236ecc0a337db01bdb9	0	0	Antiword	0	identical	content differs	different	8287	8313	0	0	0	content differs	different	8287
+725873a162f1e9f5324c	0	0	Antiword	0	identical	content differs	different	4539	4654	0	0	0	content differs	different	4539
+72a8a0676f501a726f75	0	0	Antiword	0	separators	content differs	different	4335	6472	0	17	0	content differs	different	4335
+72c8d74e47a6316f1dcf	0	0	Antiword	0	identical	content differs	same	1753	1790	0	0	0	content differs	same	1753
+73234e5d33114710c48b	0	0	Antiword	0	identical	spacing differs	same	443	441	0	0	0	spacing differs	same	443
+7347123275f777c17f94	1	1	Antiword	0	identical	content differs	different	201022	207138	0	0	0	content differs	different	201022
+73f068049eb6ff877b86	0	0	Antiword	0	separators	content differs	same	11812	36651	1	93	0	content differs	same	11812
+741776459de3f469d06c	0	0	Antiword	0	identical	content differs	only reference is contained	7948	7908	1	0	0	content differs	only reference is contained	7948
+744929765dc012ea2006	0	0	Antiword	0	identical	content differs	different	5937	5850	1	0	0	content differs	different	5937
+74698d408aab82dee8c7	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1034	928	0	0	0	content differs	only AcWrd2Tx is contained	1034
+747c9c336aded5ccd258	0	0	Antiword	0	separators	content differs	different	3864	5100	0	2	0	content differs	different	3864
+74a2e566a01d9c80fe52	0	0	Antiword	0	identical	spacing differs	same	5329	5378	0	0	0	spacing differs	same	5329
+74b2034e7aaf4a33a3cf	0	0	Antiword	0	separators	content differs	different	1990	3117	0	2	0	content differs	different	1990
+75029cec3deee4b5d8dd	0	0	Antiword	0	separators	content differs	different	10047	11781	1	2	0	content differs	different	10047
+75363f6218df37e2d407	0	0	Antiword	0	separators	content differs	different	8801	10556	1	2	0	content differs	different	8801
+753cd7b48a4500e097fd	0	0	Antiword	0	identical	spacing differs	same	6395	6393	1	0	0	spacing differs	same	6395
+756796d28d36be422c05	0	0	Antiword	0	identical	content differs	different	1593	1708	0	0	0	content differs	different	1593
+7581d27613118afac750	0	0	Antiword	0	separators	content differs	different	4035	5361	0	2	0	content differs	different	4035
+758ca900c7d991713138	0	0	Antiword	0	separators	content differs	different	34925	36521	0	2	0	content differs	different	34925
+75e04edcd252faca9a82	0	0	Antiword	0	separators	content differs	different	1708	2640	0	2	0	content differs	different	1708
+75fb5331231cf98d2e0d	0	0	Antiword	0	separators	content differs	different	9204	12253	1	3	0	content differs	different	9204
+764176789172d8c51dd1	0	0	Antiword	0	identical	content differs	different	7707	7583	2	0	0	content differs	different	7707
+766f65abb2387b421df2	0	0	Antiword	0	separators	content differs	different	40246	118688	0	699	12	content differs	different	40246
+76a9ae580b520337fa9f	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	10246	4997	0	0	0	content differs	only AcWrd2Tx is contained	10246
+76c000eb5799ac4d8f69	0	0	Antiword	0	identical	content differs	different	8492	8530	1	0	0	content differs	different	8492
+76e32279356a0ffa1c15	0	0	Antiword	0	identical	content differs	different	2653	2128	0	0	0	content differs	different	2653
+7728c9e4b931f167686a	0	0	Antiword	0	separators	content differs	different	464	596	0	2	0	content differs	different	464
+7766e6dfac57539c543c	0	0	Antiword	0	separators	content differs	different	12583	14065	0	2	0	content differs	different	12583
+779b5387f278121ac2c7	0	0	Antiword	0	separators	content differs	different	1655	2940	0	2	0	content differs	different	1655
+77a0ccb2001cf6024fd0	0	0	Antiword	0	identical	content differs	different	84060	85431	0	0	0	content differs	different	84060
+780f9c1ed0f5bfe01218	0	0	Antiword	0	separators	content differs	different	2416	3989	0	10	0	content differs	different	2416
+7842a029c244e4565fde	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1012	1160	1	0	0	content differs	only AcWrd2Tx is contained	1012
+78835705d1d30064fe69	1	1	Antiword	0	identical	content differs	only reference is contained	585	467	2	0	0	content differs	only reference is contained	585
+7886964c86f8388f1734	0	0	Antiword	0	identical	content differs	different	10213	10376	176	0	0	content differs	different	10213
+789386a9764f9d1fcfa1	0	0	Antiword	0	identical	content differs	different	3620	3745	1	0	0	content differs	different	3620
+78acf8103769bb2f8b96	3	3	none	-	neither read	unavailable							unavailable		
+78f231ab8da3eef3c207	0	0	Antiword	0	identical	spacing differs	same	1559	1558	0	0	0	spacing differs	same	1559
+78fd16fdd20f14949d70	0	0	Antiword	0	separators	content differs	different	14106	15656	0	2	0	content differs	different	14106
+79256310e4b4a8f9ebf4	0	0	Antiword	0	separators	content differs	different	2168	3313	0	2	0	content differs	different	2168
+7947cd52a120761d02cd	4	4	Antiword	0	neither read	unavailable			585				unavailable		
+794b0524e4ae0b2bc1c8	0	0	Antiword	0	separators	content differs	different	2741	4242	0	10	0	content differs	different	2741
+79518f38ff9d2408dada	0	0	Antiword	0	identical	content differs	different	18119	18082	0	0	0	content differs	different	18119
+797e757056632dd195f8	0	0	Antiword	0	identical	content differs	different	2109	1824	1	0	0	content differs	different	2109
+798c08fbae4201932fd5	4	4	none	-	neither read	unavailable							unavailable		
+79d7c13bfb2ad8acce6e	4	4	Antiword	1	neither read	unavailable							unavailable		
+79dad9626e397b863c0e	0	0	Antiword	0	separators	content differs	different	52676	102080	0	461	0	content differs	different	52676
+79dba5a4dcd1cb3e92ab	0	0	Antiword	0	separators	content differs	different	10807	27378	0	97	0	content differs	different	10807
+7a12d46cb50e9d10e7f6	0	0	Antiword	0	separators	content differs	same	1016	10309	2	1	25	content differs	same	1016
+7a81e2c44cff8a20fe35	0	0	Antiword	0	identical	content differs	different	2067	2081	2	0	0	content differs	different	2067
+7a84dfbe3caa374d6899	0	0	Antiword	0	identical	content differs	different	1767	1880	0	0	0	content differs	different	1767
+7aa8e02e28d95da5a617	0	0	Antiword	0	identical	spacing differs	same	11323	11314	0	0	0	spacing differs	same	11323
+7b1de003e63664583ff4	0	0	Antiword	0	separators	content differs	different	1345	1625	2	9	0	content differs	different	1345
+7b478c1db0941fe0525d	0	0	Antiword	0	identical	content differs	different	6917	7029	0	0	0	content differs	different	6917
+7b97727a5ebb83238c20	0	0	Antiword	0	identical	content differs	different	7001	6951	0	0	0	content differs	different	7001
+7bbb7dfd3b16375e21c4	0	0	Antiword	0	separators	content differs	different	16350	19478	0	2	0	content differs	different	16350
+7bc4d2d046f78e6d6972	0	0	Antiword	0	separators	content differs	different	2427	3593	0	2	0	content differs	different	2427
+7bf2b868e2398edcab71	0	0	Antiword	0	separators	content differs	only reference is contained	4117	4053	0	1	0	content differs	only reference is contained	4117
+7c0b2f4a3e720b74c0b5	0	0	Antiword	0	identical	content differs	only reference is contained	8171	8320	0	0	0	content differs	only reference is contained	8171
+7c1d44a6d5bd5bfe2bef	0	0	Antiword	0	separators	content differs	different	2142	2611	0	2	0	content differs	different	2142
+7c39569a18bce0219dc1	0	0	Antiword	0	separators	content differs	different	9272	10998	1	2	0	content differs	different	9272
+7c3fc2119471af26b69f	0	0	Antiword	0	separators	content differs	different	1297	4642	0	21	0	content differs	different	1297
+7d048e018b6a0622ea71	0	0	Antiword	0	separators	content differs	different	14498	16160	0	2	0	content differs	different	14498
+7d45181266a305b019ac	0	0	Antiword	0	identical	content differs	only reference is contained	4108	3542	0	0	0	content differs	only reference is contained	4108
+7d792462558392c8f22d	3	3	none	-	neither read	unavailable							unavailable		
+7deb6f2911dcf6ae2a70	0	0	Antiword	0	separators	content differs	different	23146	25727	2	13	0	content differs	different	23146
+7eabdc3930f05f69cf7b	0	0	Antiword	0	separators	content differs	different	9297	11119	0	2	0	content differs	different	9297
+7eb25c6ab482388c461f	0	0	Antiword	0	identical	spacing differs	same	2513	2513	0	0	0	spacing differs	same	2513
+7ed508dec5838fd5d03a	0	0	Antiword	0	identical	content differs	different	1657	1734	0	0	0	content differs	different	1657
+7eeec15d9c880331afa2	4	4	none	-	neither read	unavailable							unavailable		
+7ef38a1b188fabb23769	0	0	Antiword	0	separators	content differs	same	475	1317	0	9	0	content differs	same	475
+7f4a50c302abe4c59106	0	0	Antiword	0	separators	content differs	different	35415	36937	0	2	0	content differs	different	35415
+7f9900a5689f1368f5da	0	0	Antiword	0	identical	spacing differs	same	225	244	0	0	0	spacing differs	same	225
+7fbe47a4e443040abc6c	3	3	none	-	neither read	unavailable							unavailable		
+7fd5c517db0f14f88c4c	0	0	Antiword	0	separators	content differs	different	12618	14223	0	2	0	content differs	different	12618
+800c9d88ac3b5388e8c9	0	0	Antiword	0	separators	content differs	different	35041	43417	0	45	0	content differs	different	35041
+8044ec5fe656f79b5a2b	0	0	Antiword	0	separators	content differs	different	9743	10273	0	4	0	content differs	different	9743
+804654bbfeb3812b808b	0	0	Antiword	0	identical	content differs	same	1714	1748	0	0	0	content differs	same	1714
+807439ab54bb6f4504e2	0	0	Antiword	0	identical	content differs	different	3559	3702	0	0	0	content differs	different	3559
+80e573c3c4aec0d13f69	0	0	Antiword	0	separators	content differs	different	61789	63768	0	2	0	content differs	different	61789
+81f3ab29778a60bc26e3	0	0	Antiword	0	separators	content differs	different	17634	86176	3	500	0	content differs	different	17634
+825a374519a1f59f0853	3	3	none	-	neither read	unavailable							unavailable		
+829803eeab41e4ef6d18	0	0	Antiword	0	identical	content differs	same	3835	3972	0	0	0	content differs	same	3835
+82b73653da65cd2728bb	0	0	Antiword	0	identical	spacing differs	same	2678	2675	0	0	0	spacing differs	same	2678
+82c023e5753b8fde4de2	0	0	Antiword	0	separators	content differs	different	15803	17334	0	2	0	content differs	different	15803
+82d84aa6303222c3e4d6	0	0	Antiword	0	identical	spacing differs	same	10154	10184	0	0	0	spacing differs	same	10154
+82ea2df1e658f7b2d45b	0	0	Antiword	0	identical	content differs	different	1366	1288	0	0	0	content differs	different	1366
+83400f3b68174f1b6a50	0	0	Antiword	0	identical	content differs	different	3020	3111	0	0	0	content differs	different	3020
+834ba0c2ccd039214a77	0	0	Antiword	0	separators	content differs	different	2014	3140	0	2	0	content differs	different	2014
+83901b5f8633f92b67e4	0	0	Antiword	0	identical	content differs	different	4191	4085	0	0	0	content differs	different	4191
+83bb64639a71cbc87988	3	3	Antiword	0	neither read	unavailable			1				unavailable		
+83d7935fdc6af3d93d69	0	0	Antiword	0	separators	content differs	different	27008	36564	0	65	0	content differs	different	27008
+842ad13b7a67e28ea54d	0	0	Antiword	0	separators	content differs	same	820	876	0	4	0	content differs	same	820
+844477af7a2c1fe650ff	3	3	Antiword	0	neither read	unavailable			1				unavailable		
+85181b28baf1a84a53d2	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1108	1171	1	0	0	content differs	only AcWrd2Tx is contained	1108
+853990e344e39762fa12	0	0	Antiword	0	separators	content differs	different	22762	31865	0	36	0	content differs	different	22762
+85629561f5eb6979bcb9	0	0	Antiword	0	identical	content differs	only reference is contained	8754	8804	6	0	0	content differs	only reference is contained	8754
+858b889cb4b513b3916b	0	0	Antiword	0	separators	content differs	different	26978	45769	0	128	0	content differs	different	26978
+860ed2e5c5eb7ac98280	1	1	Antiword	0	separators	content differs	different	2410	3851	0	12	0	content differs	different	2410
+861f353ae8823b87d8be	0	0	Antiword	0	separators	content differs	different	2045	2598	0	3	0	content differs	different	2045
+8652fcd42bb422fff97a	0	0	Antiword	0	identical	content differs	different	3497	3589	0	0	0	content differs	different	3497
+86b5441900a3ba83fe93	0	0	Antiword	0	identical	content differs	different	6980	6986	0	0	0	content differs	different	6980
+86e3bf18d96dda6b59e5	1	1	Antiword	0	identical	content differs	same	41678	41021	0	0	0	content differs	same	41678
+871c7e5edd90afe0e4df	0	0	Antiword	0	separators	content differs	different	1327	4642	0	21	0	content differs	different	1327
+8726a531e39a21b2f702	3	1	Antiword	0	newly read	content differs	different	1972	2098	1			unavailable		
+8737097407a264b16c3d	0	0	Antiword	0	separators	content differs	same	1912	8344	0	45	0	content differs	same	1912
+87419563fbc2be46d5b8	0	0	Antiword	0	separators	content differs	different	3859	3797	2	3	0	content differs	different	3859
+87e18b9d59adb24b80e5	0	0	Antiword	0	identical	one initial line feed	same	169	170	0	0	0	one initial line feed	same	169
+885804a41ffd55bb12b6	0	0	Antiword	0	separators	content differs	different	34198	36337	0	2	0	content differs	different	34198
+88a7d0d7c1e13f142c98	0	0	Antiword	0	identical	spacing differs	same	460	459	0	0	0	spacing differs	same	460
+88f78eb100ee7e71df49	0	0	Antiword	0	identical	content differs	different	5968	6802	2	0	0	content differs	different	5968
+894565ce3612f4feef60	1	1	Antiword	0	separators	content differs	different	22681	27585	0	21	0	content differs	different	22681
+8974a199cb05c8d00aa3	0	0	Antiword	0	identical	spacing differs	same	10079	10130	0	0	0	spacing differs	same	10079
+89ac5ea15a08d3740280	0	0	Antiword	0	identical	spacing differs	same	11657	11704	0	0	0	spacing differs	same	11657
+8a07932933d485b25fb9	0	0	Antiword	0	separators	content differs	different	14052	15425	0	2	0	content differs	different	14052
+8add3a292ea21bceb731	3	3	none	-	neither read	unavailable							unavailable		
+8af1041bf183bc681c9d	0	0	Antiword	0	separators	content differs	different	22594	24356	0	2	0	content differs	different	22594
+8b0ffe78eadfd74ce940	0	0	Antiword	0	identical	content differs	only reference is contained	2521	2512	2	0	0	content differs	only reference is contained	2521
+8b29e9f7be045417c727	0	0	Antiword	0	identical	content differs	different	3407	3497	0	0	0	content differs	different	3407
+8c1b98877b4cbb8f0121	0	0	Antiword	0	identical	content differs	different	2971	3019	0	0	0	content differs	different	2971
+8cc3812040f54412fc03	0	0	Antiword	0	identical	content differs	only reference is contained	699	426	12	0	0	content differs	only reference is contained	699
+8d532c3e179c73f370cd	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	4341	4379	1	0	0	content differs	only AcWrd2Tx is contained	4341
+8d7fb0d57ccd07d91622	0	0	Antiword	0	identical	spacing differs	same	7143	7185	0	0	0	spacing differs	same	7143
+8dad7272cb9a021fce8b	0	0	Antiword	0	identical	spacing differs	same	920	920	0	0	0	spacing differs	same	920
+8dd729f7bb099fcd2bc2	0	0	Antiword	0	separators	content differs	different	2698	5089	1	20	0	content differs	different	2698
+8dee9062c6d11f4083ca	0	0	Antiword	0	separators	content differs	different	2080	2999	0	5	0	content differs	different	2080
+8e3a4e5e573ccb23966b	0	0	Antiword	0	identical	spacing differs	same	4079	4077	0	0	0	spacing differs	same	4079
+8e6bf2d04e4e512f5442	0	0	Antiword	0	separators	content differs	different	3806	6613	0	36	0	content differs	different	3806
+8ef678e44a35f8d4c2df	0	0	Antiword	0	identical	content differs	different	12323	13241	0	0	0	content differs	different	12323
+8f711f6bf3fc62c38347	4	4	none	-	neither read	unavailable							unavailable		
+8f798c4263c74c4e6289	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2653	2703	1	0	0	content differs	only AcWrd2Tx is contained	2653
+8fca3ac36746bff6272b	0	0	Antiword	0	identical	content differs	only reference is contained	23709	23656	0	0	0	content differs	only reference is contained	23709
+8fcf5e58bed9b0ea786f	0	0	Antiword	0	identical	content differs	different	2754	2815	2	0	0	content differs	different	2754
+900653997e03579084c3	4	4	none	-	neither read	unavailable							unavailable		
+90265f01da5e88f18a4a	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1403	1491	1	0	0	content differs	only AcWrd2Tx is contained	1403
+910fcdd5d8536765b044	0	0	Antiword	0	identical	spacing differs	same	2630	2596	0	0	0	spacing differs	same	2630
+9169e7a5f5aa865579ce	0	0	Antiword	0	separators	content differs	different	23096	23988	0	4	0	content differs	different	23096
+91783985dfb35ec75485	0	0	Antiword	0	separators	content differs	different	9113	10021	0	6	0	content differs	different	9113
+91af39da3dc03d085870	0	0	Antiword	0	identical	content differs	different	7611	7291	0	0	0	content differs	different	7611
+91b2a2ab8a0b5bed9e3d	0	0	Antiword	0	separators	content differs	different	888	3757	1	1	0	content differs	different	888
+91c1c7156c1c54c6ed97	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1018	1160	1	0	0	content differs	only AcWrd2Tx is contained	1018
+924343cbdd87d147ba12	0	0	Antiword	0	separators	content differs	different	3782	8509	1	43	0	content differs	different	3782
+9272726def34b418d10d	0	0	Antiword	0	separators	content differs	different	134113	210901	1	236	0	content differs	different	134113
+92a83496af70f57496ad	0	0	Antiword	0	identical	content differs	only reference is contained	5703	5891	0	0	0	content differs	only reference is contained	5703
+92d69f45981425fbba43	0	0	Antiword	0	separators	content differs	different	40383	47245	0	246	0	content differs	different	40383
+93736ebd9578561d2cb7	1	1	Antiword	0	identical	content differs	only reference is contained	8845	8856	1	0	0	content differs	only reference is contained	8845
+9381ed4bfcc527c63c91	0	0	Antiword	0	separators	content differs	different	3154	4345	0	2	0	content differs	different	3154
+938ef429e3106b984edd	0	0	Antiword	0	separators	content differs	different	24329	24845	0	13	0	content differs	different	24329
+93bcc5ae6284996d43b9	0	0	Antiword	0	separators	content differs	different	9439	9347	2	3	0	content differs	different	9439
+93c7123e1173beecd3bc	0	0	Antiword	0	separators	content differs	different	8970	9782	134	6	0	content differs	different	8970
+948c95b87ec21eb357f7	0	0	Antiword	0	separators	content differs	different	1545	2852	0	5	0	content differs	different	1545
+95411e1ffd96ea20e22b	0	0	Antiword	0	identical	content differs	different	1134	1075	0	0	0	content differs	different	1134
+957c803e1a16545b0b40	0	0	Antiword	0	separators	content differs	different	184	1123	0	8	0	content differs	different	184
+95cc7e060235b915fc52	3	1	Antiword	0	newly read	content differs	different	777	898	1			unavailable		
+95ed7ec093d09391dbd5	0	0	Antiword	0	separators	content differs	different	8325	10050	0	2	0	content differs	different	8325
+95f3ef5d06424cb5f905	0	0	Antiword	0	identical	content differs	different	29745	29880	0	0	0	content differs	different	29745
+961ac13e7189345b8226	0	0	Antiword	0	identical	content differs	different	2603	2679	171	0	0	content differs	different	2603
+961bfee0c9d8108ad43e	0	0	Antiword	0	separators	content differs	different	11326	35277	0	109	0	content differs	different	11326
+9621a5fe9f04298f600d	0	0	Antiword	0	identical	content differs	different	8529	8568	1	0	0	content differs	different	8529
+969589e9b628deba06fe	0	0	Antiword	0	separators	content differs	different	1450	2410	0	2	0	content differs	different	1450
+96aa3d0cfdd96f67e126	0	0	Antiword	0	separators	content differs	only reference is contained	4124	4280	0	2	0	content differs	only reference is contained	4124
+96aade377496a2b0b9aa	0	0	Antiword	0	identical	spacing differs	same	411	438	5	0	0	spacing differs	same	411
+97138c4114092dad56e2	0	0	Antiword	0	identical	content differs	different	80	112	0	0	0	content differs	different	80
+9755abf13a00d83cd099	0	0	Antiword	0	identical	content differs	different	8537	8540	1	0	0	content differs	different	8537
+977cbb4fe193a8aa2d33	0	0	Antiword	0	identical	content differs	different	5282	5569	15	0	0	content differs	different	5282
+9795794c5a498e975a0c	0	0	Antiword	0	separators	content differs	different	4467	6942	7	29	0	content differs	different	4467
+97a47439f96a71b6033d	0	0	Antiword	0	identical	content differs	only reference is contained	3005	2999	1	0	0	content differs	only reference is contained	3005
+97c111fe61c21071d06f	0	0	Antiword	0	separators	content differs	different	3458	4581	0	2	0	content differs	different	3458
+97d2872a8fe40937f24c	0	0	Antiword	0	identical	content differs	different	2256	2288	0	0	0	content differs	different	2256
+97dee2071c81473929bd	0	0	Antiword	0	identical	content differs	different	9841	10265	1	0	0	content differs	different	9841
+97e4aa50da0e52f750ec	0	0	Antiword	0	separators	content differs	different	27231	27706	0	3	0	content differs	different	27231
+9805f1355b79dc66aac9	0	0	Antiword	0	identical	content differs	different	92	108	0	0	0	content differs	different	92
+980b832e4a12b14d0687	0	0	Antiword	0	separators	content differs	different	1405	2318	0	2	0	content differs	different	1405
+9893968b044c7d391862	0	0	Antiword	0	identical	spacing differs	same	2171	2171	0	0	0	spacing differs	same	2171
+98e60ee8f7e46a1ccdf1	0	0	Antiword	0	separator count	content differs	different	4292	8293	0			content differs	different	4293
+99128c6a98fa333971d1	3	3	none	-	neither read	unavailable							unavailable		
+997eb0e58a7cc1b66728	0	0	Antiword	0	separators	content differs	different	13424	13542	0	1	0	content differs	different	13424
+99f486e6b5becc38111d	0	0	Antiword	0	identical	content differs	different	7969	8005	0	0	0	content differs	different	7969
+99f7126a92fcd1ac8664	0	0	Antiword	0	identical	spacing differs	same	6678	7978	0	0	0	spacing differs	same	6678
+9a0c2b22a524415ca26e	0	0	Antiword	0	separators	content differs	different	21837	44528	0	83	0	content differs	different	21837
+9a4d3253f8f035041e87	0	0	Antiword	0	separators	content differs	different	5815	8622	1	44	0	content differs	different	5815
+9b3a0cd3b2487f8b6731	1	1	Antiword	0	separators	content differs	different	250	310	0	1	0	content differs	different	250
+9b48fa0441fdd6bdcf42	0	0	Antiword	0	separators	content differs	different	2492	3880	0	2	0	content differs	different	2492
+9b5239746c9e6095be61	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2204	2244	1	0	0	content differs	only AcWrd2Tx is contained	2204
+9b9bda8e4f80bbb8bb65	0	0	Antiword	0	separators	content differs	different	8602	10177	0	2	0	content differs	different	8602
+9c426e81c2bce1f21b31	0	0	Antiword	0	separators	content differs	different	1310	4642	0	21	0	content differs	different	1310
+9c556f38353e099c7335	0	0	Antiword	0	identical	content differs	different	1473	1384	0	0	0	content differs	different	1473
+9c8c67caaad7cdc47b87	0	0	Antiword	0	identical	content differs	different	29510	30005	2	0	0	content differs	different	29510
+9ca648520ad34fe5ed94	0	0	Antiword	0	identical	spacing differs	same	42877	42863	0	0	0	spacing differs	same	42877
+9d0e5cd0e17732ba8c29	0	0	Antiword	0	separators	content differs	different	2409	6519	0	24	0	content differs	different	2409
+9d90420af8bb3cc5702e	0	0	Antiword	0	separators	content differs	different	6954	8254	0	2	0	content differs	different	6954
+9e4d610706af5e3ae058	0	0	Antiword	0	identical	spacing differs	same	15353	15959	0	0	0	spacing differs	same	15353
+9e6371265594e9882584	0	0	Antiword	0	separators	content differs	different	30274	32164	0	2	0	content differs	different	30274
+9e8c65e833631448e70c	0	0	Antiword	0	separators	content differs	different	1228	2131	0	2	0	content differs	different	1228
+9e9ba722afe708c936f2	3	3	none	-	neither read	unavailable							unavailable		
+9eb6b988fd1dfb2506b6	0	0	Antiword	0	separators	content differs	different	10882	12145	0	12	0	content differs	different	10882
+9f460e0c23a085efc308	0	0	Antiword	0	separators	content differs	different	2600	3765	0	2	0	content differs	different	2600
+9f4d8b59493b8600008c	0	0	Antiword	0	identical	spacing differs	same	2385	2394	0	0	0	spacing differs	same	2385
+9f7f4a02d15dd31107c1	0	0	Antiword	0	separator count	content differs	different	2905	5727	0			content differs	different	2906
+9fc2d04a223f40220c59	0	0	Antiword	0	separators	content differs	different	57226	59017	0	2	0	content differs	different	57226
+9fcab90ae691c538a0f7	0	0	Antiword	0	separators	content differs	different	36411	49234	1	51	0	content differs	different	36411
+9fce780323896e19b01f	0	0	Antiword	0	identical	content differs	different	2331	2143	2	0	0	content differs	different	2331
+a02b270eedd6ec4193a5	0	0	Antiword	0	separators	content differs	different	2552	3842	0	2	0	content differs	different	2552
+a02f7b238605e704ae0d	0	0	Antiword	0	identical	content differs	same	469	473	0	0	0	content differs	same	469
+a10d0c6f0300e10e26ca	0	0	Antiword	0	identical	spacing differs	same	2216	2215	0	0	0	spacing differs	same	2216
+a11730325894e28277fb	0	0	Antiword	0	identical	spacing differs	same	114973	114331	0	0	0	spacing differs	same	114973
+a13d66c60910605c2b6d	0	0	Antiword	0	identical	spacing differs	same	2785	2817	0	0	0	spacing differs	same	2785
+a14fbb11e4cd09d8fdaa	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	5055	5104	1	0	0	content differs	only AcWrd2Tx is contained	5055
+a2623074cc4f68238c37	0	0	Antiword	0	separators	content differs	different	4903	9071	0	57	0	content differs	different	4903
+a26241f0a848e3c28163	0	0	Antiword	0	separators	content differs	different	13747	15321	0	2	0	content differs	different	13747
+a26a4ce5b9a87741694d	0	0	Antiword	0	separator count	content differs	different	4623	8627	0			content differs	different	4624
+a274a4eeb9fee6a01c44	0	0	Antiword	0	separators	content differs	different	1406	2646	2	5	0	content differs	different	1406
+a2a5d1d152089e9eafe1	0	0	Antiword	0	separators	content differs	different	13519	17656	0	4	0	content differs	different	13519
+a2cebaba40b42f5f1bf6	4	4	Antiword	0	neither read	unavailable			2519				unavailable		
+a322248f7ac2f1ca9670	0	0	Antiword	0	separators	content differs	different	24438	25949	0	2	0	content differs	different	24438
+a3492d89c2022ac7df17	0	0	Antiword	0	separators	content differs	different	11494	28300	1	114	0	content differs	different	11494
+a3b79e30c040ee69eec6	1	1	Antiword	0	identical	content differs	different	69088	78148	0	0	0	content differs	different	69088
+a3b9c6ba7b365cd5a43d	0	0	Antiword	0	separators	content differs	different	12857	14432	0	2	0	content differs	different	12857
+a41dfb59a54e4193a17f	4	4	none	-	neither read	unavailable							unavailable		
+a48457aa23d12f145297	0	0	Antiword	0	separators	content differs	different	3459	3405	2	3	0	content differs	different	3459
+a4a73895588459c12747	0	0	Antiword	0	identical	content differs	different	440	521	0	0	0	content differs	different	440
+a4e47f2219a8849c9555	0	0	Antiword	0	identical	content differs	different	6624	6710	0	0	0	content differs	different	6624
+a4fc743505c2669534ee	3	3	none	-	neither read	unavailable							unavailable		
+a56ad48864053a73b00d	0	0	Antiword	0	identical	spacing differs	same	3783	3784	0	0	0	spacing differs	same	3783
+a56e6cb0ad1f4bbd2326	0	0	Antiword	0	identical	spacing differs	same	25	30	0	0	0	spacing differs	same	25
+a5c3f3806510250dfbb9	0	0	Antiword	0	identical	spacing differs	same	2547	2546	0	0	0	spacing differs	same	2547
+a5d6ab1161fd6fea3242	0	0	Antiword	0	separators	content differs	different	6257	7420	0	2	0	content differs	different	6257
+a6216f10e689a7d44bf8	0	0	Antiword	0	identical	content differs	only reference is contained	7027	7083	0	0	0	content differs	only reference is contained	7027
+a645d1e0dfee35d9dc1f	0	0	Antiword	0	identical	content differs	different	4843	5299	0	0	0	content differs	different	4843
+a68c85aebb62026a1093	0	0	Antiword	0	identical	content differs	different	476	510	0	0	0	content differs	different	476
+a79e08c21927980dc8c9	0	0	Antiword	0	identical	content differs	different	90	89	0	0	0	content differs	different	90
+a809d3778452a1da1aa4	0	0	Antiword	0	identical	content differs	different	4401	4801	0	0	0	content differs	different	4401
+a815afa07642b641ae3c	0	0	Antiword	0	identical	spacing differs	same	26234	26656	0	0	0	spacing differs	same	26234
+a84da436145056186bf3	0	0	Antiword	0	identical	content differs	different	3692	4141	2	0	0	content differs	different	3692
+a854550773b5775da1fa	0	0	Antiword	0	separators	content differs	same	1382	2546	0	8	0	content differs	same	1382
+a884363ce92f910f10a7	0	0	Antiword	0	separators	content differs	different	3564	4655	0	2	0	content differs	different	3564
+a891a1ed8d2ac4e5820e	4	4	Antiword	1	neither read	unavailable							unavailable		
+a8bb3cb97aa3d92364db	0	0	Antiword	0	separators	content differs	different	9229	10497	0	2	0	content differs	different	9229
+a91d7b4683f3d8d1500b	0	0	Antiword	0	identical	content differs	different	2725	2740	0	0	0	content differs	different	2725
+a9321912cc866486611c	0	0	Antiword	0	separators	content differs	different	4717	7703	2	4	0	content differs	different	4717
+a9be02d0ceb54fbfe8ed	0	0	Antiword	0	separators	content differs	different	18292	24059	0	44	0	content differs	different	18292
+aac4f57e9b5bb522f546	0	0	Antiword	0	separators	content differs	different	3147	4341	0	2	0	content differs	different	3147
+aafafea8f55a104b9d8d	0	0	Antiword	0	separators	content differs	different	39638	41397	1	2	0	content differs	different	39638
+ab7c64311ea190e1366a	0	0	Antiword	0	identical	content differs	different	2563	2543	1	0	0	content differs	different	2563
+ab9c44765b6c530c8a62	0	0	Antiword	0	identical	content differs	different	10057	9944	2	0	0	content differs	different	10057
+abaf681fb875a0eb6898	0	0	Antiword	0	identical	content differs	different	1560	1627	0	0	0	content differs	different	1560
+abe1b5d6703f7b4e6715	3	3	none	-	neither read	unavailable							unavailable		
+abf4ec874b5ca8378b08	3	1	Antiword	0	newly read	content differs	different	3637	4082	0			unavailable		
+abfc7ee0ac2107a4a618	0	0	Antiword	0	separators	content differs	different	15498	45127	0	255	0	content differs	different	15498
+ac35f6c28b60b1106e57	0	0	Antiword	0	separators	content differs	different	43534	69106	1	253	0	content differs	different	43534
+ac6b8d92104add630517	0	0	Antiword	0	identical	spacing differs	same	3700	3693	0	0	0	spacing differs	same	3700
+ac7774747d181d860a7b	0	0	Antiword	0	identical	content differs	different	13730	13888	0	0	0	content differs	different	13730
+ac9b417d4ab9e83e549a	0	1	Antiword	0	separators	content differs	different	7778	9493	0	14	0	content differs	different	7778
+ad908435bcc996eb7b47	0	0	Antiword	0	separators	content differs	different	100429	100802	0	1	0	content differs	different	100429
+ada2e9a9aeda62380124	0	0	Antiword	0	separators	content differs	different	895	2038	0	2	0	content differs	different	895
+ada751189407c1d0b31f	0	0	Antiword	0	identical	content differs	different	6007	6040	0	0	0	content differs	different	6007
+adc82e05299f330893ba	0	0	Antiword	0	identical	content differs	only reference is contained	2642	2618	0	0	0	content differs	only reference is contained	2642
+ae0c72ab209cc2a5a121	0	0	Antiword	0	identical	content differs	same	1097	1096	0	0	0	content differs	same	1097
+ae155882cec5996136ef	0	0	Antiword	0	identical	spacing differs	same	12293	12290	0	0	0	spacing differs	same	12293
+ae2fad1cf6807f59b9db	3	3	none	-	neither read	unavailable							unavailable		
+ae4a850cc5dc3b26fe3b	0	0	Antiword	0	separators	content differs	different	17978	19807	0	2	0	content differs	different	17978
+ae4dfcf3ce945081f95d	3	3	none	-	neither read	unavailable							unavailable		
+ae61bed68466115a0bef	0	0	Antiword	0	separators	content differs	different	1119	2635	1	2	0	content differs	different	1119
+ae9f1bf13abadc451f51	1	1	Antiword	0	identical	content differs	different	11565	12334	0	0	0	content differs	different	11565
+aea3e28c7326fe191f3a	1	1	Antiword	0	separators	content differs	only reference is contained	1817	2670	0	10	0	content differs	only reference is contained	1817
+aef2dd99a4609310e01e	0	0	Antiword	0	separators	content differs	different	2971	4563	1	2	0	content differs	different	2971
+aef9d115d6b1218c2d6f	0	0	Antiword	0	separators	content differs	different	5606	8509	1	45	0	content differs	different	5606
+af057323c472c12257a7	1	1	Antiword	0	identical	content differs	only reference is contained	5420	5305	1	0	0	content differs	only reference is contained	5420
+af129f5138947f538e26	0	0	Antiword	0	separators	content differs	different	29556	44056	1	154	0	content differs	different	29556
+af50b60debe3ab9db1f6	1	1	Antiword	0	identical	content differs	same	44109	43544	1	0	0	content differs	same	44109
+afdc7ac50d8759b52a6a	0	0	Antiword	0	identical	content differs	different	2126	2194	0	0	0	content differs	different	2126
+afea1f337bea36e14217	0	0	Antiword	0	separators	content differs	different	4167	9257	5	26	0	content differs	different	4167
+aff8edd4ca54ef27e5d3	3	3	none	-	neither read	unavailable							unavailable		
+b000c7b981d748f9253e	0	0	Antiword	0	identical	content differs	different	6066	6520	0	0	0	content differs	different	6066
+b0214498c9440569890d	0	0	Antiword	0	separators	content differs	different	13394	18770	0	32	0	content differs	different	13394
+b06df5188c7acd1d00e2	0	0	Antiword	0	separators	content differs	different	9934	11277	0	2	0	content differs	different	9934
+b094a6974b67509381b0	0	0	Antiword	0	separators	content differs	different	7127	7894	0	13	0	content differs	different	7127
+b09a7c9f2ba439dd7f05	0	0	Antiword	0	separators	content differs	different	6910	8157	1	2	0	content differs	different	6910
+b09ac04b7be8fc632f11	0	0	Antiword	0	identical	content differs	only reference is contained	1554	1549	0	0	0	content differs	only reference is contained	1554
+b0ece525b8a5fcbd7e74	0	0	Antiword	0	identical	content differs	different	7638	7598	0	0	0	content differs	different	7638
+b106defecea0c6a902f2	0	0	Antiword	0	identical	content differs	different	2512	2562	0	0	0	content differs	different	2512
+b10be13843699cb66df2	0	0	Antiword	0	identical	content differs	different	9320	9199	2	0	0	content differs	different	9320
+b1604047219445bb51bf	0	0	Antiword	0	separators	content differs	different	25210	26929	0	2	0	content differs	different	25210
+b16d44092501c92828c9	0	0	Antiword	0	separators	content differs	different	6595	6487	2	3	0	content differs	different	6595
+b19be33dcdc3d37da3e9	0	0	Antiword	0	separators	content differs	different	18188	20062	1	2	0	content differs	different	18188
+b1af47a6093b862f8b25	0	0	Antiword	0	identical	content differs	different	4706	4769	0	0	0	content differs	different	4706
+b1afd7cfc217c994463a	0	0	Antiword	0	separators	content differs	different	2324	3606	0	2	0	content differs	different	2324
+b20e7273097da868de70	1	1	Antiword	0	identical	content differs	only reference is contained	9463	9226	1	0	0	content differs	only reference is contained	9463
+b26cf8968c2880bfb8c8	0	0	Antiword	0	identical	content differs	only reference is contained	18617	18514	2	0	0	content differs	only reference is contained	18617
+b2714aebf07275c898e1	1	1	Antiword	0	separators	content differs	only reference is contained	5973	31207	1	40	0	content differs	only reference is contained	5973
+b28db9dbe9a459a599ba	0	0	Antiword	0	separators	content differs	different	10785	12477	1	2	0	content differs	different	10785
+b295a351e6e9823c4005	4	4	Antiword	1	neither read	unavailable							unavailable		
+b2bfeef19d2f9af66f39	0	0	Antiword	0	identical	spacing differs	same	3199	3205	0	0	0	spacing differs	same	3199
+b32791474961c4f9e4bd	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2128	3012	2	0	0	content differs	only AcWrd2Tx is contained	2128
+b36e493d0d8e78c9190a	0	0	Antiword	0	separators	content differs	different	28637	30184	0	2	0	content differs	different	28637
+b37b22e6f5181ab2c8be	0	0	Antiword	0	separators	content differs	different	2275	7801	0	23	0	content differs	different	2275
+b3c0bf0289740b26196d	0	0	Antiword	0	separators	content differs	different	16157	17643	0	2	0	content differs	different	16157
+b3da220a012d781c885d	0	0	Antiword	0	separators	content differs	different	22997	25087	1	2	0	content differs	different	22997
+b3e96ae4445a37402376	0	0	Antiword	0	separators	content differs	different	4226	11773	0	19	0	content differs	different	4226
+b4be660e3733a73d4ac6	0	0	Antiword	0	identical	content differs	only reference is contained	18920	18600	3	0	0	content differs	only reference is contained	18920
+b4d7e7a8e537e2efa514	0	0	Antiword	0	separators	content differs	different	13826	15631	1	2	0	content differs	different	13826
+b4dd2b23b983e41e25dc	0	0	Antiword	0	separators	content differs	different	25022	26637	1	2	0	content differs	different	25022
+b50b5890d03adba898e3	0	0	Antiword	0	separators	content differs	different	3273	5378	0	7	0	content differs	different	3273
+b5523d7162a45457fd0a	0	0	Antiword	0	separators	content differs	different	56812	66233	0	22	0	content differs	different	56812
+b57fbefa0ff251b4614d	0	0	Antiword	0	identical	content differs	only reference is contained	17095	17901	0	0	0	content differs	only reference is contained	17095
+b5fa95ffe4c8329151f9	0	0	Antiword	0	separators	content differs	different	12551	14222	0	2	0	content differs	different	12551
+b6396d670a9f19fe3706	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2796	2815	1	0	0	content differs	only AcWrd2Tx is contained	2796
+b68e3bb390e58e1afc97	0	0	Antiword	0	separators	content differs	different	8978	9095	1	1	0	content differs	different	8978
+b6d3eaea6cac7128f8aa	0	0	Antiword	0	identical	spacing differs	same	842	729	1	0	0	spacing differs	same	842
+b6ee1edf00ab6613844c	0	0	Antiword	1	identical	unavailable		1			0	0	unavailable		1
+b7281345ea901b277a92	0	0	Antiword	0	identical	content differs	different	3286	3446	2	0	0	content differs	different	3286
+b72a26bcaf2897af5509	0	0	Antiword	0	separators	content differs	same	990	1121	0	10	0	content differs	same	990
+b73325579c2413d8da78	0	0	Antiword	0	identical	content differs	different	8254	8174	0	0	0	content differs	different	8254
+b758e2a33193d5584ae1	0	0	Antiword	0	separators	content differs	different	12618	13954	0	2	0	content differs	different	12618
+b768fd2190a7e9e904b8	0	0	Antiword	0	identical	one initial line feed	same	2728	2729	0	0	0	one initial line feed	same	2728
+b87cae83542cb229c174	0	0	Antiword	0	identical	content differs	different	3194	3096	0	0	0	content differs	different	3194
+b8da6de20938c9fa0726	0	0	Antiword	0	identical	content differs	different	2257	2304	0	0	0	content differs	different	2257
+b8ec91ce07dedf34d469	0	0	Antiword	0	separators	content differs	different	8235	9596	0	2	0	content differs	different	8235
+b9051348d916066989ec	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	4804	4846	1	0	0	content differs	only AcWrd2Tx is contained	4804
+b9466bf7458226c1a94a	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1568	1659	1	0	0	content differs	only AcWrd2Tx is contained	1568
+b94928de564633ab565c	1	1	Antiword	0	identical	content differs	same	112029	107994	2	0	0	content differs	same	112029
+b9572d6f3aad1d5ab97c	0	0	Antiword	0	identical	content differs	different	2587	2582	0	0	0	content differs	different	2587
+b963607c1abf25e9ea7a	0	0	Antiword	0	separators	content differs	different	5200	9430	0	19	0	content differs	different	5200
+b9ba85024a8ffc6fb87c	0	0	Antiword	0	separators	content differs	same	2809	12791	0	94	0	content differs	same	2809
+b9c37d510dee5edab463	0	0	Antiword	0	separators	content differs	different	23407	25209	0	2	0	content differs	different	23407
+b9feea96a96d4fe11811	3	3	none	-	neither read	unavailable							unavailable		
+ba1aa21f401ce0d1b865	0	0	Antiword	0	separators	content differs	different	8120	9810	1	2	0	content differs	different	8120
+ba1bcef3d008d78d1c98	0	0	Antiword	0	separators	content differs	different	119400	128033	2	112	0	content differs	different	119400
+ba6c8021210e64492ab2	0	0	Antiword	0	identical	content differs	different	2255	2319	2	0	0	content differs	different	2255
+ba8cd52b788fd0432866	4	1	Antiword	0	newly read	content differs	different	1142	3689	0			unavailable		
+bac4ba5b6f6bea31a49a	0	0	Antiword	0	identical	content differs	different	3499	3265	0	0	0	content differs	different	3499
+bbed56e43e689a2eb626	0	0	Antiword	0	separators	content differs	different	5232	6323	0	6	0	content differs	different	5232
+bc1ac770bbd7d3111196	0	0	Antiword	0	separators	content differs	different	4865	6481	1	2	0	content differs	different	4865
+bc3d9af734625192e02d	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2648	2758	1	0	0	content differs	only AcWrd2Tx is contained	2648
+bc5abb9fe38332efb54d	0	0	Antiword	0	identical	content differs	only reference is contained	11160	11033	0	0	0	content differs	only reference is contained	11160
+bc61880b1d47284d6cad	0	0	Antiword	0	identical	content differs	different	2301	1922	0	0	0	content differs	different	2301
+bc777327b18e032afba4	0	0	Antiword	0	separators	content differs	different	31505	41465	0	41	0	content differs	different	31505
+bcb01cfe55bb5b5510e5	0	0	Antiword	0	identical	content differs	different	2671	2686	0	0	0	content differs	different	2671
+bced3ae0f3e458b77b84	0	0	Antiword	0	separators	content differs	different	12148	21093	7	43	0	content differs	different	12148
+bd8b85896757ba4e6da7	0	0	Antiword	0	identical	content differs	different	10320	10483	201	0	0	content differs	different	10320
+bdcb439c0f4e1339d6a4	0	0	Antiword	0	identical	content differs	different	11067	11114	0	0	0	content differs	different	11067
+bdf2ac0bf1ce649170f9	0	0	Antiword	0	separators	content differs	different	2058	2833	0	4	0	content differs	different	2058
+be7fc833384770ef7267	0	0	Antiword	0	identical	spacing differs	same	173977	172813	0	0	0	spacing differs	same	173977
+be935278dd0b51c573c4	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	864	1002	1	0	0	content differs	only AcWrd2Tx is contained	864
+bf5e07a508eb2588d501	3	3	none	-	neither read	unavailable							unavailable		
+bf883eb1c7cda0a2f2e4	0	0	Antiword	0	identical	content differs	only reference is contained	16062	15938	3	0	0	content differs	only reference is contained	16062
+bfa2e6a7a3cc400756cd	0	0	Antiword	0	separators	content differs	different	23451	47798	0	67	0	content differs	different	23451
+bfab34d49157e7ab63fe	0	0	Antiword	0	identical	spacing differs	same	6434	6436	0	0	0	spacing differs	same	6434
+bfcecba516e09e1503bd	0	0	Antiword	0	identical	content differs	different	13916	14123	0	0	0	content differs	different	13916
+bfe145026fcb23b00e7f	0	0	Antiword	0	separators	content differs	different	1091	3890	1	1	0	content differs	different	1091
+bff7187630d85a0a0e80	0	0	Antiword	0	separators	content differs	different	9853	32198	0	110	0	content differs	different	9853
+c07560a6d03f425c8cc5	3	3	none	-	neither read	unavailable							unavailable		
+c086a6ea8155d81b6596	0	0	Antiword	0	separators	content differs	different	12442	13775	0	2	0	content differs	different	12442
+c0e1d89690c6a2216fb6	0	0	Antiword	0	identical	spacing differs	same	7	3	3	0	0	spacing differs	same	7
+c11dee62e3a9333a3eff	4	4	Antiword	1	neither read	unavailable							unavailable		
+c1215a401fb1610669d4	0	0	Antiword	0	separators	content differs	different	5211	6618	0	2	0	content differs	different	5211
+c16714f0f7825c046fd7	3	3	none	-	neither read	unavailable							unavailable		
+c16acd50892060833023	0	0	Antiword	0	separator count	content differs	different	1449	3098	0			content differs	different	1450
+c16c5121b6bb8889d511	0	0	Antiword	0	separators	content differs	different	17166	19136	1	2	0	content differs	different	17166
+c19416341a2835fe05be	0	0	Antiword	0	identical	spacing differs	same	2317	2335	0	0	0	spacing differs	same	2317
+c260ef76c0cf9c6e8461	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2843	2845	1	0	0	content differs	only AcWrd2Tx is contained	2843
+c29a0aab5d67aac4cbf3	1	1	Antiword	0	identical	content differs	different	6128	6057	0	0	0	content differs	different	6128
+c2c52ca6f4416043aa81	0	0	Antiword	0	identical	spacing differs	same	920	914	0	0	0	spacing differs	same	920
+c3294a31d67da82217c4	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1614	2095	2	0	0	content differs	only AcWrd2Tx is contained	1614
+c34e946374be98c3adc1	0	0	Antiword	0	separators	content differs	different	8163	12631	0	31	0	content differs	different	8163
+c3a05efaf215949e9f54	0	0	Antiword	0	identical	spacing differs	same	2797	2067	0	0	0	spacing differs	same	2797
+c3e45294c90625a38248	0	0	Antiword	0	separators	content differs	different	36919	37393	0	12	0	content differs	different	36919
+c3e4fd13cb7d3b6b5ce7	0	0	Antiword	0	identical	spacing differs	same	10741	10722	5	0	0	spacing differs	same	10741
+c3f7b16a290c52f94026	0	0	Antiword	0	identical	content differs	different	17719	18302	1	0	0	content differs	different	17719
+c40bd7ab08a7b0623d34	0	0	Antiword	0	separators	content differs	different	24441	26245	1	2	0	content differs	different	24441
+c43724763e61f175ca46	0	0	Antiword	0	identical	content differs	different	4195	4210	0	0	0	content differs	different	4195
+c4446bd3dd0b027ced5b	0	0	Antiword	0	identical	spacing differs	same	3858	3826	8	0	0	spacing differs	same	3858
+c446a60647aeb926af1f	0	0	Antiword	0	identical	spacing differs	same	2695	2793	0	0	0	spacing differs	same	2695
+c449c84126edd7584275	0	0	Antiword	0	separators	content differs	different	1386	2663	0	2	0	content differs	different	1386
+c45291a338ee0a94f05f	0	0	Antiword	0	separators	content differs	only reference is contained	3183	4111	0	4	0	content differs	only reference is contained	3183
+c45c83360788859d796d	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2147	2165	1	0	0	content differs	only AcWrd2Tx is contained	2147
+c498cdcfc71c171627cf	1	1	Antiword	0	separators	content differs	different	2057	3482	0	12	0	content differs	different	2057
+c4d522fb119670d655ca	0	0	Antiword	0	identical	content differs	same	1569	1527	0	0	0	content differs	same	1569
+c5cd2dfd5a253e28d71c	3	3	none	-	neither read	unavailable							unavailable		
+c603ac8df0518c4be754	0	0	Antiword	0	separators	content differs	different	11772	32021	1	116	0	content differs	different	11772
+c65a9efbe7ab586a4afc	0	0	Antiword	0	identical	content differs	different	60986	62757	0	0	0	content differs	different	60986
+c66dde483a8df13f7691	0	0	Antiword	0	separators	content differs	different	5052	6342	0	2	0	content differs	different	5052
+c67a4334d348bd2edb00	0	0	Antiword	0	identical	content differs	different	6000	6150	1	0	0	content differs	different	6000
+c699ea158b6b6205150e	0	0	Antiword	0	identical	content differs	different	16632	17033	0	0	0	content differs	different	16632
+c7028d40b384da069243	1	1	Antiword	0	separators	content differs	different	41174	42440	0	14	0	content differs	different	41174
+c70582addeab004a6a69	0	0	Antiword	0	identical	content differs	same	17257	18154	0	0	0	content differs	same	17257
+c716a5af153d6e01d550	0	0	Antiword	0	identical	content differs	different	1385	1446	1	0	0	content differs	different	1385
+c73af9cc54b1d910f24f	3	1	Antiword	0	newly read	content differs	different	3722	13276	1			unavailable		
+c78fe1769919f4cc4d76	4	4	Antiword	1	neither read	unavailable							unavailable		
+c798976ce99814e01614	1	1	Antiword	0	identical	content differs	different	9740	9991	2	0	0	content differs	different	9740
+c7fcf6ee3be20c524845	0	0	Antiword	0	separators	content differs	different	15457	16832	0	2	0	content differs	different	15457
+c873814635ed587a0d6b	0	0	Antiword	0	identical	content differs	different	904	948	0	0	0	content differs	different	904
+c8992ffe08f63bd5f65b	0	0	Antiword	0	separators	content differs	different	3501	6070	0	19	0	content differs	different	3501
+c8b4db23d4e2c7fa6e71	0	0	Antiword	0	separators	content differs	different	5381	6808	0	2	0	content differs	different	5381
+c99473570d1d8b313720	0	0	Antiword	0	separators	content differs	different	16694	18266	0	2	0	content differs	different	16694
+c99fa8ab7a58e0067a4c	0	0	Antiword	0	separators	content differs	different	11083	34982	1	109	0	content differs	different	11083
+c9e5eb889523d0197c26	0	0	Antiword	0	identical	content differs	different	9432	9623	0	0	0	content differs	different	9432
+caac932f151458dced4d	0	0	Antiword	0	identical	content differs	different	5546	5542	1	0	0	content differs	different	5546
+cafcfb856653b4b5088f	0	0	Antiword	0	separators	content differs	different	23171	24581	0	2	0	content differs	different	23171
+cb3039d0ac57156b09ed	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2612	2816	4	0	0	content differs	only AcWrd2Tx is contained	2612
+cb354cb79e22c7964f15	0	0	Antiword	0	separators	content differs	different	14071	17714	8	26	0	content differs	different	14071
+cb4553e1351c3fae40b9	0	0	Antiword	0	separators	content differs	different	19298	20823	0	2	0	content differs	different	19298
+cb706aff3c3095be8588	1	1	Antiword	0	separators	content differs	different	4108	13326	0	23	0	content differs	different	4108
+cb79a099faf16fa6b9eb	0	0	Antiword	0	identical	content differs	different	2329	2300	39	0	0	content differs	different	2329
+cc5e659c57a4de236c23	0	0	Antiword	0	separators	content differs	different	13029	17663	0	31	0	content differs	different	13029
+cc8c3fa6ed8f6fe1aed5	0	0	Antiword	0	identical	content differs	only reference is contained	2170	2052	0	0	0	content differs	only reference is contained	2170
+cca3e5bdfff2fb78bd69	3	3	Antiword	0	neither read	unavailable			1				unavailable		
+ccfbaea28d7b7d35a372	0	0	Antiword	0	separators	content differs	different	484	1332	0	2	0	content differs	different	484
+cdc83e4ce7b1270c28e3	0	0	Antiword	0	identical	content differs	same	2727	2754	1	0	0	content differs	same	2727
+ce20c5e6b7b358b7156a	0	0	Antiword	0	identical	content differs	different	3430	3611	0	0	0	content differs	different	3430
+ce338e8e052278bbda7a	0	0	Antiword	0	separators	content differs	different	3027	4272	0	2	0	content differs	different	3027
+ce8fa6b48ecc3cd123df	0	0	Antiword	0	identical	content differs	same	22225	22022	1	0	0	content differs	same	22225
+cec28a9e9870998f6499	4	4	none	-	neither read	unavailable							unavailable		
+cee8b67cbdb820236146	0	0	Antiword	0	separators	content differs	different	5289	13394	0	2	0	content differs	different	5289
+cef7afa835158ec434e1	0	0	Antiword	0	identical	spacing differs	same	3613	3602	0	0	0	spacing differs	same	3613
+cf4117cec6e6d2449efa	0	0	Antiword	0	separators	content differs	different	7511	8797	0	2	0	content differs	different	7511
+cf4d0e218b58e07dd4d6	1	1	Antiword	0	identical	content differs	same	25394	25627	2	0	0	content differs	same	25394
+cfcc48434b75280414da	0	0	Antiword	0	identical	spacing differs	same	3008	3025	0	0	0	spacing differs	same	3008
+cff9524bc9f7a3a63797	0	0	Antiword	0	separators	content differs	different	86711	99285	0	79	0	content differs	different	86711
+d01b0db50e219b8bfed0	0	0	Antiword	0	separators	content differs	different	6171	6109	2	3	0	content differs	different	6171
+d03499b45fc83b041ac9	0	0	Antiword	0	separators	content differs	different	62197	111937	15	118	0	content differs	different	62197
+d03b425a6b8420785f8c	4	4	Antiword	1	neither read	unavailable							unavailable		
+d083f3843a3a6527471f	0	0	Antiword	0	separators	content differs	different	21225	23278	32	12	0	content differs	different	21225
+d0c8d1d063e9738d17e0	0	0	Antiword	0	separators	content differs	only reference is contained	23174	23073	0	2	0	content differs	only reference is contained	23174
+d12c6f8faf1b3ab2d967	0	0	Antiword	0	identical	spacing differs	same	1614	1626	0	0	0	spacing differs	same	1614
+d1bec70b6e3943bb3ade	0	0	Antiword	0	identical	content differs	different	3364	3374	1	0	0	content differs	different	3364
+d1cd0ae45892cacf05ae	0	0	Antiword	0	identical	content differs	only reference is contained	4866	4850	0	0	0	content differs	only reference is contained	4866
+d207b4573424c7187901	0	0	Antiword	0	separators	content differs	different	9277	11104	1	2	0	content differs	different	9277
+d235f0d511be52a4c0e2	0	0	Antiword	0	separators	content differs	different	1992	2460	0	2	0	content differs	different	1992
+d23752e898c8d9f88f4b	0	0	Antiword	0	identical	spacing differs	same	1095	1096	0	0	0	spacing differs	same	1095
+d23e0ead8624daed8888	0	0	Antiword	0	identical	spacing differs	same	3837	3836	0	0	0	spacing differs	same	3837
+d2703f3e38c7b858fe69	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1598	1675	1	0	0	content differs	only AcWrd2Tx is contained	1598
+d2973e621b57337e654a	0	0	Antiword	0	separators	content differs	different	5710	6895	0	2	0	content differs	different	5710
+d337870030c4eb224f6b	0	0	Antiword	0	separators	content differs	different	6323	7742	0	2	0	content differs	different	6323
+d3d0fe7d832d8c3bda4e	1	1	Antiword	0	separators	content differs	only AcWrd2Tx is contained	8278	11806	1	9	0	content differs	only AcWrd2Tx is contained	8278
+d4377dd1096bd3c87df2	0	0	Antiword	0	identical	content differs	different	2023	2061	0	0	0	content differs	different	2023
+d451a3d658c6f60266ba	0	0	Antiword	0	identical	spacing differs	same	5803	5802	0	0	0	spacing differs	same	5803
+d4563100fb6c466d44f9	0	0	Antiword	0	separators	content differs	different	2931	4231	0	2	0	content differs	different	2931
+d45948d5fc6dace042a3	0	0	Antiword	0	separators	content differs	only reference is contained	1743	2651	0	6	0	content differs	only reference is contained	1743
+d47bfc669a390a692841	0	0	Antiword	0	separators	content differs	different	2017	3587	1	2	0	content differs	different	2017
+d499dc062ab4642168c5	0	0	Antiword	0	identical	spacing differs	same	1348	1382	0	0	0	spacing differs	same	1348
+d4f920e4aef0d41f257c	0	0	Antiword	0	identical	content differs	different	5118	5096	1	0	0	content differs	different	5118
+d5806ee9a3434c57c2ef	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	904	1054	1	0	0	content differs	only AcWrd2Tx is contained	904
+d58c68aa5378b8a571de	0	0	Antiword	0	separators	content differs	different	3723	3651	2	3	0	content differs	different	3723
+d597fadfb6afd4a8bf6e	0	0	Antiword	0	identical	content differs	only reference is contained	1358	1374	0	0	0	content differs	only reference is contained	1358
+d6213594df76836dde4d	1	1	Antiword	0	separators	content differs	different	13739	64334	0	413	0	content differs	different	13739
+d62464d5b1e022eb349d	0	0	Antiword	0	identical	content differs	different	440	521	0	0	0	content differs	different	440
+d64c7b1f1c006d68dd57	0	0	Antiword	0	separators	content differs	different	4374	6471	0	17	0	content differs	different	4374
+d69a1e8781b6f42bc428	0	0	Antiword	0	identical	content differs	different	3960	4018	0	0	0	content differs	different	3960
+d6bc7b13960b53b2ea14	0	0	Antiword	0	separators	content differs	different	5714	7373	0	2	0	content differs	different	5714
+d6d20816bf185ff47dc2	0	0	Antiword	0	separators	content differs	different	13133	17280	0	31	0	content differs	different	13133
+d6d4c78e764f982d090d	0	0	Antiword	0	identical	spacing differs	same	449	446	0	0	0	spacing differs	same	449
+d75d4cd023c3bd995fdb	3	3	none	-	neither read	unavailable							unavailable		
+d7b2c82f24446442cf8a	0	0	Antiword	0	identical	content differs	different	7675	7713	0	0	0	content differs	different	7675
+d7c1c1025002073d1461	0	0	Antiword	0	separators	content differs	different	11400	13189	1	2	0	content differs	different	11400
+d81358e631c8f63f21d6	0	0	Antiword	0	identical	content differs	different	8001	7986	1	0	0	content differs	different	8001
+d84965f8a51a6d5729fc	0	0	Antiword	0	identical	content differs	same	15911	16816	0	0	0	content differs	same	15911
+d8625d428a6aa0f59bbb	0	0	Antiword	0	identical	content differs	different	8793	8965	0	0	0	content differs	different	8793
+d894ced7ff31f9cfbcf9	0	0	Antiword	0	separators	content differs	different	3463	5036	1	2	0	content differs	different	3463
+d8db3772200df5544421	0	0	Antiword	0	separators	content differs	different	3244	4387	0	2	0	content differs	different	3244
+d9ab4dbbc5d2f2e43172	0	0	Antiword	0	separators	content differs	different	7062	8464	0	2	0	content differs	different	7062
+d9bfe0ca56c2f3c621ac	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	6864	6989	1	0	0	content differs	only AcWrd2Tx is contained	6864
+d9d309af89726dfe0ca4	0	0	Antiword	0	separators	content differs	different	12797	13660	1	2	0	content differs	different	12797
+d9f94832ccb713d31941	0	0	Antiword	0	separators	content differs	different	11057	12356	0	2	0	content differs	different	11057
+da4546defbfe8e7c94ac	0	0	Antiword	0	identical	content differs	only reference is contained	8311	7338	11	0	0	content differs	only reference is contained	8311
+da58f37d325eb76457b1	1	1	Antiword	0	separators	content differs	only reference is contained	8274	9291	0	2	0	content differs	only reference is contained	8274
+dab26c6a8ca6f6ffcb2e	0	0	Antiword	0	separators	content differs	different	4327	4509	0	2	0	content differs	different	4327
+dac3b513a9c8f85af8a5	0	0	Antiword	0	separators	content differs	different	8819	9471	0	3	0	content differs	different	8819
+dad0b616b6e0c0961e4d	0	0	Antiword	0	separators	content differs	different	6365	7875	0	2	0	content differs	different	6365
+db2027e259f3ec3aee1e	0	0	Antiword	0	separators	content differs	different	7704	8166	0	6	0	content differs	different	7704
+db59da086bb9c86ea71f	0	0	Antiword	0	identical	content differs	different	17054	17417	4	0	0	content differs	different	17054
+db6b20714dad6ae9c5b3	0	0	Antiword	0	separators	content differs	different	10120	11601	0	2	0	content differs	different	10120
+db9253d44df6b3db3dfa	0	0	Antiword	0	separators	content differs	different	46134	48365	1	2	0	content differs	different	46134
+dbb25114aa5ba6f36fa9	0	0	Antiword	0	identical	content differs	different	43426	41579	0	0	0	content differs	different	43426
+dbfcc9900c041df77299	0	0	Antiword	0	identical	content differs	different	10932	11102	184	0	0	content differs	different	10932
+dc2ab693f1c712d71630	1	1	Antiword	0	identical	spacing differs	same	33629	32267	1	0	0	spacing differs	same	33629
+dc666596e2367af71fe2	0	0	Antiword	0	separators	content differs	different	28768	38026	0	36	0	content differs	different	28768
+dca73d3634768d4abde8	0	0	Antiword	0	separators	content differs	different	13982	14535	0	8	0	content differs	different	13982
+dcbcf8365c686cf21293	0	0	Antiword	0	separators	content differs	different	25765	27329	0	2	0	content differs	different	25765
+dcf5d49f1a98f08f9003	0	0	Antiword	0	separators	content differs	different	1348	2652	0	2	0	content differs	different	1348
+dd681bd514cd43731a2e	4	1	Antiword	0	newly read	content differs	same	1004	2087	0			unavailable		
+dd6e45176b3b56f4b07b	0	0	Antiword	0	separators	content differs	different	16628	23344	0	25	0	content differs	different	16628
+ddcdb16c59630b51abdd	0	0	Antiword	0	identical	content differs	only reference is contained	22981	23020	0	0	0	content differs	only reference is contained	22981
+ddd208df22eca8c1fbeb	0	0	Antiword	0	separators	content differs	different	43188	79062	0	295	0	content differs	different	43188
+ddd889cf863a656c00cc	0	0	Antiword	0	separators	content differs	different	30278	51960	0	69	0	content differs	different	30278
+dde72d219ef2d7347837	0	0	Antiword	0	separators	content differs	different	15170	15848	0	7	0	content differs	different	15170
+ddf8493b1802eea08029	0	0	Antiword	0	separators	content differs	different	2619	3663	0	2	0	content differs	different	2619
+de06f2550a7f2b4dfcdf	0	0	Antiword	0	identical	content differs	different	1430	1399	40	0	0	content differs	different	1430
+de126c6cf9fe11101428	0	0	Antiword	0	separators	content differs	different	2194	3143	0	5	0	content differs	different	2194
+de76a16dc369c773bf11	0	0	Antiword	0	separators	content differs	different	64499	66383	0	2	0	content differs	different	64499
+dea6fe9a51af585d6d30	0	0	Antiword	0	separators	content differs	different	2400	3101	0	6	0	content differs	different	2400
+df3997bbb6e563cd1108	0	0	Antiword	0	separators	content differs	different	44314	101144	0	361	0	content differs	different	44314
+df4c4abe4d6c4bd62671	0	0	Antiword	0	identical	content differs	only reference is contained	12601	12489	1	0	0	content differs	only reference is contained	12601
+df5ee100ac9d4f2195ad	0	0	Antiword	0	separators	content differs	different	7559	9190	0	2	0	content differs	different	7559
+dfc59afed46656089b68	0	0	Antiword	0	identical	content differs	different	28542	28624	0	0	0	content differs	different	28542
+dfe0e4b180f4e4e15031	0	0	Antiword	0	separators	content differs	different	3859	3941	1	46	0	content differs	different	3859
+dfe9c239803b3b577761	0	0	Antiword	0	separators	content differs	only reference is contained	9356	23540	0	40	0	content differs	only reference is contained	9356
+e043d95168528e36e026	4	4	none	-	neither read	unavailable							unavailable		
+e053ead5dc332af6df99	0	0	Antiword	0	separators	content differs	only AcWrd2Tx is contained	32	334	0	2	0	content differs	only AcWrd2Tx is contained	32
+e0ca95a2177c69f648bb	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2999	3038	0	0	0	content differs	only AcWrd2Tx is contained	2999
+e0fe9229248474486174	0	0	Antiword	0	identical	content differs	only reference is contained	6361	6232	0	0	0	content differs	only reference is contained	6361
+e100f8968fcc8ff03bc0	0	0	Antiword	0	separators	content differs	different	17690	19467	0	2	0	content differs	different	17690
+e1575ccb48148e369fc1	0	0	Antiword	0	identical	content differs	different	20419	20687	0	0	0	content differs	different	20419
+e162ef16d7d4b934a786	0	0	Antiword	0	identical	one initial line feed	same	37	38	0	0	0	one initial line feed	same	37
+e163e632cbd2ac9a68ab	0	0	Antiword	0	separators	content differs	different	23551	25137	0	2	0	content differs	different	23551
+e1a3a7d1353532982361	0	0	Antiword	0	separators	content differs	different	10447	21552	0	70	0	content differs	different	10447
+e1ea5fabe5709123b035	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	1712	1604	2	0	0	content differs	only AcWrd2Tx is contained	1712
+e1ffc2182f058a8d84af	0	0	Antiword	0	separators	content differs	same	35	660	0	2	0	content differs	same	35
+e200ccd29f130b822b28	3	3	none	-	neither read	unavailable							unavailable		
+e20dc553427ce7e08bd5	0	0	Antiword	0	separators	content differs	different	1966	2549	0	1	0	content differs	different	1966
+e283af5723aaa3727388	0	0	Antiword	0	separators	content differs	different	38555	40573	0	2	0	content differs	different	38555
+e29470dfac01b18f9b07	0	0	Antiword	0	separator count	content differs	different	1527	4051	0			content differs	different	1528
+e29a1ac611583e5dba08	0	0	Antiword	0	identical	content differs	different	3303	3390	0	0	0	content differs	different	3303
+e2b5e53c03d448f55b17	0	0	Antiword	0	separators	content differs	only reference is contained	2073	2699	0	6	0	content differs	only reference is contained	2073
+e2d6f46a7ac3131c2de4	0	0	Antiword	0	identical	content differs	only reference is contained	1479	1471	2	0	0	content differs	only reference is contained	1479
+e30197d7c3bd66cb20ec	0	0	Antiword	0	separators	content differs	different	60197	90626	0	256	0	content differs	different	60197
+e319fb5a3d9dd01e4b91	0	0	Antiword	0	separators	content differs	different	4535	14865	1	54	0	content differs	different	4535
+e33b6e295fb22da71487	4	1	Antiword	0	newly read	content differs	same	1761	1776	0			unavailable		
+e359803771fae6a22b9e	0	0	Antiword	0	identical	content differs	different	19580	19820	0	0	0	content differs	different	19580
+e3712bede07f8fb30a61	0	0	Antiword	0	identical	content differs	different	2115	2100	0	0	0	content differs	different	2115
+e37206b466e34233a6e7	1	1	Antiword	0	separators	content differs	different	37065	44629	1	59	0	content differs	different	37065
+e3b1414f529deef9c8c0	0	0	Antiword	0	identical	spacing differs	same	2967	2990	0	0	0	spacing differs	same	2967
+e3b65d40c6bdce5e035d	0	0	Antiword	0	separators	content differs	different	9720	10685	0	7	0	content differs	different	9720
+e3de07a424c2ed5f6f1e	0	0	Antiword	0	identical	content differs	only reference is contained	2769	2500	0	0	0	content differs	only reference is contained	2769
+e3e9111abc10f017cd90	3	3	none	-	neither read	unavailable							unavailable		
+e472ec15918415ce7799	0	0	Antiword	0	identical	content differs	only reference is contained	4315	4305	0	0	0	content differs	only reference is contained	4315
+e4a64ea71b5e1368a627	0	0	Antiword	0	identical	content differs	different	8779	8752	1	0	0	content differs	different	8779
+e4b427de8b141cbe4bc7	0	0	Antiword	0	separators	content differs	same	1341	2684	0	12	0	content differs	same	1341
+e4b851fd001d25ec7fc2	0	0	Antiword	0	identical	one initial line feed	same	727	728	0	0	0	one initial line feed	same	727
+e4eb868d51fd5b3ff16a	0	0	Antiword	0	separators	content differs	same	2873	2877	0	1	0	content differs	same	2873
+e4fe7763da3cfad04b28	0	0	Antiword	0	separators	content differs	different	52560	53848	0	2	0	content differs	different	52560
+e58aa8d81a3095641002	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	2556	2667	1	0	0	content differs	only AcWrd2Tx is contained	2556
+e5a421e6dac07ed441d5	0	0	Antiword	0	separators	content differs	only reference is contained	1375	1268	0	1	0	content differs	only reference is contained	1375
+e5e5e1778e93125080a0	4	4	Antiword	1	neither read	unavailable							unavailable		
+e5e680a8a793a1b34549	0	0	Antiword	0	separators	content differs	different	19759	20763	0	1	0	content differs	different	19759
+e61814b2127496eb06e3	0	0	Antiword	0	identical	content differs	only reference is contained	5332	5308	3	0	0	content differs	only reference is contained	5332
+e6f5da0e95af358ed0f0	1	1	Antiword	0	identical	spacing differs	same	60376	58217	1	0	0	spacing differs	same	60376
+e7259096c3753028fa58	0	0	Antiword	0	separators	content differs	different	3890	5302	0	2	0	content differs	different	3890
+e782c0e616fe9cdb3f41	0	0	Antiword	0	identical	spacing differs	same	1390	1384	0	0	0	spacing differs	same	1390
+e7a61718611f3840c957	0	0	Antiword	0	identical	spacing differs	same	1109	1120	0	0	0	spacing differs	same	1109
+e8286299da0d5d764808	0	0	Antiword	0	identical	content differs	only AcWrd2Tx is contained	4182	4289	1	0	0	content differs	only AcWrd2Tx is contained	4182
+e847fd5940e90e596386	0	0	Antiword	0	identical	content differs	different	2686	2699	0	0	0	content differs	different	2686
+e84a9bfd1a085f7ac908	0	0	Antiword	0	identical	content differs	only reference is contained	2614	2628	0	0	0	content differs	only reference is contained	2614
+e86e626daf762a554c84	0	0	Antiword	0	identical	spacing differs	same	847	855	0	0	0	spacing differs	same	847
+e87e1d9bea4e517ee94a	0	0	Antiword	0	identical	content differs	same	14714	15462	0	0	0	content differs	same	14714
+e887edfbd6e3b7cd6df8	0	0	Antiword	0	separators	content differs	same	1675	1997	0	3	0	content differs	same	1675
+e8bf4a369c80be58a04a	0	0	Antiword	0	identical	spacing differs	same	2202	2203	2	0	0	spacing differs	same	2202
+e8dec51764b8262fb53c	3	1	Antiword	0	newly read	content differs	only AcWrd2Tx is contained	3472	3583	1			unavailable		
+e9634c179c9d02c7d79c	0	0	Antiword	0	identical	content differs	different	8549	8553	1	0	0	content differs	different	8549
+e998788ea36274f3df87	0	0	Antiword	0	separators	content differs	different	2656	4039	0	2	0	content differs	different	2656
+e9a6a56293f69140b46b	4	1	Antiword	0	newly read	content differs	same	1392	1403	0			unavailable		
+e9b15f7bb6a5b2007400	0	0	Antiword	0	identical	content differs	same	8645	8762	0	0	0	content differs	same	8645
+e9eae288cbf89f3fa633	0	0	Antiword	0	separators	content differs	different	10633	20438	0	1	2	content differs	different	10633
+ea572e0f28f6896c26a7	0	0	Antiword	0	separators	content differs	only reference is contained	9357	23410	0	40	0	content differs	only reference is contained	9357
+ea79e553877a1155fcc8	0	0	Antiword	0	separators	content differs	different	1505	2542	1	9	0	content differs	different	1505
+eacd40e031613bdfc365	0	0	Antiword	0	separators	content differs	different	41729	89052	1	418	0	content differs	different	41729
+eb1faff46c8889d700ed	0	0	Antiword	0	identical	content differs	only reference is contained	3722	3753	0	0	0	content differs	only reference is contained	3722
+eb5a89d7dba40fdbd741	0	0	Antiword	0	identical	content differs	same	7400	7448	1	0	0	content differs	same	7400
+eb94fed879c75000ba1a	0	0	Antiword	0	separators	content differs	different	17017	19012	0	2	0	content differs	different	17017
+ebcf7e02434a9dfce001	0	0	Antiword	0	separators	content differs	only reference is contained	2473	2345	0	2	0	content differs	only reference is contained	2473
+ebe0df897783e8c40d9b	0	0	Antiword	0	identical	content differs	different	2892	2975	0	0	0	content differs	different	2892
+ec2eaadbc16490ed0079	4	1	Antiword	0	newly read	content differs	same	846	855	0			unavailable		
+ec3485d4845d8d67abf8	0	0	Antiword	0	identical	spacing differs	same	1342	1339	0	0	0	spacing differs	same	1342
+ec37d1cc0748d076bb4e	0	0	Antiword	0	separators	content differs	different	58272	89619	0	257	0	content differs	different	58272
+ece78f8ef2a4101d9c8d	0	0	Antiword	0	identical	content differs	different	12014	12185	0	0	0	content differs	different	12014
+ed1fd4ce11e23bf6d969	0	0	Antiword	0	identical	content differs	only reference is contained	5742	5933	0	0	0	content differs	only reference is contained	5742
+ed51f6c1713fa45957b6	0	0	Antiword	0	identical	content differs	different	3038	2529	0	0	0	content differs	different	3038
+ed994f31a02a9a68d7a4	0	0	Antiword	0	separators	content differs	different	14473	15911	0	2	0	content differs	different	14473
+edab55d218d1514a8848	0	0	Antiword	0	separators	content differs	different	4456	4395	0	2	0	content differs	different	4456
+edb333f9244e704f805c	0	0	Antiword	0	identical	content differs	same	6363	6371	0	0	0	content differs	same	6363
+edde33385f3d8408e36e	0	0	Antiword	0	identical	content differs	only reference is contained	2025	1578	0	0	0	content differs	only reference is contained	2025
+edeb848c5579e633949f	0	0	Antiword	0	separators	content differs	different	7296	9017	1	2	0	content differs	different	7296
+eded7359bf03b2949886	3	1	Antiword	1	newly read	unavailable		116					unavailable		
+ee259763ff0cf2e19644	0	0	Antiword	0	identical	content differs	only reference is contained	5727	5812	5	0	0	content differs	only reference is contained	5727
+ee7dc2098fa933c9d458	0	0	Antiword	0	identical	content differs	different	3568	3457	0	0	0	content differs	different	3568
+ee9e6f900060314d2fdc	0	0	Antiword	0	identical	content differs	different	2947	2942	0	0	0	content differs	different	2947
+eec617880aaa84ac99a2	0	0	Antiword	0	separators	content differs	different	3427	4522	0	2	0	content differs	different	3427
+eee1d32f7e821abf1f9b	0	0	Antiword	0	identical	content differs	same	1813	1866	9	0	0	content differs	same	1813
+ef83b542f06aab77d831	0	0	Antiword	0	identical	content differs	only reference is contained	8070	8220	0	0	0	content differs	only reference is contained	8070
+ef94e73f04fea0b3859a	0	0	Antiword	0	identical	content differs	different	7348	7471	1	0	0	content differs	different	7348
+ef953e473e30af7bc463	3	3	none	-	neither read	unavailable							unavailable		
+efb8b443964515d4ff56	1	1	Antiword	0	separators	content differs	different	7032	11852	0	46	0	content differs	different	7032
+f0264147382ce525a2b1	0	0	Antiword	0	separators	content differs	different	11086	34414	0	110	0	content differs	different	11086
+f04760ebf05db0c52199	0	0	Antiword	0	separators	content differs	different	4362	5739	0	2	0	content differs	different	4362
+f0641fda030eff82cb5e	0	0	Antiword	0	separators	content differs	only reference is contained	1962	2726	0	7	0	content differs	only reference is contained	1962
+f06b22b5b6911980a964	0	0	Antiword	0	separators	content differs	different	3667	9973	0	31	0	content differs	different	3667
+f0a0235f9bb2a7a65ede	0	0	Antiword	0	separators	content differs	different	7934	9206	0	2	0	content differs	different	7934
+f0a7474e603bfbd9e471	0	0	Antiword	0	identical	one initial line feed	same	388	389	0	0	0	one initial line feed	same	388
+f0f684c78d853377da5f	0	0	Antiword	0	separators	content differs	different	10946	12354	0	2	0	content differs	different	10946
+f1dff6191e4cd4625dec	4	4	none	-	neither read	unavailable							unavailable		
+f2038854e8dec658d478	0	0	Antiword	0	separators	content differs	different	6535	17701	1	24	0	content differs	different	6535
+f211df3d24a1acdaf9c3	0	0	Antiword	0	separator count	content differs	different	1186	3071	0			content differs	different	1187
+f255da310732876afd86	0	0	Antiword	0	identical	content differs	different	1992	2102	2	0	0	content differs	different	1992
+f257d751339a21888257	0	0	Antiword	0	separators	content differs	different	3842	5419	1	2	0	content differs	different	3842
+f2d00a4495695d4074bd	0	0	Antiword	0	separators	content differs	only reference is contained	3191	6397	0	23	0	content differs	only reference is contained	3191
+f2ed080a6eb3a18c3d6d	0	0	Antiword	0	separators	content differs	different	7648	9296	1	2	0	content differs	different	7648
+f313e370cf961996590c	0	0	Antiword	0	separators	content differs	different	24370	26075	0	2	0	content differs	different	24370
+f36ab28e451b6c210e84	0	0	Antiword	0	identical	content differs	same	3618	3648	4	0	0	content differs	same	3618
+f3c95dba64696622cb1b	0	0	Antiword	0	separators	content differs	different	8187	9796	1	2	0	content differs	different	8187
+f4615830c815899364d7	0	0	Antiword	0	separators	content differs	different	17003	20564	0	11	0	content differs	different	17003
+f46308bfd9410c28248f	4	4	none	-	neither read	unavailable							unavailable		
+f4b1065f89677313c47b	0	0	Antiword	0	identical	content differs	different	7210	7390	1	0	0	content differs	different	7210
+f4d205fa9c4a699de059	0	0	Antiword	0	identical	content differs	different	3750	3851	1	0	0	content differs	different	3750
+f59f34896bd0c1fbbfbc	0	0	Antiword	0	separators	content differs	different	9770	11528	1	2	0	content differs	different	9770
+f5e252a7220f49a801fb	1	1	Antiword	0	identical	content differs	only reference is contained	17697	17959	1	0	0	content differs	only reference is contained	17697
+f64401013488d07c0eb2	0	0	Antiword	0	identical	spacing differs	same	503	503	0	0	0	spacing differs	same	503
+f6dbf4a7f979e1236d5f	1	1	Antiword	0	identical	spacing differs	same	23978	23893	0	0	0	spacing differs	same	23978
+f700696d2ae8eeb5fc53	0	0	Antiword	0	separators	content differs	different	1218	1502	2	9	0	content differs	different	1218
+f71a346fe5d4ec529f54	0	0	Antiword	0	identical	content differs	different	24372	24451	0	0	0	content differs	different	24372
+f76986aba41c516907e5	0	0	Antiword	0	identical	spacing differs	same	1749	1761	0	0	0	spacing differs	same	1749
+f76a958d49d62ddcd40a	0	0	Antiword	0	identical	content differs	only reference is contained	2915	2891	2	0	0	content differs	only reference is contained	2915
+f79ea62f2e25ae4f4e17	0	0	Antiword	0	separators	content differs	different	4641	16479	0	72	0	content differs	different	4641
+f7a8e9039a6d4a0ded2e	0	0	Antiword	0	separators	content differs	different	2284	3323	0	2	0	content differs	different	2284
+f81a42c9d46ac401f01d	0	0	Antiword	0	identical	spacing differs	same	3803	3802	0	0	0	spacing differs	same	3803
+f842035a1c3855befdd4	0	0	Antiword	0	identical	content differs	different	8000	8093	0	0	0	content differs	different	8000
+f84ce2fd19f6da7bcdd8	0	0	Antiword	0	separators	content differs	different	2136	3400	0	3	0	content differs	different	2136
+f87c9dcd617906321348	0	0	Antiword	0	separators	content differs	different	3587	4666	0	2	0	content differs	different	3587
+f88af57b73d3c0a1b380	0	0	Antiword	0	identical	content differs	only reference is contained	6711	6756	0	0	0	content differs	only reference is contained	6711
+f88df5ece68e5de090b3	0	0	Antiword	0	separators	content differs	different	15280	16678	0	2	0	content differs	different	15280
+f8a1aa806e50dced573a	0	0	Antiword	0	separators	content differs	different	28121	29678	0	9	0	content differs	different	28121
+f8cf68727694e14af432	0	0	Antiword	0	identical	content differs	different	14244	14171	0	0	0	content differs	different	14244
+f8e487f6b4c370f60f03	0	0	Antiword	0	identical	spacing differs	same	3718	3737	0	0	0	spacing differs	same	3718
+f8f7c49a6c22d4cf9c04	0	0	Antiword	0	identical	content differs	different	261	328	0	0	0	content differs	different	261
+f9016945b45d763fb74e	0	0	Antiword	0	separators	content differs	different	24069	25583	0	2	0	content differs	different	24069
+f913a9984d8ac2333dd6	1	1	Antiword	0	identical	content differs	different	4313	3471	0	0	0	content differs	different	4313
+f98c726dcdb43a99f437	0	0	Antiword	0	separators	content differs	different	29217	30908	0	2	0	content differs	different	29217
+f9dab0128bfc6abdf7ea	0	0	Antiword	0	separators	content differs	only reference is contained	3464	3323	0	1	0	content differs	only reference is contained	3464
+fa333fd7e6c2c6c95662	0	0	Antiword	0	identical	spacing differs	same	3653	3652	0	0	0	spacing differs	same	3653
+fa36bb1693dbe8f901d1	0	0	Antiword	0	identical	spacing differs	same	3860	3876	0	0	0	spacing differs	same	3860
+fa3fd30087fc8e32e46b	0	0	Antiword	0	identical	content differs	only reference is contained	87514	88564	0	0	0	content differs	only reference is contained	87514
+fa6004de2110296751eb	0	0	Antiword	0	identical	content differs	different	5313	5428	2	0	0	content differs	different	5313
+fa963c70fe83cd150f93	0	0	Antiword	0	identical	content differs	different	3418	2835	0	0	0	content differs	different	3418
+fa98fc6b082c7274e0d2	0	0	Antiword	0	identical	content differs	different	6336	6454	0	0	0	content differs	different	6336
+fb99974805021449c861	0	0	Antiword	0	separators	content differs	different	11047	12234	0	2	0	content differs	different	11047
+fc079d2059a73d2ec5b8	0	0	Antiword	0	separators	content differs	different	2839	3789	0	2	0	content differs	different	2839
+fc0d27007e34dfa82e7d	0	0	Antiword	0	separators	content differs	different	1059	4289	1	1	0	content differs	different	1059
+fc42656d6fdb0ae9caa1	0	0	Antiword	0	identical	content differs	different	440	521	0	0	0	content differs	different	440
+fc565918803b89c505c3	0	0	Antiword	0	identical	spacing differs	same	1834	1834	0	0	0	spacing differs	same	1834
+fcf68ffae37ffcd95581	4	1	Antiword	0	newly read	content differs	different	1496	6212	0			unavailable		
+fd518c0f76656a70d8e9	0	0	Antiword	0	identical	content differs	different	3472	3587	2	0	0	content differs	different	3472
+fdef4e0324352a21b65f	0	0	Antiword	0	separators	content differs	different	33399	34879	0	2	0	content differs	different	33399
+fdf2c95f01826a54b737	3	3	none	-	neither read	unavailable							unavailable		
+fdfc199d214f57b9c482	0	0	Antiword	0	separators	content differs	different	22437	45947	0	241	0	content differs	different	22437
+fe0777e154cd3b3dedc1	0	0	Antiword	0	separators	content differs	different	8845	10724	0	2	0	content differs	different	8845
+fe53ed3cff1aa6b14e07	0	0	Antiword	0	separators	content differs	different	9931	22115	0	76	0	content differs	different	9931
+fe6dea05d209181e1d0c	1	1	Antiword	0	identical	content differs	different	28808	29081	0	0	0	content differs	different	28808
+fe7a5159898b1e676435	0	0	Antiword	0	identical	content differs	different	6870	6999	1	0	0	content differs	different	6870
+fef1488db9ccbbc303d6	0	0	Antiword	0	separators	content differs	only reference is contained	3778	11346	0	16	0	content differs	only reference is contained	3778
+ff3564bc067d1c584b42	0	0	Antiword	0	separators	content differs	different	5901	7246	0	2	0	content differs	different	5901
+fff3071995fad6a649eb	0	0	Antiword	0	separators	content differs	different	7112	18949	0	147	0	content differs	different	7112
