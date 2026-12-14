@@ -172,3 +172,7 @@ All seven jobs in run [49171225945](https://github.com/AlfredoLlaquet/AcWrd2Tx/a
 [Run 49192197158](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49192197158) builds `9a7af179c3c49079fa46ad36b26b43f18c6e0741`. Check the FreeBSD, OpenBSD, Ubuntu, macOS, Windows x64 and Windows 11 jobs. The publication job must be skipped. This is a preliminary run. Finish the follow-up research, reports, and download guide before building the release.
 
 Run 49192197158 passed all six installation jobs for `9a7af179c3c49079fa46ad36b26b43f18c6e0741`. The publication job was skipped as intended. A subsequent regression check verified the four newly supported German documents and annotated glossaries. Rebuild and verify from the documented final commit before publishing.
+
+### December 14, 2026. AcWrd2Tx 0.0.2 publication
+
+[Run 49193802047](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49193802047) builds `03b783b78f7e54725a306cde1a0c074f327fd8c1`. Check all six installations, then inspect the publication job. Verify the draft, immutable release, tag, six downloads and checksums before advancing the default branch. Never move or replace a published tag or asset.
