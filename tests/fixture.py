@@ -56,8 +56,37 @@ def document():
     return header + fat + directory + word + table
 
 
+TABLE_TEXT = "One\t\t\nTwo\tThree\t\nNext paragraph\n"
+
+
+def rows():
+    """Two rows followed by prose. The last cell of the first row is empty."""
+    data = document()
+    word = 3 * 512
+    table = word + 4096
+    raw = b"One\x07\x07\x07Two\x07Three\x07\x07Next paragraph\r"
+    data[word + 1024:word + 1024 + len(raw)] = raw
+    pack_into("<I", data, word + 76, len(raw))
+    pack_into("<II", data, word + 418, 0, 21)
+    pack_into("<BIIIHIH", data, table, 2, 16, 0, len(raw), 0, 0x40000800, 0)
+    # The paragraph index points to page four of the WordDocument stream.
+    pack_into("<II", data, word + 258, 64, 12)
+    pack_into("<III", data, table + 64, 1024, 1024 + len(raw), 4)
+    page = word + 2048
+    data[page:page + 512] = bytes(512)
+    boundaries = [1024] + [1025 + i for i, b in enumerate(raw) if b in (7, 13)]
+    pack_into("<8I", data, page, *boundaries)
+    data[page + 511] = 7
+    for i in (2, 5):
+        data[page + 32 + 13*i] = 100
+    data[page + 200:page + 206] = bytes([3, 0, 0, 0x17, 0x24, 1])
+    return data
+
+
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "example.doc").write_bytes(document())
     (folder / "expected.txt").write_bytes(EXPECTED.encode("utf-8"))
+    (folder / "table.doc").write_bytes(rows())
+    (folder / "table.txt").write_bytes(TABLE_TEXT.encode("utf-8"))

@@ -6,7 +6,7 @@ from struct import pack_into, unpack_from
 import subprocess
 import sys
 
-from fixture import document
+from fixture import TABLE_TEXT, document, rows
 
 # The byte positions refer to the compound layout in fixture.py.
 WORD = 3 * 512
@@ -65,7 +65,7 @@ def historical():
 
 def run(program):
     digest = sha256()
-    cases = [*historical(), *multilingual()]
+    cases = [*historical(), *multilingual(), ("table rows", rows(), 0, TABLE_TEXT)]
     for name, contents, status, expected in cases:
         result = subprocess.run([program, "-"], input=contents, capture_output=True, timeout=10)
         if result.returncode != status or result.stdout != expected.encode("utf-8"):

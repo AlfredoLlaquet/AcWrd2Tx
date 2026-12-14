@@ -198,3 +198,111 @@ fn reject_torn_tables_out_of_order_positions_and_padding_offsets() {
     long(&mut word, 76, u32::MAX);
     assert_eq!(read(&word, &[]), Err(BAD_LENGTH));
 }
+
+// A formatting page describes paragraph ends by physical byte offset. The
+// text in the piece table below starts within the first formatting range.
+fn table_document() -> (Vec<u8>, Vec<u8>) {
+    let raw = b"A\x07\x07\x07B\rC\r\r\x07\x07Done\r";
+    let mut word = header([raw.len() as u32, 0, 0, 0, 0, 0, 0]);
+    word[2048..2048 + raw.len()].copy_from_slice(raw);
+    let mut table = vec![];
+    record(
+        &mut word,
+        &mut table,
+        33,
+        &pieces(&[raw.len() as u32], &[0x4000_1000]),
+    );
+    record(&mut word, &mut table, 13, &positions(&[2000, 2064, 6]));
+    let page = &mut word[3072..3584];
+    page[511] = 9;
+    page[..40].copy_from_slice(&positions(&[
+        2000, 2050, 2051, 2052, 2054, 2056, 2057, 2058, 2059, 2064,
+    ]));
+    // The second cell is empty. The next 0x07 ends the row.
+    for i in [2, 7] {
+        page[40 + 13 * i] = 100;
+    }
+    page[200..206].copy_from_slice(&[3, 0, 0, 0x17, 0x24, 1]);
+    // Two nested cells, followed by an inner row with both flags.
+    for i in [3, 4] {
+        page[40 + 13 * i] = 110;
+    }
+    page[220..226].copy_from_slice(&[3, 0, 0, 0x4b, 0x24, 1]);
+    page[40 + 13 * 5] = 120;
+    page[240..250].copy_from_slice(&[0, 4, 0, 0, 0x4b, 0x24, 1, 0x4c, 0x24, 1]);
+    (word, table)
+}
+
+#[test]
+fn empty_cells_nested_tables_and_the_following_paragraph_keep_their_boundaries() {
+    let (word, table) = table_document();
+    let result = read(&word, &table).unwrap();
+    assert_eq!(result.text, "A\t\t\nB\tC\t\n\t\nDone\n");
+    assert!(result.warnings.is_empty());
+}
+
+#[test]
+fn an_invalid_formatting_page_does_not_destroy_the_text_or_invent_a_row() {
+    let (mut word, table) = table_document();
+    word[3583] = 30;
+    let result = read(&word, &table).unwrap();
+    assert_eq!(result.text, "A\t\t\tB\nC\n\n\t\tDone\n");
+    assert!(!result.warnings.is_empty());
+}
+
+#[test]
+fn edits_can_set_or_cancel_a_row_at_the_end_of_a_unicode_piece() {
+    for (prm, end) in [(0x0132, "\n"), (0x0032, "\t"), (1, "\n")] {
+        let mut word = header([3, 0, 0, 0, 0, 0, 0]);
+        word[2048..2054].copy_from_slice(&[b'X', 0, 7, 0, 7, 0]);
+        let mut clx = vec![1, 3, 0, 0x17, 0x24, 1];
+        let mut pc = pieces(&[2, 3], &[2048, 2052]);
+        short(&mut pc, 31, prm);
+        clx.extend(pc);
+        let mut table = vec![];
+        record(&mut word, &mut table, 33, &clx);
+        assert_eq!(read(&word, &table).unwrap().text, format!("X\t{end}"));
+    }
+}
+
+#[test]
+fn table_separators_obey_output_and_work_limits() {
+    let (word, table) = table_document();
+    let header = Header::read(&word).unwrap();
+    let mut budget = Budget::default();
+    budget.remaining.work = 120;
+    assert!(matches!(
+        header.extract(&table, &mut budget),
+        Err(Error::Limit(_))
+    ));
+    let mut budget = Budget::default();
+    budget.remaining.output_bytes = 15;
+    assert!(matches!(
+        header.extract(&table, &mut budget),
+        Err(Error::Limit(_))
+    ));
+}
+
+#[test]
+fn a_table_property_inside_an_operand_is_not_a_row_flag() {
+    let (mut word, table) = table_document();
+    // A six-byte property list with three payload bytes resembling a row flag.
+    word[3272..3282].copy_from_slice(&[0, 4, 0, 0, 0x4d, 0xc6, 3, 0x17, 0x24, 1]);
+    let result = read(&word, &table).unwrap();
+    assert_eq!(result.text, "A\t\t\tB\tC\t\n\t\tDone\n");
+    assert!(result.warnings.is_empty());
+    // An invalid length must not cause a scan for those same bytes.
+    word[3278] = 4;
+    let damaged = read(&word, &table).unwrap();
+    assert_eq!(damaged.text, result.text);
+    assert_eq!(damaged.warnings.len(), 1);
+}
+
+#[test]
+fn an_unindexed_return_inside_a_paragraph_keeps_its_line_break() {
+    let (mut word, table) = table_document();
+    word[2052] = 13;
+    let result = read(&word, &table).unwrap();
+    assert_eq!(result.text, "A\t\t\n\n\tC\t\n\t\nDone\n");
+    assert!(result.warnings.is_empty());
+}

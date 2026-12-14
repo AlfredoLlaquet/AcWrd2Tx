@@ -17,6 +17,8 @@ use crate::cfb::Compound;
 use crate::text::Text;
 use crate::{Budget, Document, Error, Format, Result};
 
+mod tables;
+
 #[cfg(test)]
 mod tests;
 
@@ -35,6 +37,7 @@ pub(crate) fn parse(
 const PAIRS_START: usize = 154;
 const FOOTNOTES: usize = 3;
 const HEADERS: usize = 11;
+const PARAGRAPH_PAGES: usize = 13;
 const COMPLEX_FILE_INFORMATION: usize = 33;
 const ENDNOTES: usize = 47;
 const TEXT_BOXES: usize = 56;
@@ -153,7 +156,9 @@ impl<'a> Header<'a> {
         // Section 2.3 requires one additional, undisplayed paragraph mark
         // whenever there is a secondary part. No story includes that mark.
         let guard = usize::from(self.total > self.lengths[0]);
-        let mut pieces = Pieces::read(self, clx, self.total + guard, budget)?;
+        let paragraphs =
+            tables::Paragraphs::read(self.record(table, PARAGRAPH_PAGES), budget, &mut text)?;
+        let mut pieces = Pieces::read(self, clx, self.total + guard, paragraphs, budget)?;
         pieces.emit(0, self.lengths[0], &mut text, budget)?;
         let mut start = self.lengths[0];
         let parts = [
@@ -259,6 +264,8 @@ struct Pieces<'a> {
     positions: &'a [u8],
     descriptors: &'a [u8],
     index: usize,
+    paragraphs: tables::Paragraphs<'a>,
+    property_groups: &'a [u8],
 }
 
 impl<'a> Pieces<'a> {
@@ -266,10 +273,12 @@ impl<'a> Pieces<'a> {
         header: &Header<'a>,
         mut clx: &'a [u8],
         expected: usize,
+        paragraphs: tables::Paragraphs<'a>,
         budget: &mut Budget<'_>,
     ) -> Result<Self> {
         // Clx contains zero or more Prc formatting records and a single Pcdt.
         // Respect their sizes even when a property contains the byte 0x02.
+        let groups = clx;
         while clx.first() == Some(&1) {
             let size = usize::from(u16le(clx, 1)?);
             if size > 0x3fa2 {
@@ -296,6 +305,8 @@ impl<'a> Pieces<'a> {
             positions,
             descriptors,
             index: 0,
+            paragraphs,
+            property_groups: &groups[..groups.len() - clx.len()],
         };
         // Validate even the ranges skipped by the output policy. No partial
         // result can escape after a later descriptor fails validation.
@@ -348,15 +359,16 @@ impl<'a> Pieces<'a> {
             // only a suffix, a prefix or a middle section of that piece.
             let stop = to.min(end);
             let skip = from.checked_sub(start).ok_or(BAD_PIECES)?;
-            let bytes = range(self.word, offset + skip * width, (stop - from) * width)?;
-            if width == 1 {
-                text.compressed(bytes, budget)?;
-            } else {
-                let units = bytes
-                    .chunks_exact(2)
-                    .map(|pair| u16::from_le_bytes([pair[0], pair[1]]));
-                text.utf16(units, budget)?;
-            }
+            let physical = offset + skip * width;
+            let run = tables::Run {
+                word: self.word,
+                bytes: range(self.word, physical, (stop - from) * width)?,
+                start: physical,
+                width,
+                modifier: u16le(self.descriptors, self.index * 8 + 6)?,
+                property_groups: self.property_groups,
+            };
+            self.paragraphs.emit(run, text, budget)?;
             from = stop;
             if stop == end {
                 self.index += 1;

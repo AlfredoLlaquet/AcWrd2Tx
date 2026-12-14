@@ -24,6 +24,10 @@ cc -std=c11 -I"$prefix/include" tests/consumer.c "$prefix/lib/libacwrd2tx.a" "$@
 c++ -std=c++17 -I"$prefix/include" examples/search.cpp -L"$prefix/lib" -Wl,-rpath,"$prefix/lib" -lacwrd2tx -o "$work/search"
 "$work/shared" "$work/example.doc" "$work/expected.txt"
 "$work/static" "$work/example.doc" "$work/expected.txt"
+for linkage in shared static; do
+    "$work/$linkage" "$work/table.doc" "$work/table.txt"
+done
+"$work/search" "$work/table.doc" "$(printf 'Three\t\nNext')" | grep -Fx 'Found at byte 10.'
 for query in 'Café' 'Català' 'España' 'سلام' 'שלום' '東京' '🌎'; do
     "$work/search" "$work/example.doc" "$query"
 done

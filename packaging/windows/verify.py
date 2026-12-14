@@ -21,10 +21,12 @@ if __name__ == "__main__":
     check([program, "-"], input=example.read_bytes(), expected_output=expected)
     for name in ("shared.exe", "static.exe"):
         check([Path(name).resolve(), example, "expected.txt"])
+        check([Path(name).resolve(), "table.doc", "table.txt"])
     search = Path("search.exe").resolve()
+    check([search, "table.doc", "Three\t\nNext"], expected_output=b"Found at byte 10.\r\n")
     for word in ("Café", "Català", "España", "سلام", "שלום", "東京", "🌎"):
         offset = expected.index(word.encode("utf-8"))
         check([search, example, word], expected_output=f"Found at byte {offset}.\r\n".encode())
     for word in ("OBSOLETE", "HYPERLINK"):
         check([search, example, word], expected_status=1)
-    print("Both input methods, both C libraries and all nine C++ searches passed.")
+    print("Both input methods, both C libraries and all ten C++ searches passed.")

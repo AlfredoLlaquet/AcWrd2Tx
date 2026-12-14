@@ -178,7 +178,7 @@ def check_stories(folder, cli, reuse):
     recovered = offline([cli, document], 5)
     body = recovered.stdout.decode("utf-8")
     ordered = [
-        "Key and lock.", "Look over here.", "North\tSouth\t", "Closing\nline",
+        "Key and lock.", "Look over here.", "North\tSouth\t\n", "Closing\nline",
         "Bottom of page", "Header — sky", "Footer — grass", "End of document", "In the box",
     ]
     position = 0

@@ -6,11 +6,11 @@ The [0.0.1 release](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/tag/v0.0
 
 | Assignment | Evidence and state of the investigation | What still needs checking |
 | --- | --- | --- |
-| Coordinator | The original reader passed 56 Rust tests, 79 portable examples and 40 command-line cases on Debian 13. | Repeat the known-text tests, review changes and verify the installed distributions. |
-| Public collections | The [original inventory](corpus.md) identifies 144 files from eight sources. The new survey is under way. | Reconcile every candidate with the old hashes and document the Govdocs1 trial. |
-| Classic Macintosh | The archived ZIP matched the recorded digest. An independent decoder read all 200 BinHex entries and found 25 nonempty resource forks. | Check both forks, duplicates, versions and extraction results after the split. |
-| Accuracy | The original comparison records 106 pairs, including 47 substantial disagreements. | Reproduce them and account for each difference before using new evidence to judge either reader. |
-| Independent verification | The previous evaluation covered only compound documents. | Group related new files and reserve independent cases before any reader author sees them. |
+| Coordinator | The original reader passed 56 Rust tests, 79 portable examples and 40 command-line cases on Debian 13. | The 82 exact comparisons, 164 searches and nine passages passed again. Verify the complete distributions after integrating the reader changes. |
+| Public collections | The [original inventory](corpus.md) identifies 144 files from eight sources. A first Govdocs1 range request for ten files yielded ten distinct later Word headers. | The first 1,634 entries included 64 candidates from before Word 97, warranting a larger sample. Check the inventory, variety and languages. |
+| Classic Macintosh | The archived ZIP matched the recorded digest. An independent decoder read all 200 BinHex entries and found 25 nonempty resource forks. | Both decoders agree. All 200 data forks are distinct, including 67 fast saves. Test the final reader on the 47 reserved files. |
+| Accuracy | We reproduced the original 144 results, including 106 pairs and 47 substantial disagreements. [Table tests](tables.md) explain changes in 33 documents. | Complete the individual dispositions and compare both versions on the expanded collection. |
+| Independent verification | The verifier divided the Macintosh archive into 60 groups and set aside 47 documents. | Check the remaining collections for relatives and freeze the comparison rules. |
 | DOS and Xenix | [Earlier findings](early.md) leave the oldest products and later DOS layouts open. The follow-up is pending. | Check the version evidence, save layouts, code pages and notes. |
 | Early Windows and OS/2 | The first three Windows specimens are ordinary saves. The follow-up is pending. | Seek fast saves and independent evidence for the proposed OS/2 identifier. |
 | Word 6 and 95 | The [earlier investigation](word6.md) left four Japanese positions unresolved. The follow-up is pending. | Check revision 103, complex edits, inherited styles and regional encodings. |
