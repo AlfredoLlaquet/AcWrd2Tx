@@ -176,3 +176,11 @@ Run 49192197158 passed all six installation jobs for `9a7af179c3c49079fa46ad36b2
 ### December 14, 2026. AcWrd2Tx 0.0.2 publication
 
 [Run 49193802047](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49193802047) builds `03b783b78f7e54725a306cde1a0c074f327fd8c1`. Check all six installations, then inspect the publication job. Verify the draft, immutable release, tag, six downloads and checksums before advancing the default branch. Never move or replace a published tag or asset.
+
+### December 14, 2026. Verified publication and promotion of 0.0.2
+
+[Run 49193802047](https://github.com/AlfredoLlaquet/AcWrd2Tx/actions/runs/49193802047) passed all seven jobs. FreeBSD 15.1, OpenBSD 8.0, Ubuntu 24.04, macOS 15, Windows Server 2025 x64 and Windows 11 on Arm agreed on 121 portable cases and 25 historical cases, including four expected refusals. The five build systems passed their installed C and C++ checks. The publication job compared the complete draft with the tested packages, published [v0.0.2](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/tag/v0.0.2) and verified that GitHub marked the release immutable.
+
+We downloaded all five packages and [SHA256SUMS](https://github.com/AlfredoLlaquet/AcWrd2Tx/releases/download/v0.0.2/SHA256SUMS) independently through the guide. All six matched GitHub’s digests. The SHA-256 digest of the checksum list was `159ae3df1e8651c4b27ea8df75b58e4370986821d63b727fd15e401b62a8a0a2`. The tagged source matched all 158 files in the tested tree. We checked the files inside the FreeBSD, OpenBSD and Ubuntu packages and tested the Ubuntu download on the [11,619 distinct inputs](https://github.com/AlfredoLlaquet/AcWrd2Tx/blob/v0.0.2/docs/comparison.md). Every output digest, status, length and diagnostic message matched the reviewed build.
+
+Only then did we fast-forward the default branch. The two remote branch tips and the new tag all resolved to `03b783b78f7e54725a306cde1a0c074f327fd8c1`. The published guide matched the reviewed copy. Version 0.0.1 remained immutable at `375e213dbb78f38289f0f97ecdb510aaef38b516` with its original downloads. Publication is complete. The [research register](https://github.com/AlfredoLlaquet/AcWrd2Tx/blob/v0.0.2/docs/investigations.md) identifies the remaining limitations.
