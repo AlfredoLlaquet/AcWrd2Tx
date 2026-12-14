@@ -197,3 +197,9 @@ Both readers reproduced all 144 public measurements, including all 106 paired ou
 Hold the platform builds until the historical readers and research reports are ready. Keep the 0.0.1 release intact. The next steps are the remaining version investigations, the full comparison and independent tests, then the five installed distributions and publication checks.
 
 The verifier prepared `corpus/reserve.py` to keep related editions on the same side of each comparison. [Evaluation rules](docs/evaluation.md) record the Macintosh split and exact text conventions. The verifier prepared 15 historical examples and three exported tables with expected answers before testing the candidate reader. The original program matched the 15 historical answers and missed all three table answers. Complete the split of the larger collection before examining any of its texts.
+
+### Accounting for the 106 reader comparisons
+
+`corpus/review.tsv` records each of the 47 substantial disagreements and the other 59 comparisons. The [case review](docs/disagreements.md) explains the evidence and uncertainty. `tools/review.py` reproduces the old results and compares new output in separate offline processes. `tools/review_writer.py` counts the structures that Writer imported in all 112 unencrypted compound files. The counts in `corpus/review-writer.tsv` exclude document text. Keep the saved comparisons private.
+
+The first new split contains 7,793 research inputs and 3,297 reserved inputs, separate from the 200 Macintosh data forks. The verifier is checking the new demonstration disks separately. Investigate the two additional Macintosh compound headers, the historical readers and unresolved character values before freezing the program and comparing the expanded collection. GitHub's repository settings showed “Enable release immutability” checked. We changed no settings.

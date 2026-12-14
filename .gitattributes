@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# A final tab in a data row denotes an empty column.
+*.tsv whitespace=-blank-at-eol

@@ -1,0 +1,113 @@
+name	status	table	table-row	table-cell	covered-table-cell	header	footer	list-item	note	image	text-box	deletion	paragraph_characters	different_positions
+opf-09.doc	exported	0	0	0	0	0	0	0	0	0	0	0	235	0
+opf-10.doc	exported	0	0	0	0	0	0	0	0	0	0	0	232	0
+opf-12.doc	exported	0	0	0	0	1	1	0	0	0	0	0	4469	
+opf-13.doc	exported	0	0	0	0	0	0	0	0	0	0	0	4468	0
+poi-Bug33519.doc	exported	3	29	145	0	0	0	12	0	0	0	0	4338	
+poi-Bug46220.doc	exported	2	3	6	0	1	1	0	0	4	0	0	143	
+poi-Bug51890.doc	exported	12	20	23	1	0	0	5	0	8	0	0	6426	
+poi-Bug60936.doc	exported	0	0	0	0	0	0	0	0	0	0	0	23	1
+poi-HeaderFooterUnicode.doc	exported	0	0	0	0	1	1	0	0	0	0	0	403	
+poi-HeaderWithMacros.doc	exported	0	0	0	0	1	1	0	0	0	0	0	22	
+poi-SampleDoc.doc	exported	0	0	0	0	0	0	0	0	0	0	0	137	
+poi-SimpleHeadThreeColFoot.doc	exported	0	0	0	0	1	1	0	0	0	0	0	225	
+poi-SimpleMacro.doc	exported	0	0	0	0	0	0	0	0	0	0	0	41	0
+poi-WithArtShapes.doc	exported	0	0	0	0	0	0	0	0	0	0	0	66	
+poi-Word6.doc	exported	0	0	0	0	0	0	0	0	0	0	0	44	0
+poi-Word6_sections.doc	exported	0	0	0	0	0	0	0	0	0	0	0	41	
+poi-Word6_sections2.doc	exported	0	0	0	0	1	1	0	0	0	0	0	3778	
+poi-Word95.doc	exported	0	0	0	0	0	0	0	0	0	0	0	143	0
+poi-capitalized.doc	exported	0	0	0	0	0	0	0	0	0	0	0	36	0
+poi-empty.doc	exported	0	0	0	0	0	0	0	0	0	0	0	1	0
+poi-endingnote.doc	exported	0	0	0	0	0	0	0	1	0	0	0	61	
+poi-equation.doc	exported	0	0	0	0	0	0	0	0	1	0	0	382	
+poi-footnote.doc	exported	0	0	0	0	0	0	0	2	0	0	0	177	
+poi-hyperlink.doc	exported	0	0	0	0	0	0	0	0	0	0	0	40	0
+poi-innertable.doc	exported	2	5	13	0	0	0	0	0	0	0	0	29	
+poi-o_kurs.doc	exported	0	0	0	0	1	1	7	0	0	1	0	5144	
+poi-ob_is.doc	exported	0	0	0	0	1	1	68	0	0	2	0	39288	
+poi-page-break.doc	exported	0	0	0	0	0	0	0	0	0	0	0	14	0
+poi-picture.doc	exported	0	0	0	0	0	0	0	0	2	0	0	1796	
+poi-rasp.doc	exported	2	2	4	0	0	0	0	0	0	0	0	1640	
+poi-simple-table.doc	exported	1	2	6	0	0	0	0	0	0	0	0	237	
+poi-simple.doc	exported	0	0	0	0	0	0	0	0	0	0	0	48	0
+poi-test-fields.doc	exported	0	0	0	0	1	1	0	2	0	2	0	462	
+poi-testRangeDelete.doc	exported	0	0	0	0	0	0	0	0	0	0	0	438	
+poi-testRangeInsertion.doc	exported	0	0	0	0	0	0	0	0	0	0	0	264	0
+poi-testRangeReplacement.doc	exported	0	0	0	0	0	0	0	0	0	0	0	413	
+poi-watermark.doc	exported	0	0	0	0	1	1	0	0	0	0	0	1197	
+poi-word95err.doc	exported	4	48	218	468	0	0	0	0	0	0	0	3192	
+sembiance-00.doc	exported	3	22	70	0	1	0	5	0	3	0	0	41597	
+sembiance-02.doc	exported	0	0	0	0	0	0	0	0	4	0	0	2947	
+sembiance-03.doc	exported	4	22	59	0	0	1	0	0	0	1	0	33477	
+sembiance-05.doc	exported	2	2	4	0	2	1	43	0	2	0	0	24534	
+sembiance-07.doc	exported	31	83	175	0	2	1	67	0	130	0	0	91903	
+sembiance-08.doc	exported	0	0	0	0	0	0	0	0	0	0	0	228	
+sembiance-09.doc	exported	0	0	0	0	0	0	0	0	0	0	0	3851	0
+sembiance-10.doc	exported	2	48	225	18	0	1	63	0	42	1	0	272669	
+sembiance-11.doc	exported	0	0	0	0	0	1	48	0	1	7	54	53676	
+sembiance-12.doc	exported	0	0	0	0	0	0	0	0	3	0	0	2541	
+sembiance-13.doc	exported	0	0	0	0	0	0	0	0	3	0	0	2541	
+sembiance-14.doc	exported	0	0	0	0	0	3	20	0	4	0	0	3567	
+sembiance-19.doc	exported	0	0	0	0	0	0	0	0	0	0	0	1756	4
+sembiance-20.doc	exported	0	0	0	0	0	0	4	0	0	0	0	589	
+sembiance-21.doc	exported	0	0	0	0	0	0	0	0	0	0	0	80788	
+sembiance-22.doc	exported	0	0	0	0	0	1	0	0	0	0	0	17521	
+itu-tunis6-es.doc	exported	2	17	32	12	1	1	0	2	4	1	0	78251	
+itu-tunis6-zh.doc	exported	2	26	50	20	1	1	50	2	3	0	0	18928	
+itu-tunis7-ar.doc	exported	1	4	8	8	1	1	0	0	4	1	0	14841	
+itu-tunis7-fr.doc	exported	1	6	9	15	1	1	0	0	4	1	0	20799	
+itu-tunis7-ru.doc	exported	1	6	10	20	1	1	2	0	4	1	0	19786	
+lo-export-arabic-zero-numbering.doc	exported	0	0	0	0	0	0	1	0	0	0	0	2	0
+lo-export-commented-table.doc	exported	1	1	2	0	0	0	0	0	0	0	0	88	
+lo-export-comments-nested.doc	exported	0	0	0	0	0	0	0	0	0	0	0	269	
+lo-export-continuous-sections.doc	exported	0	0	0	0	0	0	0	0	0	0	0	27	0
+lo-export-gutter-left.doc	exported	0	0	0	0	0	0	0	0	0	0	0	27	0
+lo-export-gutter-top.doc	exported	0	0	0	0	0	0	0	0	0	0	0	28	0
+lo-export-rtl-gutter.doc	exported	0	0	0	0	0	0	0	0	0	0	0	6	0
+lo-export-tdf112074_RTLtableJustification.doc	exported	1	2	4	0	0	0	0	0	0	0	0	55	
+lo-export-tdf112618_textbox_no_bg.doc	exported	0	0	0	0	0	0	0	0	0	1	0	58	
+lo-export-tdf118375_240degClockwise.doc	exported	0	0	0	0	0	0	0	0	0	0	0	20	
+lo-export-tdf120225_textControlCrossRef.doc	exported	0	0	0	0	1	1	0	0	0	0	0	45	
+lo-export-tdf122429_header.doc	exported	0	0	0	0	1	0	0	2	1	0	0	3131	
+lo-export-tdf127166_prstDash_Word97.doc	exported	0	0	0	0	0	0	0	0	0	0	0	229	
+lo-export-tdf139495_tinyHeader.doc	exported	0	0	0	0	1	1	0	0	0	2	0	547	
+lo-export-tdf141649_conditionalText.doc	exported	0	0	0	0	1	1	0	0	0	0	0	11	
+lo-export-tdf147861_customField.doc	exported	0	0	0	0	1	1	0	0	0	0	0	53	
+lo-export-tdf148380_createField.doc	exported	0	0	0	0	1	0	0	0	0	0	0	38	
+lo-export-tdf150197_anlv2ListFormat.doc	exported	0	0	0	0	0	0	11	0	0	0	0	147	0
+lo-export-tdf151548_formFieldMacros.doc	exported	0	0	0	0	0	0	0	0	0	0	0	134	
+lo-export-tdf164800_hiddenPara.doc	exported	2	2	4	0	0	1	0	0	0	1	0	146	
+lo-export-tdf36117_verticalAdjustment.doc	exported	0	0	0	0	0	0	0	0	0	2	0	2650	
+lo-export-tdf36711_inlineFrames.doc	exported	0	0	0	0	1	1	0	0	0	3	0	2670	
+lo-export-tdf38778_properties_in_run_for_field.doc	exported	0	0	0	0	0	0	0	0	0	0	0	3	0
+lo-export-tdf79738_footerLineNumbering.doc	exported	0	0	0	0	0	1	1	0	0	0	0	26	
+lo-export-tdf80635_marginRightRTL.doc	exported	1	2	4	0	0	0	0	0	0	1	0	583	
+lo-export-tdf98620_rtlJustify.doc	exported	0	0	0	0	0	0	0	0	0	0	0	14	0
+lo-import-bnc875715.doc	exported	0	0	0	0	2	2	0	0	0	0	0	335	
+lo-import-changes-in-footnote.doc	exported	0	0	0	0	0	0	0	1	0	0	1	443	
+lo-import-floating-table-section-columns.doc	exported	1	1	2	0	0	0	0	0	0	1	0	161	
+lo-import-image-lazy-read-0size.doc	exported	0	0	0	0	0	0	0	0	2	0	0	32	
+lo-import-image-lazy-read.doc	exported	0	0	0	0	0	0	0	0	1	0	0	16	
+lo-import-n816593.doc	exported	2	2	4	0	0	0	0	0	0	1	0	151	
+lo-import-tdf106799.doc	exported	2	4	10	6	0	0	0	0	0	0	0	17	
+lo-import-tdf120761_zOrder.dot	exported	0	0	0	0	1	1	0	0	2	1	0	1	
+lo-import-tdf121734.doc	exported	1	1	2	0	0	0	0	0	0	1	0	114	
+lo-import-tdf122425_1.doc	exported	0	0	0	0	1	1	0	0	0	2	0	1	
+lo-import-tdf124601.doc	exported	1	3	12	3	0	0	0	0	2	1	0	669	
+lo-import-tdf125281.doc	exported	0	0	0	0	0	0	0	0	2	0	0	26	
+lo-import-tdf127048.doc	exported	0	0	0	0	0	0	0	0	0	0	0	1	0
+lo-import-tdf160301.doc	exported	0	0	0	0	0	0	0	0	0	0	0	66	0
+wipo-01-ar.doc	exported	2	10	20	6	1	0	0	0	1	0	0	7568	
+wipo-02-ru.doc	exported	358	361	363	4	3	3	350	4	1	0	0	479682	
+wipo-03-es.doc	exported	1	3	5	4	3	2	0	0	1	11	0	209688	
+wipo-04-zh.doc	exported	1	3	7	5	1	1	0	0	1	0	0	1718	
+wipo-05-fr.doc	exported	1	3	5	4	4	4	31	6	2	11	0	49851	
+wipo-06-ar.doc	exported	1	3	6	6	1	0	0	0	1	0	0	1786	
+wipo-07-ru.doc	exported	3	15	29	4	3	2	0	0	1	0	0	17937	
+wipo-08-zh.doc	exported	1	3	7	5	2	2	50	2	1	0	0	6844	
+wipo-10-ar.doc	exported	1	3	6	6	1	0	0	2	1	0	0	31562	
+wipo-11-es.doc	exported	1	3	5	4	1	0	0	0	1	0	0	31410	
+wipo-12-zh.doc	exported	1	3	7	5	2	2	0	3	1	0	0	3539	
+wipo-13-ru.doc	exported	1	3	5	4	3	2	0	0	3	2	0	9696	
+wipo-14-fr.doc	exported	2	11	21	4	1	0	14	0	1	0	0	670622	

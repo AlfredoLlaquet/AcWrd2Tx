@@ -1,0 +1,107 @@
+name	group	letter_and_digit_span	disposition	evidence
+dos-00.doc	Substantial	137 to 541 and 598	Reference reader	The header selects code page 437. Independent decoding of the text range reproduces the letters and digits of AcWrd2Tx with 437 and of Antiword with 850. The differences recur in three character runs.
+dos-01.doc	Substantial	34 to 19935 and 19938	Mixed	Antiword inserts one picture label. After removing that label, its letters and digits follow code page 850. The file specifies 437 and AcWrd2Tx follows it, including 12 Greek letters.
+dos-02.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+dos-03.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+dos-04.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+mac-00.doc	Substantial	0 to 5022 and 5046	Output policy	Antiword adds eight picture labels. Without those labels the letter and digit sequences coincide. The separate Macintosh reader puts the heading first. A private font character remains uncertain.
+mac-03.doc	Substantial	2749 to 70879 and 71122	Mixed	Antiword adds 81 picture labels and prints a question mark in brackets 17 times. Removing the picture labels reconciles the letters and digits. The separate Macintosh reader renders two registered marks as diamonds and selects fewer running heads. The intended glyphs need confirmation.
+mac-07.doc	Substantial	0 to 85044 and 85143	Output policy	The 33 extra picture labels in Antiword explain its 99 additional letters. The separate Macintosh reader agrees with AcWrd2Tx after the spacing check.
+mac-08.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+mac-09.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+mac-10.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+opf-09.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+opf-10.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+opf-12.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+opf-13.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+poi-Bug33519.doc	Substantial	501 to 608 and 548	Mixed	Antiword omits two rows. Writer and AcWrd2Tx agree on 32 and 28 letters and digits at positions 501 and 580. AcWrd2Tx used tabs after rows as well as cells.
+poi-Bug46220.doc	Substantial	47 to 93 and 74	Mixed	Antiword adds three picture labels and omits the final 28 letters and digits. Writer finds a header and footer and a page number. AcWrd2Tx also used tabs after table rows.
+poi-Bug51890.doc	Substantial	0 to 4704 and 4746	Mixed	Antiword adds 14 picture labels. Removing them reconciles the letters and digits. Writer finds nested tables. AcWrd2Tx confused both outer rows and inner cells with other boundaries.
+poi-HeaderFooterUnicode.doc	Other	307 to 379 and 307	Output policy	AcWrd2Tx includes 72 more letters and digits after the body. Writer identifies a header and footer.
+poi-HeaderWithMacros.doc	Other	16 to 59 and 16	Output policy	AcWrd2Tx includes 43 more letters and digits after the body. Writer identifies a header and footer.
+poi-SampleDoc.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+poi-SimpleHeadThreeColFoot.doc	Other	169 to 229 and 169	Output policy	AcWrd2Tx includes 60 more letters and digits after the body. Writer identifies a header and footer.
+poi-SimpleMacro.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+poi-Word6_sections2.doc	Other	3033 to 3061 and 3033	Output policy	AcWrd2Tx also returns a saved file name from the running text. Writer identifies both a header and footer.
+poi-capitalized.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+poi-empty.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+poi-innertable.doc	Substantial	5 to 11 and 11	Mixed	Writer and AcWrd2Tx agree on all 14 letters and digits. Antiword moves one cell ahead of the four inner cells and the following text. AcWrd2Tx lost the distinction between inner cells and rows.
+poi-o_kurs.doc	Substantial	2323 to 4316 and 4284	Output policy	Antiword supplies list numbers 1 through 7. Writer finds seven list items. AcWrd2Tx includes the page number and saved file name from the running text. Writer recalculates those fields on import.
+poi-ob_is.doc	Substantial	31291 to 31341 and 31291	Output policy	AcWrd2Tx adds 50 letters and digits before the last 409. The header and footer include a saved file name. Writer recalculates that field. AcWrd2Tx also retains 222 discretionary hyphens.
+poi-picture.doc	Other	0 to 0 and 3	Output policy	A single picture label at the start in Antiword accounts for all extra letters.
+poi-rasp.doc	Other	same	Mixed	Antiword adds 18 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+poi-simple-table.doc	Other	same	Mixed	Antiword adds 8 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+poi-simple.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+poi-test-fields.doc	Substantial	36 to 127 and 117	Output policy	Antiword supplies four note labels. Removing them leaves a 14-character gap in the letters and digits where AcWrd2Tx returns saved page and file name fields. Writer identifies two notes, a header, a footer and two text boxes.
+poi-watermark.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+poi-word2.doc	Other	4030 to 4247 and 4030	Output policy	AcWrd2Tx includes 217 additional letters and digits at the end. The Windows header allocates 311 bytes for headers and footers.
+poi-word95err.doc	Substantial	0 to 2405 and 2394	Reference reader	Writer and AcWrd2Tx agree after removing spacing, including 1,952 Cyrillic letters. Character set 204 in the font records supports that reading. Antiword renders accented Latin characters and rearranges table text.
+sembiance-00.doc	Substantial	3080 to 31742 and 31718	Output policy	Removing three picture labels leaves the full Antiword letter and digit sequence followed by 33 more characters in AcWrd2Tx. Writer finds three pictures, a header and a page field.
+sembiance-01.doc	Other	0 to 0 and 3	Output policy	A single picture label at the start in Antiword accounts for all extra letters.
+sembiance-02.doc	Substantial	535 to 1203 and 1209	Output policy	Removing two Antiword picture labels reconciles the letters and digits. Writer finds two frames with images.
+sembiance-03.doc	Other	26271 to 26272 and 26271	Output policy	AcWrd2Tx also returns the page digit in the footer that Writer identifies. Antiword draws borders around tables.
+sembiance-05.doc	Substantial	2777 to 19032 and 18875	Output policy	Writer identifies the apparent accented letter as a list bullet. Antiword renders eight such labels, numbering and a picture marker. AcWrd2Tx also returns the stored headings at the end.
+sembiance-06.doc	Other	2261 to 2286 and 2261	Output policy	AcWrd2Tx includes 25 additional letters and digits at the end. The Windows header allocates 70 bytes for headers and footers.
+sembiance-07.doc	Substantial	271 to 71924 and 72276	Mixed	Antiword adds 67 picture labels and many numbers. In nine table rows, the text runs in the same order in Writer and AcWrd2Tx but breaks apart in Antiword. The stored page heading appears at the end in AcWrd2Tx.
+sembiance-09.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+sembiance-10.doc	Substantial	0 to 203000 and 203190	Mixed	Writer finds 63 list items and a footer with a page number. Antiword adds numbering and 22 picture labels, then interleaves cells. Five entire rows occur in Writer order in AcWrd2Tx. The final page number is absent in Antiword.
+sembiance-11.doc	Substantial	84 to 25150 and 25105	Output policy	Antiword adds one picture label and two list digits. AcWrd2Tx retains two footer variants. Writer also detects 54 tracked deletions. The comparison does not certify the text after accepting edits.
+sembiance-12.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+sembiance-13.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+sembiance-14.doc	Substantial	2339 to 2762 and 2761	Unresolved	Antiword adds a digit before a heading. AcWrd2Tx returns two page numbers at the end. Writer identifies three footers, but the origin of the single extra heading digit remains uncertain.
+sembiance-19.doc	Substantial	0 to 1512 and 1604	Mixed	Antiword treats Japanese codes as Unicode. Writer agrees with AcWrd2Tx on 1,752 of 1,756 positions. Writer returns yen signs at the four positions where AcWrd2Tx reports an unknown character. The original glyph is unverified.
+sembiance-21.doc	Other	same	Output policy	AcWrd2Tx retains four discretionary hyphens. Removing them and spacing reconciles the remaining characters.
+sembiance-22.doc	Substantial	0 to 14844 and 15953	Reference reader	All 14,842 letters and digits in the Writer body match the start of the AcWrd2Tx result. AcWrd2Tx then returns two footer digits. Antiword interprets the Japanese code values as Unicode and inserts 27 picture labels.
+itu-tunis6-es.doc	Substantial	0 to 63914 and 64000	Mixed	Antiword interleaves two table rows and interrupts a word in the second footnote with unrelated characters. Writer confirms the uninterrupted word and both rows in AcWrd2Tx order. AcWrd2Tx also used tabs after rows.
+itu-tunis6-zh.doc	Substantial	0 to 17164 and 17011	Mixed	Antiword adds three picture labels, lettered list markers and note numbers. Writer finds 50 list items, two notes and running text. AcWrd2Tx includes the saved running text but used tabs after rows.
+itu-tunis7-ar.doc	Substantial	0 to 11807 and 11717	Mixed	Removing three picture labels leaves only the last 99 letters and digits in AcWrd2Tx unmatched. Writer finds a header and footer. AcWrd2Tx used tabs after rows.
+itu-tunis7-fr.doc	Substantial	0 to 16580 and 16559	Mixed	Removing three picture labels leaves only the last 30 letters and digits in AcWrd2Tx unmatched. Writer finds a header and footer. AcWrd2Tx used tabs after rows.
+itu-tunis7-ru.doc	Substantial	0 to 16314 and 16117	Mixed	Antiword adds four picture labels and list numbers 30 and 31. Writer finds two list items and running text. AcWrd2Tx returns the running text but used tabs after rows.
+lo-export-commented-table.doc	Other	same	Mixed	Antiword adds 3 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-export-comments-nested.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-continuous-sections.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-gutter-left.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-gutter-top.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-rtl-gutter.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-tdf112074_RTLtableJustification.doc	Other	same	Mixed	Antiword adds 6 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-export-tdf112618_textbox_no_bg.doc	Other	same	Output policy	Antiword inserts a 23-character divider. Writer identifies a text box. Other characters agree after the spacing check.
+lo-export-tdf118375_240degClockwise.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+lo-export-tdf120225_textControlCrossRef.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-tdf122429_header.doc	Substantial	46 to 2368 and 2372	Output policy	Removing Antiword’s two note numbers at their references and again at the notes reconciles the letters and digits. Writer finds two notes.
+lo-export-tdf127166_prstDash_Word97.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-export-tdf139495_tinyHeader.doc	Other	442 to 453 and 442	Output policy	AcWrd2Tx includes 11 more letters and digits after the body. Writer identifies a header and footer.
+lo-export-tdf141649_conditionalText.doc	Other	19 to 65 and 19	Output policy	AcWrd2Tx includes 46 more letters and digits after the body. Writer identifies a header and footer.
+lo-export-tdf147861_customField.doc	Other	45 to 160 and 45	Output policy	AcWrd2Tx includes 115 more letters and digits after the body. Writer identifies a header and footer.
+lo-export-tdf150197_anlv2ListFormat.doc	Substantial	27 to 87 and 96	Output policy	Antiword numbers nine lines consecutively. AcWrd2Tx retains just the numbers typed in the paragraphs. Writer recognizes a nested list.
+lo-export-tdf151548_formFieldMacros.doc	Substantial	21 to 35 and 44	Output policy	Three Antiword picture labels account for all nine extra letters. Writer identifies form controls in these positions. Neither output tests the behavior of those controls.
+lo-export-tdf164800_hiddenPara.doc	Other	same	Mixed	Antiword adds 6 vertical bars and a 23-character divider. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-export-tdf36117_verticalAdjustment.doc	Other	same	Output policy	Antiword inserts a 23-character divider. Writer identifies a text box. Other characters agree after the spacing check.
+lo-export-tdf36711_inlineFrames.doc	Other	2062 to 2144 and 2062	Output policy	AcWrd2Tx includes 82 more letters and digits after the body. Writer identifies a header and footer.
+lo-export-tdf38778_properties_in_run_for_field.doc	Other	same	Output policy	Antiword adds one line feed at the start. All following bytes match.
+lo-export-tdf80635_marginRightRTL.doc	Other	same	Mixed	Antiword adds 6 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-bnc875715.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-import-changes-in-footnote.doc	Substantial	112 to 112 and 114	Output policy	The only extra digits are Antiword’s reference and label for the same footnote. Writer also finds a tracked change inside the note. Matching digits would not settle how to display that change.
+lo-import-floating-table-section-columns.doc	Other	same	Mixed	Antiword adds 3 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-image-lazy-read-0size.doc	Substantial	0 to 0 and 3	Output policy	Antiword adds a picture label and a dividing line. Writer finds an image frame. Neither output contains other letters or digits.
+lo-import-image-lazy-read.doc	Substantial	0 to 0 and 3	Output policy	All three letters in Antiword belong to a picture label. Writer finds an image frame. AcWrd2Tx returns just paragraph breaks.
+lo-import-n816593.doc	Other	same	Mixed	Antiword adds 6 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-tdf106799.doc	Other	same	Mixed	Antiword adds 30 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-tdf120761_zOrder.dot	Other	same	Output policy	Antiword inserts a 23-character divider. Writer identifies a text box. Other characters agree after the spacing check.
+lo-import-tdf121734.doc	Other	same	Mixed	Antiword adds 3 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-tdf122425_1.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+lo-import-tdf124601.doc	Other	same	Mixed	Antiword adds 20 vertical bars. AcWrd2Tx also confused table boundaries. All other characters agree after the spacing check.
+lo-import-tdf125281.doc	Substantial	0 to 0 and 3	Output policy	The paragraph mark in AcWrd2Tx corresponds to a picture label and spacing in Antiword. Writer finds an image frame.
+lo-import-tdf160301.doc	Other	same	Output policy	Removing spaces, tabs, carriage returns and line feeds reconciles all remaining characters.
+wipo-01-ar.doc	Substantial	34 to 6141 and 6139	Mixed	After removing one picture label the only unmatched letters and digits are the final five from the stored heading. Writer confirms a heading and page number. AcWrd2Tx used tabs after rows.
+wipo-02-ru.doc	Substantial	4 to 406226 and 406152	Mixed	Antiword capitalizes several passages, adds one picture label and numbers four notes. After those checks the remaining 85 letters and digits occur at the end in AcWrd2Tx. Writer confirms running text and four notes. AcWrd2Tx used tabs after rows.
+wipo-03-es.doc	Substantial	4 to 164780 and 164746	Mixed	Antiword capitalizes two headings and adds one picture label. AcWrd2Tx includes 37 extra letters and digits before 2,845 matching characters. Writer finds running text and 11 text boxes. AcWrd2Tx used tabs after rows.
+wipo-04-zh.doc	Substantial	4 to 1437 and 1403	Mixed	Removing one picture label leaves 37 extra letters and digits at the end in AcWrd2Tx, including a stored file name. Writer finds a header and footer. AcWrd2Tx used tabs after rows.
+wipo-05-fr.doc	Substantial	4 to 37104 and 37063	Mixed	Antiword capitalizes headings, adds two picture labels and supplies Roman list labels and six pairs of note numbers. Writer confirms lists, notes and running text. AcWrd2Tx used tabs after rows.
+wipo-06-ar.doc	Substantial	34 to 1414 and 1412	Mixed	Removing one picture label leaves the five letters and digits of the stored heading at the end in AcWrd2Tx. Writer finds a header with a page number. AcWrd2Tx used tabs after rows.
+wipo-07-ru.doc	Substantial	4 to 15130 and 15077	Mixed	Antiword capitalizes two headings and adds one picture label. The remaining 56 letters and digits at the end in AcWrd2Tx correspond to running text. AcWrd2Tx used tabs after rows.
+wipo-08-zh.doc	Substantial	4 to 5939 and 5875	Mixed	Removing one picture label and two pairs of note numbers leaves 71 extra letters and digits in AcWrd2Tx. Writer finds two notes, headers and footers. AcWrd2Tx used tabs after rows.
+wipo-10-ar.doc	Substantial	35 to 24971 and 24968	Mixed	Removing one picture label leaves the final six letters and digits of the stored heading in AcWrd2Tx. Writer confirms a header and page number. AcWrd2Tx used tabs after rows.
+wipo-11-es.doc	Substantial	4 to 25644 and 25635	Mixed	Antiword capitalizes two headings and adds one picture label. The remaining 12 letters and digits occur at the end in the stored header. AcWrd2Tx used tabs after rows.
+wipo-12-zh.doc	Substantial	4 to 2882 and 2819	Mixed	Removing one picture label and three pairs of note numbers leaves 72 extra letters and digits at the end in AcWrd2Tx. Writer confirms three notes and running text. AcWrd2Tx used tabs after rows.
+wipo-13-ru.doc	Substantial	4 to 7766 and 7733	Mixed	Antiword capitalizes a heading and adds three picture labels. AcWrd2Tx includes 42 more letters and digits before 123 matching characters. Writer finds running text and two text boxes. AcWrd2Tx used tabs after rows.
+wipo-14-fr.doc	Substantial	4 to 551655 and 551657	Mixed	Antiword capitalizes passages, moves five tokens within the fourth table row and adds five Roman labels. Writer confirms the row order in AcWrd2Tx. AcWrd2Tx also retains 368 nonbreaking hyphens but used tabs after rows.
