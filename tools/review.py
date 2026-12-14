@@ -47,6 +47,17 @@ def documents(args):
             if row["set"] == args.group:
                 yield args.files / f"{int(row['index']):03d}.doc", row, "libmwaw"
         return
+    if args.collection == "additional":
+        # A separate follow-up after the first comparisons. The inventory
+        # probe could not classify these containers before the reader ran.
+        selected = {row["input"] for table in CORPUS.glob(f"review-{args.group}-[1-4].tsv")
+                    for row in rows(table)
+                    if row["reference"] == "none" and row["new_exit"] in ("0", "1")}
+        for table in sorted(CORPUS.glob("division-[1-4].tsv")):
+            for row in rows(table):
+                if row["set"] == args.group and row["sha256"][:20] in selected:
+                    yield args.files / (row["sha256"] + ".doc"), row, "Antiword"
+        return
     if args.collection in ("laboratory", "os2", "dos", "lessons", "tutorials"):
         if args.collection == "dos":
             # The same document can be present in more than one distribution.
@@ -268,7 +279,8 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("collection", choices=("original", "original-mac", "binhex", "expanded",
-                                              "laboratory", "os2", "dos", "lessons", "tutorials"))
+                                              "laboratory", "os2", "dos", "lessons", "tutorials",
+                                              "additional"))
     parser.add_argument("files", type=Path, help="Local folder with the verified inputs")
     parser.add_argument("output", type=Path, help="New private folder for outputs and counts")
     parser.add_argument("--baseline", type=Path, required=True, help="Version 0.0.1 executable")

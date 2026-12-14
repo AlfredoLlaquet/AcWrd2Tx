@@ -1,0 +1,31 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+501ff475abeb727d1619	1	1	Antiword	0	identical	content differs	only reference is contained	11403	11325	0	0	0	content differs	only reference is contained	11403
+6c5679aa5511744f5037	1	1	Antiword	0	identical	spacing differs	same	2165	2162	12	0	0	spacing differs	same	2165
+fcd4487d7bad455e6c4e	1	1	Antiword	0	identical	spacing differs	same	947	947	0	0	0	spacing differs	same	947
+adc43b87aae0c0185acc	1	1	Antiword	0	identical	one initial line feed	same	1118	1119	0	0	0	one initial line feed	same	1118
+a1143831eb62239bacc4	1	1	Antiword	0	identical	spacing differs	same	2108	2144	0	0	0	spacing differs	same	2108
+f210d2a935fc6c36933a	1	1	Antiword	0	identical	one initial line feed	same	2724	2725	0	0	0	one initial line feed	same	2724
+6a00ad31ba0174b0ba43	1	1	Antiword	0	identical	one initial line feed	same	1031	1032	0	0	0	one initial line feed	same	1031
+d8c7e58e986c14944e47	1	1	Antiword	0	identical	content differs	only reference is contained	9857	10052	1	0	0	content differs	only reference is contained	9857
+835ea5750895250ea164	1	1	Antiword	0	identical	one initial line feed	same	334	335	0	0	0	one initial line feed	same	334
+f08b6602a33b92ad4517	1	1	Antiword	0	separator count	content differs	same	1370	2225	0			content differs	same	1388
+1996f7042505fde98caf	1	1	Antiword	0	identical	spacing differs	same	57	55	0	0	0	spacing differs	same	57
+9cedb61a4dc45ea02220	1	1	Antiword	0	identical	spacing differs	same	825	824	0	0	0	spacing differs	same	825
+654d862aa08f6e51bd71	1	1	Antiword	0	identical	one initial line feed	same	474	475	0	0	0	one initial line feed	same	474
+5b7505d1ca0a0344cd40	1	1	Antiword	0	identical	spacing differs	same	1110	1110	0	0	0	spacing differs	same	1110
+d6baa6d6d3bb3bf9c578	1	1	Antiword	0	identical	one initial line feed	same	2016	2017	0	0	0	one initial line feed	same	2016
+e4270622c48920507650	1	1	Antiword	0	identical	spacing differs	same	1830	1830	0	0	0	spacing differs	same	1830
+fb00fee92d243b268320	1	1	Antiword	0	identical	spacing differs	same	947	947	0	0	0	spacing differs	same	947
+3f57ec491f683f350809	1	1	Antiword	0	identical	one initial line feed	same	2761	2762	0	0	0	one initial line feed	same	2761
+0d38e10c3e2eae6a815d	3	1	Antiword	0	newly read	content differs	only reference is contained	9641	9725	0			unavailable		
+ef6d62c1e477b7c9ce4e	1	1	Antiword	0	identical	content differs	different	17219	17264	0	0	0	content differs	different	17219
+d02197fa05aa9dbe8dfe	1	1	Antiword	0	identical	content differs	only reference is contained	424	377	1	0	0	content differs	only reference is contained	424
+3f8b72d6cc705ab17f9e	3	1	Antiword	1	newly read	unavailable		25169					unavailable		
+c90cc7cc526b36ee1bed	1	1	Antiword	0	identical	content differs	only reference is contained	1455	1405	3	0	0	content differs	only reference is contained	1455
+5df5588176509fd9edfb	3	1	Antiword	0	newly read	content differs	only reference is contained	9654	11481	0			unavailable		
+23470934864c4dbbced8	3	1	Antiword	0	newly read	content differs	different	7327	13026	0			unavailable		
+4f267baffb82c9955f1e	3	1	Antiword	0	newly read	content differs	only reference is contained	4027	4000	0			unavailable		
+dafa1c75601e9cad64e9	3	1	Antiword	0	newly read	content differs	different	3677	3793	0			unavailable		
+54b360f5c4d2aafbf1f5	1	1	Antiword	0	identical	one initial line feed	same	1188	1189	0	0	0	one initial line feed	same	1188
+abf6aea7bc0fc4d5bd2c	3	1	Antiword	0	newly read	one initial line feed	same	1	2	1			unavailable		
+fc6cb1c1c2d42c83767f	1	1	Antiword	0	identical	content differs	only reference is contained	18013	17834	0	0	0	content differs	only reference is contained	18013

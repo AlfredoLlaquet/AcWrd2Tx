@@ -1,0 +1,4 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+0f8551227dd58a7fca7f	0	0	Antiword	0	separators	content differs	different	8737	19242	0	76	0	content differs	different	8737
+15ec7d74c36e6e0ea78f	0	0	Antiword	0	separators	content differs	different	746108	1968267	0	5094	0	content differs	different	746108
+36546121f8cbde6386a7	0	0	Antiword	0	identical	one initial line feed	same	174	175	0	0	0	one initial line feed	same	174

@@ -1,0 +1,11 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+1efac80777037adfd543	0	0	Antiword	0	identical	content differs	different	11471	11652	6	0	0	content differs	different	11471
+24b47ad892871c80495c	1	1	Antiword	0	separators	content differs	different	291066	253299	0	46	0	content differs	different	291066
+3ce5c7cf1a9718f6b7bb	0	0	Antiword	1	identical	unavailable		31			0	0	unavailable		31
+45d4d95787b14a06bfdb	0	0	Antiword	0	identical	spacing differs	same	871253	1027484	1	0	0	spacing differs	same	871253
+5fbfa2b4544bc75f0f16	0	0	Antiword	0	identical	content differs	different	20828	21574	0	0	0	content differs	different	20828
+88343be18f0b3279f046	0	0	Antiword	0	identical	content differs	different	11815	12364	0	0	0	content differs	different	11815
+be9b201a47357c18761f	0	0	Antiword	0	identical	content differs	different	12173	13375	0	0	0	content differs	different	12173
+d93cc54c02f49b9df3e9	0	0	Antiword	0	separators	content differs	different	210044	343949	5	2372	0	content differs	different	210044
+e7efecd456de7ed610a3	0	0	Antiword	1	identical	unavailable		31			0	0	unavailable		31
+f3f01611ff5524f9db24	0	0	Antiword	0	separators	content differs	different	16143	27084	1	64	0	content differs	different	16143

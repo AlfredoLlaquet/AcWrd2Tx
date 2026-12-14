@@ -4,9 +4,9 @@ A damaged file can end in the middle of a character, a table or an entire stream
 
 ## Additional checks in 0.0.2
 
-The [layout generator](../tests/layouts.py) builds 36 cases per round, including ordinary and edited Windows and Macintosh saves, SCO Xenix, OS/2, DOS revisions, mixed-width pieces, Japanese and Traditional Chinese characters, a long Macintosh header, a table and two extended Word headers. Every case has a predetermined answer. We compare every UTF-8 byte, shorten the original enough to remove required data, then limit output to one byte less than the correct answer. The last two calls must give no text. On Linux the program has a five-second timeout, two seconds of processor time and at most 512 MiB of address space per call.
+The [layout generator](../tests/layouts.py) builds 40 cases per round, including ordinary and edited Windows and Macintosh saves, SCO Xenix, OS/2, DOS revisions, mixed-width pieces, Japanese and Traditional Chinese characters, a long Macintosh header, tables, two extended Word headers, German style sheets and annotated glossaries. Every case has a predetermined answer. We compare every UTF-8 byte, shorten the original enough to remove required data, then limit output to one byte less than the correct answer. The last two calls must give no text. On Linux the program has a five-second timeout, two seconds of processor time and at most 512 MiB of address space per call.
 
-In each build, 32 rounds produced 1,152 intact, 1,152 shortened and 1,152 output-limited trials. All 6,912 calls across both builds matched the expected results. The fixed seed varies the text while keeping the experiment repeatable. This checks selected reader paths, including failure behavior. It cannot certify every input.
+In each build, 32 rounds produced 1,280 intact, 1,280 shortened and 1,280 output-limited trials. All 7,680 calls across both builds matched the expected results. The fixed seed varies the text while keeping the experiment repeatable. This checks selected reader paths, including failure behavior. It cannot certify every input.
 
 From the repository root, run these commands on Linux.
 

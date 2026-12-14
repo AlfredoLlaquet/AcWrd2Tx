@@ -31,7 +31,13 @@ pub(super) fn read(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
 
     let code_page = u16le(header, 126)?;
     let xenix = version == 5 && name == b"normal.stx" && code_page == 8859;
-    let has_style = name.len() > 4 && name[name.len() - 4..].eq_ignore_ascii_case(b".sty");
+    let standard_style = name.len() > 4 && name[name.len() - 4..].eq_ignore_ascii_case(b".sty");
+    // German Word used .DFV for style sheets. Both observed variants still
+    // require the late page directory and both sets of formatting records.
+    let german_style = matches!(version, 5 | 7)
+        && matches!(code_page, 437 | 850)
+        && name.len() > 4
+        && name[name.len() - 4..].eq_ignore_ascii_case(b".dfv");
     // The verified Word 3.00 printer name starts where Write stores a page
     // count. Accept this exception only when both formatting maps agree.
     let early_printer = name.is_empty()
@@ -39,7 +45,8 @@ pub(super) fn read(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
         && header[101..].iter().all(|&b| b == 0)
         && usize::from(u16le(header, 28)?) * 128 == data.len();
     if !early_printer
-        && (u16le(header, 96)? != 0 || !(xenix || has_style || (name.is_empty() && version != 0)))
+        && (u16le(header, 96)? != 0
+            || !(xenix || standard_style || german_style || (name.is_empty() && version != 0)))
     {
         return Err(AMBIGUOUS);
     }
@@ -60,7 +67,7 @@ pub(super) fn read(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     let unterminated = !body.is_empty() && !body.ends_with(b"\r\n") && !body.ends_with(b"\r\n\x0c");
     // The original style-bearing examples used an explicit final delimiter.
     // For the additional layouts check two independent sequences of offsets.
-    if !has_style || matches!(version, 4 | 7) || unterminated {
+    if !standard_style || matches!(version, 4 | 7) || unterminated {
         if version != 0 {
             check_directory(header, data.len())?;
         }

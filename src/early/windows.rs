@@ -163,7 +163,7 @@ fn encoding(
 }
 
 // A template can store a second document starting at a 512-byte
-// page boundary. Only accept one plain glossary and never follow a chain.
+// page boundary. Accept only one ordinary glossary and never follow a chain.
 fn check_glossary(
     data: &[u8],
     end: usize,
@@ -181,12 +181,56 @@ fn check_glossary(
         || u16le(header, 10)? & !8 != 2
         || u32le(header, 24)? as usize != content
         || u32le(header, 32)? as usize != data.len()
-        || limit > data.len()
-        || limit.checked_sub(content) != Some(u32le(header, 52)? as usize)
-        || header[56..72] != [0; 16]
+        || header[56..68] != [0; 12]
         || u16le(header, directory + 4)? != 0
     {
         return Err(GLOSSARY);
+    }
+    let saved = data.get(content..limit).ok_or(GLOSSARY)?;
+    let body = u32le(header, 52)? as usize;
+    let annotations = u32le(header, 68)? as usize;
+    if annotations == 0 {
+        return if saved.len() == body {
+            Ok(())
+        } else {
+            Err(GLOSSARY)
+        };
+    }
+
+    // Only the Word 1.x and OS/2 contracts demonstrate this arrangement.
+    // Count the annotation and the extra paragraph mark independently.
+    let main = saved.get(..body).ok_or(GLOSSARY)?;
+    let notes = saved.get(body..).ok_or(GLOSSARY)?;
+    if directory != WORD_ONE_EDITS
+        || !main.ends_with(b"\r\n")
+        || !notes.ends_with(b"\r\n\r\n")
+        || notes.len().checked_sub(2) != Some(annotations)
+    {
+        return Err(GLOSSARY);
+    }
+
+    // The final glossary entry stops before the body's closing mark.
+    // The next position covers the entire annotation and final mark.
+    let offset = u32le(header, 148)? as usize;
+    let size = usize::from(u16le(header, 152)?);
+    if offset < limit || size < 12 || size % 4 != 0 {
+        return Err(GLOSSARY);
+    }
+    let entries = range(data, offset, size)?;
+    if u32le(entries, 0)? != 0
+        || u32le(entries, size - 8)? as usize != body - 2
+        || u32le(entries, size - 4)? as usize != saved.len()
+    {
+        return Err(GLOSSARY);
+    }
+    let mut previous = 0;
+    for at in (4..size).step_by(4) {
+        budget.charge(4)?;
+        let next = u32le(entries, at)?;
+        if next <= previous {
+            return Err(GLOSSARY);
+        }
+        previous = next;
     }
     Ok(())
 }

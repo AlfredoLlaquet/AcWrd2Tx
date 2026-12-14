@@ -147,6 +147,30 @@ def os2(plain):
     return data
 
 
+def glossary(plain, on_os2):
+    # The glossary and its annotation have their own header and final positions.
+    data = bytearray(512)
+    body = plain + b"\r\n"
+    data[384:384 + len(body)] = body
+    pack_into("<7H", data, 0, 0xa59c if on_os2 else 0xa59b, 33,
+              0x2040 if on_os2 else 0, 2, 1, 1, 25)
+    pack_into("<II", data, 24, 384, 384 + len(body))
+    pack_into("<I", data, 52, len(body))
+    data.extend(data[:384])
+    pack_into("<HH", data, 520, 0, 2)
+    entries = b"Unrelated entry.\r\n"
+    notes = b"\r\n" if on_os2 else b"Editorial note.\r\n"
+    data.extend(entries + notes + b"\r\n")
+    end = len(data)
+    data.extend(pack("<III", 0, len(entries) - 2, end - 896))
+    pack_into("<I", data, 32, len(data))
+    pack_into("<III", data, 536, 896, end, len(data))
+    pack_into("<I", data, 564, len(entries))
+    pack_into("<I", data, 580, len(notes))
+    pack_into("<IH", data, 660, end, 12)
+    return data
+
+
 def long_macintosh(body):
     data = bytearray(2560)
     data[:4] = bytes.fromhex("fe370023")
@@ -208,6 +232,14 @@ def layouts(phrase):
     data[28] = 6
     data[96:101] = b"PLAIN"
     yield "DOS printer name", data, expected, 128
+    for version, page in [(5, 437), (7, 850)]:
+        data = xenix(body + b"\n")
+        data[30:40] = b"BRIEF.DFV\0"
+        data[116] = version
+        pack_into("<H", data, 126, page)
+        yield f"German DOS {version}", data, expected, 128
+    yield "Windows glossary", glossary(plain, False), expected, 384
+    yield "OS/2 glossary", glossary(plain, True), expected, 384
     yield "SCO Xenix", xenix(plain), phrase, 128
     yield "Word for OS/2", os2(plain), expected, 384
     for signature, version in ((0xa59b, 33), (0xa5db, 45)):

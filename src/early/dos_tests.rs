@@ -130,3 +130,37 @@ fn early_printer_name_differs_from_writes_page_count() {
     data[96..106].fill(0);
     assert!(matches!(read(&data), Err(Error::Unsupported(_))));
 }
+
+#[test]
+fn german_style_sheets_still_require_the_directory_and_both_formatting_maps() {
+    for (version, page) in [(5, 437), (7, 850)] {
+        let data = sample(b"Gr\x81\xe1e\r\n", version, b"BEISPIEL.DFV", page);
+        let document = read(&data).unwrap();
+        assert_eq!(document.format, Format::Dos);
+        assert_eq!(document.text, "Grüße\n");
+        assert!(!document.warnings.is_empty());
+        for (offset, value) in [
+            (41, b'X'),
+            (96, 7),
+            (106, 0),
+            (116, 0),
+            (116, 4),
+            (117, 3),
+            (120, 0),
+            (127, 0),
+            (260, 128),
+            (383, 0),
+            (388, 128),
+            (511, 0),
+        ] {
+            let mut damaged = data.clone();
+            damaged[offset] = value;
+            assert!(read(&damaged).is_err(), "offset {offset}");
+        }
+        let mut incomplete = data;
+        incomplete[106..116].fill(0);
+        incomplete[118..126].fill(0);
+        incomplete[256..].fill(0);
+        assert!(matches!(read(&incomplete), Err(Error::Unsupported(_))));
+    }
+}

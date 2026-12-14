@@ -1,0 +1,17 @@
+group	old_clean	old_warning	old_no_text	old_blank	first_clean	first_warning	first_no_text	first_blank	final_clean	final_warning	final_no_text	final_blank	newly_read	no_longer_read	same_bytes
+All	9888	1106	625	38	9846	1477	296	47	9846	1481	292	47	333	0	6675
+Apache POI	104	13	24	6	101	18	22	6	101	18	22	6	2	0	72
+CBD	235	0	0	0	235	0	0	0	235	0	0	0	0	0	0
+DOS and Xenix	0	8	62	0	0	31	39	0	0	33	37	0	25	0	8
+Govdocs1	8988	768	376	0	8953	1062	117	0	8953	1062	117	0	259	0	6091
+ITU	148	0	0	0	148	0	0	0	148	0	0	0	0	0	0
+LibreOffice	207	7	95	23	204	12	93	23	204	12	93	23	2	0	138
+MHLW	23	0	0	0	23	0	0	0	23	0	0	0	0	0	2
+Macintosh forks	0	200	0	0	0	200	0	0	0	200	0	0	0	0	190
+OPF	3	0	1	0	3	0	1	0	3	0	1	0	0	0	3
+OS/2	0	0	22	0	0	21	1	4	0	22	0	4	22	0	0
+Original	97	37	10	9	96	38	10	9	96	38	10	9	0	0	92
+Sembiance	0	3	12	0	0	3	12	0	0	3	12	0	0	0	3
+WIPO	83	0	0	0	83	0	0	0	83	0	0	0	0	0	22
+Windows 1.x	0	7	12	0	0	18	1	4	0	19	0	4	12	0	2
+Windows 2.x	0	63	11	0	0	74	0	1	0	74	0	1	11	0	52

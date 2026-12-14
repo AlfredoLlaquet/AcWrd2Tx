@@ -380,3 +380,76 @@ fn word_one_reserves_byte_160_for_a_nonbreaking_space() {
     let data = document(b"Page\xa03\r\n");
     assert_eq!(extract(&data).unwrap().text, "Page\u{a0}3\n");
 }
+
+// An annotated glossary has its own body, annotation section and closing
+// paragraph mark. Its entry list gives a second check on both boundaries.
+fn annotated_glossary(os2: bool) -> Vec<u8> {
+    let mut data = document(b"Sign \x13instruction\x15here.\r\n");
+    if os2 {
+        data[0] = 0x9c;
+        data[4..6].copy_from_slice(&0x2040u16.to_le_bytes());
+        data[12] = 25;
+    }
+    data[8] = 1;
+    data[10] = 1;
+    data.resize(512, 0);
+    data.extend_from_within(..384);
+    data[520] = 0;
+    data[522] = 2;
+    let start = data.len();
+    let body = b"Private glossary.\r\n";
+    let annotation = if os2 {
+        b"\r\n".as_slice()
+    } else {
+        b"Private note.\r\n"
+    };
+    data.extend_from_slice(body);
+    data.extend_from_slice(annotation);
+    data.extend_from_slice(b"\r\n");
+    let end = data.len();
+    number(&mut data, 512 + 24, start);
+    number(&mut data, 512 + 28, end);
+    number(&mut data, 512 + 52, body.len());
+    number(&mut data, 512 + 68, annotation.len());
+    number(&mut data, 512 + 148, end);
+    data[512 + 152] = 12;
+    data.resize(end + 12, 0);
+    number(&mut data, end + 4, body.len() - 2);
+    number(&mut data, end + 8, end - start);
+    number(&mut data, 32, end + 12);
+    number(&mut data, 512 + 32, end + 12);
+    data
+}
+
+#[test]
+fn the_glossary_and_its_annotation_stay_out_of_both_templates() {
+    for os2 in [false, true] {
+        let data = annotated_glossary(os2);
+        let document = extract(&data).unwrap();
+        assert_eq!(document.text, "Sign here.\n");
+        assert!(document
+            .warnings
+            .iter()
+            .any(|message| message.contains("glossary")));
+        let index = data.len() - 12;
+        for offset in [
+            520,
+            522,
+            512 + 56,
+            512 + 60,
+            512 + 64,
+            512 + 68,
+            512 + 152,
+            896 + b"Private glossary.\r\n".len() - 1,
+            index - 3,
+            index - 1,
+            index,
+            index + 4,
+            index + 8,
+        ] {
+            let mut damaged = data.clone();
+            damaged[offset] ^= 1;
+            assert!(extract(&damaged).is_err(), "offset {offset}");
+        }
+    }
+}

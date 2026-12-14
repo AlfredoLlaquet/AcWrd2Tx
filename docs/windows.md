@@ -34,6 +34,19 @@ Bytes 24, 28 and 32 give the start of the original text, its exclusive end and t
 
 A nonzero page number at byte 8 can point to a second document in an ordinary template. In all 23 such examples, the page number times 512 locates a matching header marked as a glossary. It has a separate body starting 384 bytes later and no further link. AcWrd2Tx checks those bounds, omits the glossary and warns. It declines longer chains and combinations with fast saves.
 
+### Two contracts examined after the first independent test
+
+The first evaluation reader refused two related contract templates, one from the Windows Working Model and one from the OS/2 sample disk. Both glossaries contained a separate annotation section. The 23 earlier glossaries had none. The verifier recorded the refusals before releasing just these two examples for regression testing.
+
+| Contract | Glossary starts at byte | Body bytes in glossary | Annotation bytes | Extra paragraph mark | Total text bytes in glossary |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows 1.x | 5,120 | 6,928 | 228 | 2 | 7,158 |
+| OS/2 | 4,608 | 6,957 | 2 | 2 | 6,961 |
+
+In each case the position table named at byte 148 of the second header supplies a separate check. Its last two positions mark the start of the body's closing paragraph mark and the end of the entire glossary text. Both are measured from the first byte of that text. The reader now accepts this arrangement only in the two revision 33 layouts. It checks the three paragraph endings, the counts and the increasing positions. It still excludes the entire glossary.
+
+After the fix, both outputs matched the verifier's 601-character answer, including the seven line feeds. Each primary body contains seven fields without saved results. The reader omitted those instructions, the macros and all annotations. These are regression results. The original evaluation still records both refusals.
+
 ## Following the current draft
 
 [Microsoft article Q59147](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/59147) explains why even Word's own search could find deleted passages. The edit flag at byte 10, mask 4, must agree with the presence of the edit table. Each directory entry gives a four-byte offset and a two-byte size. Inside the table, a one-byte tag and two-byte length introduce each record. Zero or more formatting records with tag 1 precede the final record with tag 2.

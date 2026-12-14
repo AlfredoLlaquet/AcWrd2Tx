@@ -1,0 +1,20 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+b9ccd5d4b08fb608a1b7	1	1	Antiword	0	separator count	content differs	different	44536	47982	0			content differs	different	44796
+255be925f75e688b694c	1	1	Antiword	0	separator count	content differs	only reference is contained	8886	10625	1			content differs	only reference is contained	9011
+b26a00be714c0f7468dd	1	1	Antiword	0	identical	content differs	different	13591	13762	2	0	0	content differs	different	13591
+4b8b1090a3d152262b7b	1	1	Antiword	0	identical	content differs	different	5982	6038	2	0	0	content differs	different	5982
+b52af6f290c2c7c1624b	1	1	Antiword	0	identical	content differs	only reference is contained	10372	10462	2	0	0	content differs	only reference is contained	10372
+3df0f8f770c9b65d425e	1	1	Antiword	0	separator count	content differs	only reference is contained	14963	15780	2			content differs	only reference is contained	14995
+52e75e336bac1b0f17ee	1	1	Antiword	0	identical	content differs	only reference is contained	12469	12721	0	0	0	content differs	only reference is contained	12469
+cced6587ad7338f2cefc	1	1	Antiword	0	identical	content differs	different	12000	12123	0	0	0	content differs	different	12000
+bff9788f6ace7cd10e3b	1	1	Antiword	0	separator count	content differs	different	16190	21081	1			content differs	different	16576
+5c3efdb739239fad981c	1	1	Antiword	0	identical	content differs	different	6446	6524	1	0	0	content differs	different	6446
+2b98a5b63e750f0b34c2	1	1	Antiword	0	identical	content differs	different	4619	4589	4	0	0	content differs	different	4619
+121e5422d550758c8cf9	1	1	Antiword	0	identical	content differs	different	5265	5239	3	0	0	content differs	different	5265
+ab6223ad8d3df6b783ef	1	1	Antiword	0	separator count	content differs	different	12607	17371	3			content differs	different	12993
+246cdc36574b7038508e	1	1	Antiword	0	identical	content differs	different	9861	9986	2	0	0	content differs	different	9861
+b483b421bcbe57e09ff7	1	1	Antiword	0	identical	content differs	different	9354	9568	2	0	0	content differs	different	9354
+ada00a557ccf2ad1d113	1	1	Antiword	0	identical	content differs	different	9748	9900	2	0	0	content differs	different	9748
+c16f630efb63001a85c7	1	1	Antiword	0	identical	content differs	different	8854	8909	2	0	0	content differs	different	8854
+35905fd9f7e0fbbf78e0	1	1	Antiword	0	identical	content differs	different	11644	11703	2	0	0	content differs	different	11644
+4d97713bbca025f0f096	3	1	Antiword	1	newly read	unavailable		34552					unavailable		

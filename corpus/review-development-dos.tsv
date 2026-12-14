@@ -1,0 +1,52 @@
+input	old_exit	new_exit	reference	reference_exit	change	agreement	letters	new_length	reference_length	first_difference	tabs_to_breaks	breaks_to_tabs	old_agreement	old_letters	old_length
+f6dd1a78e257ed38c66a	3	1	Antiword	0	newly read	content differs	same	54	58	0			unavailable		
+e556ed194b36f0da76a9	3	1	Antiword	0	newly read	content differs	same	906	908	0			unavailable		
+2b8c0161240352d5213c	3	3	none	-	neither read	unavailable							unavailable		
+18b520554b631c105ad9	3	1	Antiword	0	newly read	spacing differs	same	241	241	0			unavailable		
+0f60ef71f943fb75c8a6	3	3	none	-	neither read	unavailable							unavailable		
+6b9dca51dfbb315d2f72	3	1	Antiword	0	newly read	spacing differs	same	1712	1716	0			unavailable		
+7cdf7f9c76b4cbbb7223	3	1	Antiword	0	newly read	spacing differs	same	2424	2423	0			unavailable		
+728e24bdb6728f995003	3	3	none	-	neither read	unavailable							unavailable		
+8c635e6fd7f3573ae67b	3	1	Antiword	0	newly read	spacing differs	same	1270	1270	0			unavailable		
+1ee2b4f8820ea0bb995a	3	3	none	-	neither read	unavailable							unavailable		
+d1a954973fa8b333c564	3	3	Antiword	0	neither read	unavailable			71				unavailable		
+b47c612f4cb0c336902c	3	1	Antiword	0	newly read	spacing differs	same	981	982	0			unavailable		
+ca0b3779f0de9a7fc482	3	3	none	-	neither read	unavailable							unavailable		
+48022ef4951d0f918878	3	3	none	-	neither read	unavailable							unavailable		
+f649a40eb7d93bc35428	3	1	Antiword	0	newly read	spacing differs	same	2475	2475	0			unavailable		
+f6e31879a52470c75e54	3	3	none	-	neither read	unavailable							unavailable		
+c6f7cfa2ba429446789a	3	1	Antiword	0	newly read	spacing differs	same	211	211	0			unavailable		
+f3926d85dffd415770cd	3	1	Antiword	0	newly read	spacing differs	same	2812	2812	0			unavailable		
+20c4d64552d8498e023d	3	3	none	-	neither read	unavailable							unavailable		
+4e9ff0e35ce06eeaf3d1	3	3	none	-	neither read	unavailable							unavailable		
+a5b041fd17a9c7a2cffb	3	1	Antiword	0	newly read	spacing differs	same	2002	2003	0			unavailable		
+f3c6a6e213e693fb31f7	3	3	none	-	neither read	unavailable							unavailable		
+1847b1d2273601346d92	3	1	Antiword	0	newly read	content differs	same	61	65	0			unavailable		
+12e9d8c36f5e5af3ccbf	3	3	none	-	neither read	unavailable							unavailable		
+7d85ed52635380fdc073	3	1	Antiword	0	newly read	content differs	same	782	786	0			unavailable		
+1ce8bdf31b2fd329c433	3	1	Antiword	0	newly read	spacing differs	same	281	281	0			unavailable		
+a1ccf7d5c16c58749c7b	3	1	Antiword	0	newly read	spacing differs	same	1270	1270	0			unavailable		
+4bbf2cae0e112cee7aa1	3	1	none	-	newly read	unavailable		270					unavailable		
+9064dadc28191abacd5e	3	3	Antiword	0	neither read	unavailable			1722				unavailable		
+fe383abece6d419397ed	1	1	Antiword	0	identical	spacing differs	same	460	460	0	0	0	spacing differs	same	460
+64208ac371f261dc420e	1	1	Antiword	0	identical	spacing differs	same	2318	2163	0	0	0	spacing differs	same	2318
+8546b78a8c41bdd8882c	1	1	Antiword	0	identical	spacing differs	same	2253	2221	0	0	0	spacing differs	same	2253
+0e0cef466de1b65a9b12	1	1	Antiword	0	identical	content differs	same	27005	26730	0	0	0	content differs	same	27005
+dff51c10a4324cc9483c	1	1	Antiword	0	identical	spacing differs	same	1352	1352	0	0	0	spacing differs	same	1352
+7c99452b968251a1071c	1	1	Antiword	0	identical	content differs	same	3523	3539	0	0	0	content differs	same	3523
+eded1183529090037093	3	3	none	-	neither read	unavailable							unavailable		
+cc1c2986884789444128	3	3	none	-	neither read	unavailable							unavailable		
+daf55ec9e217405c2ab0	3	3	none	-	neither read	unavailable							unavailable		
+1ddc0282c141d1ec5f2a	3	3	none	-	neither read	unavailable							unavailable		
+cdb284eeea9cb6e361b9	3	3	Antiword	0	neither read	unavailable			1270				unavailable		
+dedcf925e8aa0c605f8e	3	1	Antiword	0	newly read	spacing differs	same	1658	1658	0			unavailable		
+4636f5f19402f2003d68	3	3	none	-	neither read	unavailable							unavailable		
+532e8187babbde8792b2	3	3	none	-	neither read	unavailable							unavailable		
+7dc52d1e8b694317c870	3	3	Antiword	0	neither read	unavailable			1722				unavailable		
+9402d8b534da2a0eb286	3	3	none	-	neither read	unavailable							unavailable		
+addef9ee12c4342a7672	3	1	Antiword	0	newly read	spacing differs	same	6858	6877	0			unavailable		
+e1723a96d5adc21ee612	3	3	Antiword	0	neither read	unavailable			1723				unavailable		
+2026f8b323ea180c96c8	3	3	none	-	neither read	unavailable							unavailable		
+dda86c1169849a56adad	3	3	none	-	neither read	unavailable							unavailable		
+2d77dbd778ca7e343101	4	3	Antiword	0	neither read	unavailable			10795				unavailable		
+255e27bce8d5f1abdbf6	3	3	none	-	neither read	unavailable							unavailable		

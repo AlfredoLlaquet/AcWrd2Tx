@@ -68,6 +68,19 @@ All 24 results carry warnings. Six examples have bytes above 127 and no recorded
 
 We separately imported the 30 examples in LibreOffice Writer. We concatenated the text of body paragraphs and headings in order and removed whitespace from both results for this diagnostic. Eighteen of the 24 recovered documents agreed. In four, Writer inserted the current date at a print-date field. AcWrd2Tx omitted the marker and invented no date. In two character charts Writer kept a single ASCII delete control that AcWrd2Tx omitted with a warning. The comparison leaves spacing, printing, revision marks and the author's intended glyphs unverified. For example, Born describes byte `C4` as a protected hyphen. The same byte can draw a line in a DOS character chart. We retain the code-page character until a controlled example distinguishes the two uses.
 
+## German style sheets found during evaluation
+
+The first evaluation refused two files that named style sheets ending in `.DFV`. Both returned exit code 3 without text. We kept those results and moved just those two documents into the regression collection before examining them.
+
+Rolf Porst and Michael Schneid's [1992 guide to German Word 5.0, pages 37–39](https://www.ssoar.info/ssoar/bitstream/document/6982/1/ssoar-1992-porst_et_al-fragebogen_schreiben_mit_microsoft_word.pdf) describes the section and paragraph styles in a `.DFV` file. The German 5.5 archive lists ten such files. The two recovered documents name two of them, `GLIEDERN.DFV` and `MONATS.DFV`. Both documents have a consistent page directory, character map and paragraph map. The reader now accepts this suffix for revisions 5 and 7 with code page 437 or 850. It always checks both maps and the directory. An incomplete example still fails.
+
+| Input by SHA-256 prefix | Revision and code page | Regression result |
+| --- | --- | --- |
+| `6c9d3cfc` | 7, 850 | The author's original yielded 1,912 characters. All 1,919 UTF-8 bytes matched the verifier's expected text, including two tabs and 44 line breaks. |
+| `2133e6f2` | 5, 437 | All 5,827 UTF-8 bytes matched a separate conversion of the recorded text range. The 50 non-whitespace characters that precede the body are the footer. Writer stored them separately. |
+
+Both results carry warnings. Writer confirmed the order of every non-whitespace character after we included the second document's footer before its body. The author's later Windows and PDF conversions omit one heading from the first document. The original retains it. The two corrected results are regression evidence. Neither case supplies a fresh independent test of the change.
+
 ## Repeating the checks
 
 Use Python 3.9 or later from the repository root. Consult the source terms before retrieving the documents. The following commands create a private directory beside the repository, verify the recorded SHA-256 digests, repeat the check offline and run [the generated tests](../src/early/dos_tests.rs).
