@@ -56,12 +56,12 @@ The 3,297 reserved inputs include 256 documents with publisher language labels c
 
 ### How to check the assignment
 
-In a terminal at the repository root, first prepare the [original sample cache](corpus.md) in `../samples`, the [Macintosh data forks](../corpus/binhex_audit.py) in `../mac-data/forks`, and the [additional documents](../corpus/expand.py) in `../expanded/files`. Keep the third-party documents outside the repository. The command below uses Python 3.9 or later and makes no network requests. Choose a new output filename if `../split.tsv` already exists.
+In a terminal at the repository root, first prepare the [original sample cache](corpus.md) in `../samples`, the [Macintosh data forks](macintosh.md#repeat-the-checks) in `../mac-data/forks`, and the [additional documents](collections.md#how-to-verify-the-collection) in `../expanded/files`. Keep the third-party documents outside the repository. The command below uses Python 3.9 or later and makes no network requests. Choose a new output filename if `../split.tsv` already exists.
 
 ```sh
 python3 corpus/reserve.py ../samples ../mac-data/forks ../expanded/files \
     corpus/expanded.tsv corpus/expanded-govdocs-*.tsv ../split.tsv
-awk 'FNR == 1 && NR != 1 { next } { print }' corpus/division-*.tsv | cmp - ../split.tsv
+awk 'FNR == 1 && NR != 1 { next } { print }' corpus/division-[1-4].tsv | cmp - ../split.tsv
 ```
 
 The second command combines the four assignment tables, keeps just the first heading and compares the result with your copy. A successful comparison prints nothing. The SHA-256 digest of the complete table is `7498df620925844aeee81e10b4255341a2b046ee32607f31b16192d942749f67`.
@@ -74,6 +74,46 @@ The [Working Model inventory](../corpus/laboratory.tsv) records another 19 disti
 | --- | ---: | ---: |
 | Ordinary saves | 9 | 3 |
 | Fast saves | 5 | 2 |
+
+## Separate trial with OS/2 samples
+
+The [OS/2 assignments](../corpus/division-os2.tsv) cover 22 ordinary saves from the Tutorial and Samples disk. All 22 have distinct SHA-256 digests. None matches any of the 11,453 earlier inputs. We compared names, blocks and phrases with the Windows files before assigning these documents. For example, the OS/2 contract shares content with the reserved Windows contract. The OS/2 brief resembles the brief we made available for research. We kept both pairs on their original sides.
+
+We reserved the contract and seven related examples for addressing envelopes and printing labels. We released the other 14 examples to the reader authors. Six of the eight reserved documents are variations on label templates. This concentration limits what the test can tell us about OS/2 documents in general. The OS/2 assignments have SHA-256 digest `75633da422907e61990537ea2fdc3ac6c92f6e7a58f047840a3cc7e383cd5769`.
+
+## Additional trials with Word for Windows 2.x
+
+The [lessons collection](../corpus/laboratory-lessons.tsv) contains 37 Swedish course documents and 14 files from four other archives. The reviewer grouped related exercises, translations, templates and answer sheets by name and shared material. For example, the apparently different names `BOK.DOC` and `VÄNTAN.DOC` mark files with many phrases in common. The reviewer kept the two together. Among 15 Swedish groups, we reserved the four with the lowest minimum digest. Those four groups include 19 documents. We also reserved the two files from the `UPC12BAW` archive. The other 30 went to the reader authors, including the only fast save in that collection.
+
+The [tutorials collection](../corpus/laboratory-tutorials.tsv) added 23 files. The instructor and self-study editions share substantial passages. We kept all 17 together and made them available for research along with a newsletter and a third document. We reserved the four hardware documents together. Two are fast saves. These two smaller trials give us an independent check on fast saves, with very little evidence about how often the reader will handle other edited documents.
+
+| Word for Windows 2.x | Available for research | Reserved for evaluation |
+| --- | ---: | ---: |
+| Ordinary saves | 47 | 23 |
+| Fast saves | 2 | 2 |
+| **Total** | **49** | **25** |
+
+## DOS and Xenix samples
+
+The [DOS and Xenix inventory](../corpus/division-dos.tsv) lists 71 sources for 70 distinct inputs. `CHARTEST.DOC` and `TESTCARA.DOC` have identical bytes. We counted them once. We kept translated examples, related instructions and different editions of the same lesson together. We also kept each mail merge letter with the data it names. For example, the German letter names a separate list of winners. Neither file belongs in an independent test of the other.
+
+The reviewer reserved five of 20 groups. They include two examples from the same Word 2 disk, a graphics document, six newsletters, a separately published Word 5.5 document and nine controls. The other 51 distinct inputs went to the reader authors. The Word 1.10 disk image initially yielded an incorrect copy of the instructions. Removing the extra sector of padding from each track recovered the document and a second control. Both belonged to existing research groups. No reserved input changed.
+
+| Evidence in the source or header | Available for research | Reserved for evaluation |
+| --- | ---: | ---: |
+| DOS Word, byte at offset 116 equals 0 | 12 | 2 |
+| DOS Word, byte equals 4 | 1 | 1 |
+| DOS Word, byte equals 5 | 2 | 1 |
+| DOS Word, byte equals 7 | 14 | 6 |
+| Document attributed to SCO Xenix | 1 | 0 |
+| Other files | 21 | 9 |
+| **Total** | **51** | **19** |
+
+The byte values identify groups of specimens. Several product versions share the same value. The [single Xenix example](https://archive.org/details/word-test) was available for research. We have no second Xenix document for independent evaluation. The archive's PDF was generated by LibreOffice 6.4, so agreement with that copy provides evidence about how another reader interprets this document.
+
+## Coverage of the reserved collection
+
+The inventories cover 11,619 distinct public inputs. Of those, 144 belong to the original collection and 8,074 were available to develop the new reader. We set aside 3,401 before the reader authors inspected the new material. That count includes controls and files whose identity is uncertain. We count original examples prepared by the reviewer separately.
 
 ## How we measure the result
 

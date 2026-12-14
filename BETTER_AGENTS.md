@@ -227,3 +227,9 @@ The [Macintosh investigation](docs/macintosh.md) documents the acquisition, orig
 The [header and field investigation](docs/extensions.md) explains the 176 additional headers, 175 independent imports and a manuscript cut short inside a hyperlink. `corpus/identify.py` now exposes its limited stream reader for `tools/extensions.py`. The original classification stays unchanged. `corpus/extensions.tsv` contains the separate measurements. `src/word97/fields.rs` validates the main field index before ignoring any unlisted starts. On the affected public input, the first 46,779 letters and digits match Writer's main body in order. Other main field problems remain unresolved.
 
 The [table investigation](docs/tables.md) now includes externally stored paragraph properties. All 16 later-format tests and 81 portable examples passed in the isolated integration build. This build has no other historical changes. Repeat the full suite on the combined tree. Finish historical checks, freeze the code and then collect the independent results. No packaging or publication yet.
+
+### Separating the historical examples
+
+The final assignment before testing comprises 11,619 distinct public inputs including the 144 original files. The [evaluation guide](docs/evaluation.md) records 3,401 previously unseen files. `corpus/laboratory.tsv`, `corpus/laboratory-lessons.tsv` and `corpus/laboratory-tutorials.tsv` identify 115 Windows and OS/2 examples. `corpus/division-os2.tsv` records the related OS/2 groups. `corpus/division-dos.tsv` accounts for 71 records, with one byte-for-byte duplicate. These are sample identifiers and measurements only. The accompanying extraction recipes and family reports are being checked.
+
+Finish the DOS, Windows and Word 6 changes. Verify the combined program locally, then have the independent reviewer run both versions on the reserved files. No case from an original release counts as unseen.
