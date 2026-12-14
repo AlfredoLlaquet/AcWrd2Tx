@@ -203,3 +203,9 @@ The verifier prepared `corpus/reserve.py` to keep related editions on the same s
 `corpus/review.tsv` records each of the 47 substantial disagreements and the other 59 comparisons. The [case review](docs/disagreements.md) explains the evidence and uncertainty. `tools/review.py` reproduces the old results and compares new output in separate offline processes. `tools/review_writer.py` counts the structures that Writer imported in all 112 unencrypted compound files. The counts in `corpus/review-writer.tsv` exclude document text. Keep the saved comparisons private.
 
 The first new split contains 7,793 research inputs and 3,297 reserved inputs, separate from the 200 Macintosh data forks. The verifier is checking the new demonstration disks separately. Investigate the two additional Macintosh compound headers, the historical readers and unresolved character values before freezing the program and comparing the expanded collection. GitHub's repository settings showed “Enable release immutability” checked. We changed no settings.
+
+### The independent selection
+
+`corpus/division-1.tsv` through `corpus/division-4.tsv` record the 11,090 assignments, including related editions. [Evaluation rules](docs/evaluation.md) explain how to reproduce and verify them. The 19 additional demonstration files come from separate Windows disks. The verifier held five back, making 3,349 previously unseen cases altogether. No evaluation outcomes were available when the groups were formed.
+
+The initial research run found 73 headers reporting revision 195 and 103 with a longer revision 257 extension. Both variants have consistent piece counts. Check their active text against independent imports before adding support. Keep the existing layout checks for all other documents. The historical specialists are investigating the newly acquired early saves.
