@@ -38,3 +38,9 @@ The main part has 65,571 positions. Its index records 155 starts, 155 separators
 For the corrected file we independently imported the document with Writer, removed embedded binary data and text boxes from the body and joined its paragraphs and headings. We compared letters and digits only, in order and with case preserved. All 46,779 body characters in that comparison matched the beginning of the corrected output. Including running text and text boxes, the output contains 46,939 letters and digits. This leaves punctuation, spacing and the ordering of other parts to verify.
 
 Run `cargo test --locked --offline --lib word97::` for the invented document in which an unlisted control hides “READ me” across two pieces. The test originally returned an empty string. Corrupting any of the three indexed positions or marker types still rules out the correction.
+
+## What a saved deletion means
+
+Word can leave a tracked deletion inside an active piece. A check of the edit order alone cannot distinguish the two views of that paragraph. The [example with 421 deletion elements](disagreements.md) had 1,306 character formatting runs beginning with an explicit deletion flag. It previously returned text without a specific deletion notice. The new [formatting check](../src/word97/revisions.rs) reports that Word recorded tracked deletions. The text remains available for review.
+
+The reader checks the [character formatting page](https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/f5f10f04-d4cc-4ebd-86df-0de6d227675c), its bounds and the leading [character property](https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/7022285b-9621-42e9-ad4d-4e02c115ef18). It does not interpret every override or style, or decide which revision an author approved. A missing warning cannot establish that the text is safe to share.

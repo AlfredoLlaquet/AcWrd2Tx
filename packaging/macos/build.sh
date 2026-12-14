@@ -16,11 +16,11 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p dist "$work/image" "$mount"
-name=acwrd2tx-0.0.1-macOS-15-arm64
+name=acwrd2tx-0.0.2-macOS-15-arm64
 sh packaging/stage.sh "$work/root/usr/local"
 pkgbuild --root "$work/root" --identifier org.thecrumbs.acwrd2tx \
-    --version 0.0.1 --install-location / --ownership recommended "$work/image/$name.pkg"
-hdiutil create -quiet -volname 'AcWrd2Tx 0.0.1' -srcfolder "$work/image" \
+    --version 0.0.2 --install-location / --ownership recommended "$work/image/$name.pkg"
+hdiutil create -quiet -volname 'AcWrd2Tx 0.0.2' -srcfolder "$work/image" \
     -format UDZO -fs HFS+ "dist/$name.dmg"
 hdiutil verify "dist/$name.dmg"
 hdiutil attach -nobrowse -readonly -mountpoint "$mount" "dist/$name.dmg"

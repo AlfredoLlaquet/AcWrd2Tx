@@ -18,7 +18,9 @@ int main(int argc, char **argv) {
     acwrd2tx_result *result = NULL;
     acwrd2tx_options options = {0};
     int calls = 0;
-    CHECK(argc == 3);
+    CHECK(argc == 3 || argc == 4);
+    const int warning = argc == 4;
+    const char *format = warning ? argv[3] : "Word 97-2003";
     FILE *input = fopen(argv[1], "rb");
     FILE *text = fopen(argv[2], "rb");
     CHECK(input && text);
@@ -26,11 +28,12 @@ int main(int argc, char **argv) {
     size_t length = fread(expected, 1, sizeof expected, text);
     CHECK(size && length && feof(input) && feof(text));
     CHECK(!fclose(input) && !fclose(text));
-    CHECK(acwrd2tx_extract(data, size, NULL, &result) == ACWRD2TX_OK);
+    CHECK(acwrd2tx_extract(data, size, NULL, &result) ==
+          (warning ? ACWRD2TX_WARNING : ACWRD2TX_OK));
     CHECK(result && acwrd2tx_text_size(result) == length);
     CHECK(memcmp(acwrd2tx_text(result), expected, length) == 0);
-    CHECK(acwrd2tx_message_size(result) == 0);
-    CHECK(strcmp(acwrd2tx_format(result), "Word 97-2003") == 0);
+    CHECK((acwrd2tx_message_size(result) != 0) == warning);
+    CHECK(strcmp(acwrd2tx_format(result), format) == 0);
     acwrd2tx_free(result);
     options.max_output_bytes = length - 1;
     CHECK(acwrd2tx_extract(data, size, &options, &result) == ACWRD2TX_LIMIT);

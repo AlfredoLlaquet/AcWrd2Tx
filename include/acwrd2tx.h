@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define ACWRD2TX_VERSION "0.0.1"
+#define ACWRD2TX_VERSION "0.0.2"
 
 enum acwrd2tx_status {
     ACWRD2TX_OK = 0,

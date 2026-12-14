@@ -213,14 +213,19 @@ impl Text {
 
     fn character(&mut self, value: char, budget: &mut Budget<'_>) -> Result<()> {
         let format = self.document.format;
-        if matches!(format, Format::Windows | Format::Dos) {
+        if matches!(
+            format,
+            Format::Windows | Format::Os2 | Format::Xenix | Format::Dos
+        ) {
             let previous_return = self.after_carriage_return;
             self.after_carriage_return = value == '\r';
             if previous_return && value == '\n' {
                 return Ok(());
             }
         }
-        if matches!(value, '\u{13}'..='\u{15}') && !matches!(format, Format::Dos | Format::Mac) {
+        if matches!(value, '\u{13}'..='\u{15}')
+            && !matches!(format, Format::Xenix | Format::Dos | Format::Mac)
+        {
             if !self.fields.marker(value)? {
                 self.warn(DAMAGED_FIELD);
             }

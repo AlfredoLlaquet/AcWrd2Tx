@@ -16,7 +16,7 @@ fn markers_keep_paragraphs_tabs_empty_cells_and_both_hyphens() -> Result<()> {
 
 #[test]
 fn legacy_paragraph_pair_can_straddle_pieces() -> Result<()> {
-    for format in [Format::Windows, Format::Dos] {
+    for format in [Format::Windows, Format::Os2, Format::Xenix, Format::Dos] {
         let mut text = Text::new(format);
         let mut budget = Budget::default();
         text.legacy(b"one\r", 437, &mut budget)?;

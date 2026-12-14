@@ -37,6 +37,47 @@ LibreOfficeDev 26.8.0.0.alpha0, build `2c87e51eeaa2b413ff4ae097b2705eea1995d8e5`
 
 For the XML diagnostic, we took the text inside each paragraph and heading in the body, excluding binary data and adding a line feed after each. The last column of the counts compares positions only when the two strings have equal lengths. The method can omit tabs, repeat text nested inside another paragraph and include revisions. It is suitable for the simple Japanese example after inspection. It cannot provide a general answer key. Neither a warning-free extraction nor agreement with another reader establishes a complete transcription.
 
+## What turned up in the larger collection
+
+A long list of extra characters can conceal an omission. We looked first for empty results, large differences in either direction and documents where very few characters appeared to overlap. For this search only, we also tried removing Antiword’s picture labels and bracketed note numbers. That shortcut can remove words an author typed, so it never changes the reported comparison.
+
+We [reopened 27 examples](../corpus/review-cases.tsv) from the development set in Writer. These are selected examples of different problems. They cannot tell us how often the problems occur. In the counts below, *letters and digits* means the ordered sequence after Python’s `str.isalnum()` test. We retained case. This time we counted text inside nested paragraphs only once and omitted embedded binary data. We counted a passage as present when its whole sequence occurred consecutively anywhere in a reader’s result. Such a match cannot establish punctuation, boundaries or position.
+
+### A field that hid most of the manuscript
+
+In `a263d7c30ef3dea81ace`, the original program returned just 4,156 letters and digits. [Thirteen stray field starts](extensions.md#what-happened-to-the-text-after-a-hyperlink) caused it to hide the text that followed. After the correction, the 46,779 letters and digits in Writer’s main paragraphs match the beginning of the new output. That check excludes text boxes, annotations and revision records. All three text boxes together supply a further 93 letters and digits. The running text contributes 67.
+
+In `90052e0c101cd56e5c9b`, the field index needed for that correction is missing. AcWrd2Tx warns about incomplete fields. We found 3,593 null characters in the text. Writer produced 3,593 page number elements. AcWrd2Tx returned 579 letters and digits, Antiword 4,275 and Writer 9,330 in the body alone. We do not know what the author saw.
+
+### Lost rows and additional list numbers
+
+We compared distinct table rows with at least 12 letters and digits each. A repeated row counts once. In the first two documents the entire sequence in Writer’s body also matches AcWrd2Tx. The second document contains 12 text boxes. In the third, Writer’s body matches the beginning of the output, followed by 56 letters and digits from running text.
+
+| First 20 digits of the document digest | Distinct rows checked | Found in AcWrd2Tx | Found in Antiword |
+| --- | ---: | ---: | ---: |
+| `bf14a9b381c65aeb75d7` | 20 | 20 | 2 |
+| `3f60a1436cd40b2d33e6` | 64 | 64 | 7 |
+| `e7114746961ea3a777c6` | 41 | 41 | 3 |
+| `afa41f58f0758729994e` | 40 | 40 | 5 |
+
+In `5018339a0d03fd23cbd3`, Writer’s body and AcWrd2Tx agree on 114,834 letters and digits. We kept each reader’s line breaks, dropped lines with no letters or digits and compared the 1,036 remaining lines in order. All 2,363 additional characters from Antiword were decimal digits at the start of 1,003 lines. Writer identifies 1,003 list items.
+
+### Text boxes, running text and deleted passages
+
+In `d2e23051aa747a4b444d` and `5585193e89cd53687b8c`, every letter and digit in Writer’s body occurs inside a text box. AcWrd2Tx matches the sequences of 9,617 and 3,548 characters respectively. Antiword repeats passages. Take 50 letters and digits from each sequence, starting at positions 2,646 and 1,939 respectively, counting from zero. The first run appears four times in Antiword and the second three times. Each appears once in Writer and AcWrd2Tx. The intended visual reading order of the boxes remains uncertain.
+
+In the six examples with no letters or digits in the body, Writer’s body and Antiword supply no letters or digits. AcWrd2Tx supplies between 5 and 122. Writer puts text in the running heads or footers of all six documents. In four, the sequences there account for the entire difference. The other two contain fields whose original display we cannot confirm.
+
+**Deleted text can survive extraction.** Writer records 421 deletion elements in the body of `b636fb4e3f6d278e9ca2`. We took each deletion’s paragraph text, retained distinct sequences of at least 12 letters and digits and discarded sequences that also appeared in the body outside revision records. Of the 56 remaining sequences, 55 occur in AcWrd2Tx and 49 in Antiword. Neither reader’s plain text tells us which changes the author meant to accept. Treat recovered text as potentially sensitive, even after a successful extraction.
+
+### Same characters in a different order
+
+In `b1d2049206a058426fff`, the readers returned the same 396,216 letters and digits with the same frequencies. Their sequences first differ at position 173,198, counting from zero. Writer agrees with AcWrd2Tx throughout. The next three examples in the measurements show the same pattern. The four documents contain tables. Equal counts cannot tell us whether two adjacent cells traded places.
+
+The seven remaining examples cover six languages. We compared the sequence of letters and digits outside the ASCII range to see whether differences affected those characters. In the first four, all three readers agreed on that sequence. The samples had labels for Arabic, Chinese, French and Russian, respectively. Their counts ranged from 18 to 1,311. In the Spanish sample, Writer and AcWrd2Tx agree on the four such characters. Antiword changes capitalization. This narrow comparison omits letters in the basic Latin alphabet, punctuation, combining marks, spacing and direction controls.
+
+Two examples illustrate the limits of comparisons across text boxes. In the Arabic document `050ff1c9293c4a0d1f90`, both readers preserve the sequence inside each of Writer’s 23 boxes. Antiword has 58 additional letters and digits after the first 16. In the Japanese document `7957ab3f71142bb61b87`, AcWrd2Tx preserves all four sequences and Antiword preserves three. The two readers return identical counts of each letter and digit in the Japanese document. Neither reader’s sequence matches the order of the boxes in Writer’s XML in either document. Establishing which passage belongs first would require better evidence of how the author arranged the page.
+
 ## Repeat the comparisons
 
 Use a Linux machine with Python 3.9 or later, Bubblewrap, `unshare`, Antiword, LibreOffice Writer and the Debian libmwaw tools. The comparison programs need permission to create user and network namespaces. Run the commands from the repository root. Start with the [verified sample cache](corpus.md#reproduce-the-collection) in `../samples`. Build the [original release](https://github.com/AlfredoLlaquet/AcWrd2Tx/tree/v0.0.1) separately and put its command-line program at `../baseline/acwrd2tx`.
@@ -52,4 +93,32 @@ python3 tools/review.py original-mac ../samples ../mac-check --baseline ../basel
 
 The [comparison program](../tools/review.py) accepts `--antiword` and `--maps` for alternative Antiword locations. Supply `--mwaw` and `--library` for the path to `mwaw2text` and its shared library. The [Writer check](../tools/review_writer.py) accepts `--office` for the LibreOffice folder containing `program/soffice`. Writer gets a fresh profile for each input, a 35-second timeout, 25 CPU seconds, 2.5 GiB of address space and a 64 MiB limit per output file. The other readers use the [original process limits](accuracy.md#reproduce-the-public-comparison).
 
-The first command that runs `review.py` checks the old reader against every published measurement. In the new `checks.tsv`, the first 20 hexadecimal digits identify the input. The program checks for collisions in the selected collection. The old and new exit codes record each AcWrd2Tx outcome. Zero means success, one means success with warnings. The reference column names the other reader. “Change” compares the two AcWrd2Tx versions. “Agreement” and the first differing character position compare the new reader with the other program. The position counts Unicode characters from zero. Each private ZIP uses the full input digest as its name and contains the available outputs as `old.txt`, `new.txt` and `reference.txt`. A missing output is distinct from an empty file.
+The first command that runs `review.py` checks the old reader against every original measurement. In the new `checks.tsv`, the first 20 hexadecimal digits identify the input. The program checks for collisions in the selected collection. The old and new exit codes record each AcWrd2Tx outcome. Zero means success, one means success with warnings. The reference column names the other reader. “Change” compares the two AcWrd2Tx versions. “Agreement” and the first differing character position compare the new reader with the other program. The position counts Unicode characters from zero. The `old_agreement` and `old_letters` columns compare the original output with the same independent reader. The `hashes.tsv` table preserves SHA-256 digests of the complete UTF-8 outputs. Keep that table private. A digest can identify a short passage by confirming a guess about its contents. Each private ZIP uses the full input digest as its name and contains the available outputs as `old.txt`, `new.txt` and `reference.txt`. A missing output is distinct from an empty file.
+
+### Additional collections
+
+Prepare the [verified inventory](collections.md#how-to-verify-the-collection) and [Macintosh data forks](macintosh.md#repeat-the-checks). We used `../expanded/files` and `../mac-data/forks`. The expanded comparison joins the four [assignment tables](evaluation.md#how-to-check-the-assignment) to the inventories by SHA-256 digest and sorts the chosen documents by that digest. The following commands run the development checks in batches of at most 2,000 documents. Use a fresh private directory for each batch.
+
+```sh
+for part in 1 2 3 4
+do
+    python3 tools/review.py expanded ../expanded/files "../comparison-$part" \
+        --baseline ../baseline/acwrd2tx --part "$part" \
+        --split corpus/division-[1-4].tsv \
+        --inventory corpus/expanded.tsv corpus/expanded-govdocs-*.tsv
+done
+python3 tools/review_cases.py ../expanded/files ../cases
+python3 tools/review.py binhex ../mac-data/forks ../binhex-pairs --baseline ../baseline/acwrd2tx
+```
+
+The [selected case check](../tools/review_cases.py) accepts the same location options for Writer and Antiword. The `cases.tsv` measurements refer only to the 27 development examples above. For the [historical samples](../tools/laboratory.py), we used `../lab` as the root of the cache. Put the [DOS collection](../corpus/division-dos.tsv) in `../dos-files`, naming each sample with its full SHA-256 digest followed by `.doc`. The two entries with the same digest need only one copy.
+
+```sh
+python3 tools/review.py laboratory ../lab/demo ../demo-pairs --baseline ../baseline/acwrd2tx
+python3 tools/review.py os2 ../lab/os2 ../os2-pairs --baseline ../baseline/acwrd2tx
+python3 tools/review.py lessons ../lab/lesson ../lesson-pairs --baseline ../baseline/acwrd2tx
+python3 tools/review.py tutorials ../lab/tutorial ../tutorial-pairs --baseline ../baseline/acwrd2tx
+python3 tools/review.py dos ../dos-files ../dos-pairs --baseline ../baseline/acwrd2tx
+```
+
+For the independent evaluation, use the [reserved copies](evaluation.md) and add `--group evaluation` to each `review.py` command for the additional collections. Choose new output folders. For `expanded`, use only parts 1 and 2. A reader returning an error, a timeout or invalid UTF-8 gives no text for comparison. An empty successful output still counts as a result.

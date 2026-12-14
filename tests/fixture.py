@@ -83,15 +83,6 @@ def rows():
     return data
 
 
-if __name__ == "__main__":
-    folder = Path(sys.argv[1])
-    folder.mkdir(exist_ok=True, parents=True)
-    (folder / "example.doc").write_bytes(document())
-    (folder / "expected.txt").write_bytes(EXPECTED.encode("utf-8"))
-    (folder / "table.doc").write_bytes(rows())
-    (folder / "table.txt").write_bytes(TABLE_TEXT.encode("utf-8"))
-
-
 def large_rows():
     """The row flags occupy a separate Data stream. Two rows share one record."""
     data = rows()
@@ -114,3 +105,21 @@ def large_rows():
     pack_into("<H", extra, 11, len(group))
     extra[13:13 + len(group)] = group
     return data + extra
+
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1])
+    folder.mkdir(exist_ok=True, parents=True)
+    (folder / "example.doc").write_bytes(document())
+    (folder / "expected.txt").write_bytes(EXPECTED.encode("utf-8"))
+    (folder / "table.doc").write_bytes(rows())
+    (folder / "table.txt").write_bytes(TABLE_TEXT.encode("utf-8"))
+    from layouts import os2, windows_edit, xenix
+    for name, contents, answer in [
+        ("xenix", xenix(b"First.\r\nLast."), b"First.\nLast."),
+        ("os2", os2(b"First."), b"First.\n"),
+        ("edited", windows_edit(b"Hello again.", 45), b"Hello again.\n"),
+        ("large", large_rows(), TABLE_TEXT.encode("utf-8")),
+    ]:
+        (folder / (name + ".doc")).write_bytes(contents)
+        (folder / (name + ".txt")).write_bytes(answer)

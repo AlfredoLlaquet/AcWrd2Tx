@@ -22,11 +22,19 @@ if __name__ == "__main__":
     for name in ("shared.exe", "static.exe"):
         check([Path(name).resolve(), example, "expected.txt"])
         check([Path(name).resolve(), "table.doc", "table.txt"])
+        check([Path(name).resolve(), "large.doc", "large.txt"])
+        for case, description in (("xenix", "Word for SCO Xenix"), ("os2", "Word for OS/2"),
+                                  ("edited", "Early Word for Windows")):
+            check([Path(name).resolve(), case + ".doc", case + ".txt", description])
     search = Path("search.exe").resolve()
     check([search, "table.doc", "Three\t\nNext"], expected_output=b"Found at byte 10.\r\n")
+    check([search, "edited.doc", "Hello again."], expected_output=b"Found at byte 0.\r\n")
+    check([search, "xenix.doc", "Last."], expected_output=b"Found at byte 7.\r\n")
+    check([search, "edited.doc", "Removed."], expected_status=1)
+    check([search, "os2.doc", "Not part"], expected_status=1)
     for word in ("Café", "Català", "España", "سلام", "שלום", "東京", "🌎"):
         offset = expected.index(word.encode("utf-8"))
         check([search, example, word], expected_output=f"Found at byte {offset}.\r\n".encode())
     for word in ("OBSOLETE", "HYPERLINK"):
         check([search, example, word], expected_status=1)
-    print("Both input methods, both C libraries and all ten C++ searches passed.")
+    print("Both input methods, both C libraries and all fourteen C++ searches passed.")

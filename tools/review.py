@@ -21,7 +21,9 @@ from compare import comparison, details, read, restrict
 CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 HEADINGS = ["input", "old_exit", "new_exit", "reference", "reference_exit",
             "change", "agreement", "letters", "new_length", "reference_length",
-            "first_difference", "tabs_to_breaks", "breaks_to_tabs"]
+            "first_difference", "tabs_to_breaks", "breaks_to_tabs",
+            "old_agreement", "old_letters", "old_length"]
+PART_SIZE = 2000
 
 
 def rows(table):
@@ -45,7 +47,33 @@ def documents(args):
             if row["set"] == args.group:
                 yield args.files / f"{int(row['index']):03d}.doc", row, "libmwaw"
         return
-    assigned = {r["sha256"]: r["set"] for r in rows(args.split)}
+    if args.collection in ("laboratory", "os2", "dos", "lessons", "tutorials"):
+        if args.collection == "dos":
+            # The same document can be present in more than one distribution.
+            unique = {}
+            for row in rows(CORPUS / "division-dos.tsv"):
+                if unique.setdefault(row["sha256"], row)["set"] != row["set"]:
+                    raise ValueError("A DOS document appears in both sets.")
+            selection = unique.values()
+        elif args.collection in ("lessons", "tutorials"):
+            selection = rows(CORPUS / f"laboratory-{args.collection}.tsv")
+        else:
+            selection = rows(CORPUS / "laboratory.tsv")
+            os2 = args.collection == "os2"
+            selection = [r for r in selection if ("OS2" in r["disk"]) == os2]
+        for row in selection:
+            if row["set"] == args.group:
+                if args.collection == "dos" and row["family"] != "DOS Word":
+                    reader = "none"
+                else:
+                    reader = "Antiword"
+                yield args.files / (row["sha256"] + ".doc"), row, reader
+        return
+    assigned = {}
+    for path in args.split:
+        for row in rows(path):
+            if assigned.setdefault(row["sha256"], row["set"]) != row["set"]:
+                raise ValueError("An input appears in both sets.")
     selected = {digest for digest, group in assigned.items() if group == args.group}
     # The Macintosh archive uses separate filenames and a separate comparison.
     selected.difference_update(r["sha256"] for r in rows(CORPUS / "binhex.tsv"))
@@ -57,7 +85,10 @@ def documents(args):
             selected.remove(digest)
             if row["family"] == "Classic Mac":
                 reader = "libmwaw"
-            elif row["family"] in ("Word 97 and later", "Word 6/95", "Early Windows"):
+            elif (row["family"] in ("Word 97 and later", "Word 6/95", "Early Windows", "DOS Word")
+                  or (row["family"], row["version"]) in {
+                      ("Other compound Word", "0x00c3"), ("Other compound", "99a66500")
+                  }):
                 reader = "Antiword"
             else:
                 reader = "none"
@@ -117,6 +148,11 @@ def change(old, new):
     if old == new:
         return "identical", 0, 0
     if old.replace("\t", "\n") != new.replace("\t", "\n"):
+        # A row ending in a line feed can remove the need for the separator
+        # that AcWrd2Tx would otherwise insert before the next document part.
+        remove = {9: None, 10: None}
+        if old.translate(remove) == new.translate(remove):
+            return "separator count", "", ""
         return "text differs", "", ""
     line = sum(a == "\t" and b == "\n" for a, b in zip(old, new))
     return "separators", line, line + new.count("\t") - old.count("\t")
@@ -142,11 +178,18 @@ def measure(item, args):
     problem = ""
     if args.collection == "original":
         problem = verify_original(row, old_status, old, reference_status, other)
+    # Private digests can identify very short passages. Publish the change
+    # categories and counts, while keeping these digests with the raw results.
+    hashes = [digest]
     with zipfile.ZipFile(args.output / (digest + ".zip"), "x", zipfile.ZIP_DEFLATED,
                          compresslevel=1) as archive:
         for key, value in (("old", old), ("new", new), ("reference", other)):
-            if value is not None:
-                archive.writestr(key + ".txt", value.encode("utf-8"))
+            if value is None:
+                hashes.append("")
+            else:
+                raw = value.encode("utf-8")
+                hashes.append(sha256(raw).hexdigest())
+                archive.writestr(key + ".txt", raw)
     category, to_break, to_tab = change(old, new)
     agreement = comparison(new, other)
     letters = details(new, other)[0].replace("Antiword", "reference")
@@ -158,19 +201,24 @@ def measure(item, args):
         digest[:20], old_status, status, reader, reference_status, category,
         agreement, letters, len(new) if new is not None else "",
         len(other) if other is not None else "", first, to_break, to_tab,
-    ], problem
+        comparison(old, other), details(old, other)[0].replace("Antiword", "reference"),
+        len(old) if old is not None else "",
+    ], problem, hashes
 
 
 def run(args):
     inputs = list(documents(args))
+    # A new acquisition may list mirrors or editions in a different order.
+    if args.collection == "expanded":
+        inputs.sort(key=lambda item: item[1]["sha256"])
     keys = [r["sha256"] for _, r, _ in inputs]
     if not keys or len(set(k[:20] for k in keys)) != len(keys):
         raise ValueError("The selection is empty or has a repeated document identifier.")
     if not all(re.fullmatch(r"[a-f0-9]{64}", k) for k in keys):
         raise ValueError("Each document must have a complete SHA-256 digest.")
     if args.part is not None:
-        start = (args.part - 1) * 3000
-        inputs = inputs[start:start + 3000]
+        start = (args.part - 1) * PART_SIZE
+        inputs = inputs[start:start + PART_SIZE]
         if args.part < 1 or not inputs:
             raise ValueError("Choose an existing part, starting at 1.")
     args.output = args.output.resolve()
@@ -189,13 +237,17 @@ def run(args):
     changed = Counter()
     agreement = Counter()
     failures = 0
-    with (args.output / "checks.tsv").open("x", encoding="utf-8", newline="") as stream:
+    with (args.output / "checks.tsv").open("x", encoding="utf-8", newline="") as stream, \
+            (args.output / "hashes.tsv").open("x", encoding="utf-8", newline="") as fingerprints:
+        hashes = csv.writer(fingerprints, delimiter="\t", lineterminator="\n")
+        hashes.writerow(["input_sha256", "old_sha256", "new_sha256", "reference_sha256"])
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(HEADINGS)
         with multiprocessing.Pool(args.workers) as pool:
             print(f"Comparing {len(inputs)} documents offline.", flush=True)
-            for i, (record, problem) in enumerate(pool.imap(partial(measure, args=args), inputs), 1):
+            for i, (record, problem, digests) in enumerate(pool.imap(partial(measure, args=args), inputs), 1):
                 writer.writerow(record)
+                hashes.writerow(digests)
                 changed[record[5]] += 1
                 agreement[record[6]] += 1
                 if problem:
@@ -203,16 +255,20 @@ def run(args):
                     failures += 1
                 if i % 100 == 0:
                     stream.flush()
+                    fingerprints.flush()
                     print(f"Checked {i} of {len(inputs)} documents.", flush=True)
     print("Changes since 0.0.1", dict(changed))
     print("Agreement with the other readers", dict(agreement))
-    if failures or (readers != {"none"} and agreement["unavailable"] == len(inputs)):
+    if failures:
         raise SystemExit("Check the tools and the results before using these measurements.")
+    if readers != {"none"} and agreement["unavailable"] == len(inputs):
+        print("No paired output. Check the reference reader and its support for this format.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("collection", choices=("original", "original-mac", "binhex", "expanded"))
+    parser.add_argument("collection", choices=("original", "original-mac", "binhex", "expanded",
+                                              "laboratory", "os2", "dos", "lessons", "tutorials"))
     parser.add_argument("files", type=Path, help="Local folder with the verified inputs")
     parser.add_argument("output", type=Path, help="New private folder for outputs and counts")
     parser.add_argument("--baseline", type=Path, required=True, help="Version 0.0.1 executable")
@@ -223,8 +279,8 @@ if __name__ == "__main__":
     parser.add_argument("--library", type=Path, default=Path("/usr/lib/x86_64-linux-gnu/libmwaw-0.3.so.3"))
     parser.add_argument("--group", choices=("development", "evaluation"), default="development")
     parser.add_argument("--inventory", type=Path, nargs="+", help="Tables of new inputs")
-    parser.add_argument("--split", type=Path, help="Assignments from corpus/reserve.py")
-    parser.add_argument("--part", type=int, help="Compare one group of 3,000 documents, starting at 1")
+    parser.add_argument("--split", type=Path, nargs="+", help="Assignments from corpus/reserve.py")
+    parser.add_argument("--part", type=int, help="Compare one group of 2,000 documents, starting at 1")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
     args = parser.parse_args()
     if args.collection == "expanded" and not (args.inventory and args.split):

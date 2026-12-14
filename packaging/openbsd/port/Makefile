@@ -1,5 +1,5 @@
 COMMENT =		extract plain text from legacy Microsoft Word files
-DISTNAME =		acwrd2tx-0.0.1
+DISTNAME =		acwrd2tx-0.0.2
 SHARED_LIBS =		acwrd2tx 0.0
 CATEGORIES =		textproc
 HOMEPAGE =		https://github.com/AlfredoLlaquet/AcWrd2Tx

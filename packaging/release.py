@@ -10,9 +10,9 @@ import time
 
 REPOSITORY = "AlfredoLlaquet/AcWrd2Tx"
 BASE = "https://github.com/" + REPOSITORY
-TAG = "v0.0.1"
+TAG = "v0.0.2"
 DOWNLOAD = BASE + "/releases/download/" + TAG + "/"
-PACKAGES = sorted("acwrd2tx-0.0.1-" + platform for platform in (
+PACKAGES = sorted("acwrd2tx-0.0.2-" + platform for platform in (
     "FreeBSD-15.1-amd64.pkg",
     "OpenBSD-8.0-amd64.tgz",
     "Ubuntu-24.04-x86_64.tar.gz",
@@ -120,16 +120,18 @@ def publish():
     run = BASE + "/actions/runs/" + os.environ["GITHUB_RUN_ID"]
     notes = f"""AcWrd2Tx recovers plain UTF-8 text from legacy Microsoft Word files. It includes a command-line reader, a C header and static and shared libraries. It needs no office suite.
 
+This version reads additional fast saves, recovers more historical character sets and keeps many table rows on separate lines. The [comparison report]({BASE}/blob/{TAG}/docs/comparison.md) explains what we recovered, what we could verify independently and where the evidence runs out.
+
 Start with the [installation instructions and test results]({BASE}/blob/{TAG}/README.md). Check the package against SHA256SUMS before installing. The local OpenBSD package and desktop installers have no publisher signature. The macOS installer is not notarized.
 
 We designed the portable reader for BSD first. This [build and installation run]({run}) tested native FreeBSD and OpenBSD packages, the Ubuntu archive, the Apple silicon disk image and the Windows x64 installer. We tested Windows Server 2025 x64 and Windows 11 through x64 emulation. Windows 10 remains untested.
 
-See the [compatibility table]({BASE}/blob/{TAG}/docs/compatibility.md) before relying on an early file. The DOS, classic Macintosh, early Windows and Word 6/95 readers are experimental. Review recovered text for hidden passages and tracked deletions before sharing it.
+See the [compatibility table]({BASE}/blob/{TAG}/docs/compatibility.md) before relying on an early file. The DOS, SCO Xenix, classic Macintosh, early Windows, OS/2 and Word 6/95 readers are experimental. Review recovered text for hidden passages and tracked deletions before sharing it.
 
 Source commit {commit}. Licensed under BSD 2-Clause."""
     draft = api("releases", "--method", "POST", "-f", "tag_name=" + TAG,
                 "-f", "target_commitish=" + commit, "-F", "draft=true",
-                "-f", "name=AcWrd2Tx 0.0.1", "-f", "body=" + notes)
+                "-f", "name=AcWrd2Tx 0.0.2", "-f", "body=" + notes)
     path = "releases/" + str(draft["id"])
     require(draft["draft"] and draft["target_commitish"] == commit, "Unexpected draft target.")
     subprocess.run(["gh", "release", "upload", TAG, "--repo", REPOSITORY,

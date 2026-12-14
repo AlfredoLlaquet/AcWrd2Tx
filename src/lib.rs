@@ -38,6 +38,8 @@ pub enum Format {
     Word97,
     Word6,
     Windows,
+    Os2,
+    Xenix,
     Dos,
     Mac,
 }

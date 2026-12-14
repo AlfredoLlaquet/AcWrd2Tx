@@ -1,0 +1,17 @@
+input	reader_letters	antiword_letters	writer_body_letters	body_equals_reader	main_letters	reader_starts_with_main	running_letters	text_boxes	list_items	numbered_lines	extra_digits	page_numbers	deletions	rows	rows_in_reader	rows_in_antiword	deleted	deleted_in_reader	deleted_in_antiword
+a263d7c30ef3dea81ace	46939	46875	46872	False	46779	True	68	3	7			0	0	11	11	9	0	0	0
+90052e0c101cd56e5c9b	579	4275	9330	False	9330	False	0	0	0			3593	0	0	0	0	0	0	0
+5018339a0d03fd23cbd3	114834	117197	114834	True	114834	True	0	0	1003	1003	2363	0	0	0	0	0	0	0	0
+bf14a9b381c65aeb75d7	4322	134	4322	True	4322	True	0	0	0			0	0	20	20	2	0	0	0
+3f60a1436cd40b2d33e6	11293	840	11293	True	0		0	12	0			0	0	64	64	7	0	0	0
+e7114746961ea3a777c6	17615	1240	17559	False	17559	True	56	0	0			0	0	41	41	3	0	0	0
+afa41f58f0758729994e	273257	41916	273219	False	266990	False	43	70	242			0	0	40	40	5	0	0	0
+b636fb4e3f6d278e9ca2	228105	204398	227890	False	198619	False	167	51	154			0	421	693	692	420	56	55	49
+d2e23051aa747a4b444d	9617	10892	9617	True	0		0	5	0			0	0	0	0	0	0	0	0
+5585193e89cd53687b8c	3548	4593	3548	True	0		0	8	0			0	0	0	0	0	0	0	0
+47ff8c99d08ba375f35d	122	0	0	False	0		122	0	0			0	0	0	0	0	0	0	0
+4aa826b6ff4941205082	23	0	0	False	0		23	0	0			0	0	0	0	0	0	0	0
+59fe582f2b2c23530cab	5	0	0	False	0		29	0	0			0	0	0	0	0	0	0	0
+e2e07b9b860d80dbe5e6	5	0	0	False	0		5	0	0			0	0	0	0	0	0	0	0
+ee6c3d6c3c64c8c94928	19	0	0	False	0		19	0	0			0	0	0	0	0	0	0	0
+efe08c3e6981b023287f	5	0	0	False	0		29	0	0			0	0	0	0	0	0	0	0

@@ -43,7 +43,7 @@ export PORTSDIR="$work/ports"
 port="$PORTSDIR/mystuff/textproc/acwrd2tx"
 mkdir -p "$port" "$PORTSDIR/distfiles"
 cp -R packaging/openbsd/port/Makefile packaging/openbsd/port/pkg "$port/"
-name=acwrd2tx-0.0.1
+name=acwrd2tx-0.0.2
 mkdir "$work/$name"
 cp -R Cargo.toml Cargo.lock src tests include examples docs LICENSE README.md \
     bsd-first.svg "$work/$name/"

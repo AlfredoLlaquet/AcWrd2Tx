@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from fixture import TABLE_TEXT, document, large_rows, rows
+from layouts import layouts
 
 # The byte positions refer to the compound layout in fixture.py.
 WORD = 3 * 512
@@ -67,6 +68,9 @@ def run(program):
     digest = sha256()
     cases = [*historical(), *multilingual(), ("table rows", rows(), 0, TABLE_TEXT),
              ("large table rows", large_rows(), 0, TABLE_TEXT)]
+    for label, contents, expected, _ in layouts("The new edition"):
+        clean = label.startswith("Compound ") and not label.endswith(" Japanese")
+        cases.append((label, contents, 0 if clean else 1, expected))
     for name, contents, status, expected in cases:
         result = subprocess.run([program, "-"], input=contents, capture_output=True, timeout=10)
         if result.returncode != status or result.stdout != expected.encode("utf-8"):

@@ -30,6 +30,8 @@ fn evaluate(result: crate::Result<Document>) -> (c_int, Output) {
                 Format::Word97 => c"Word 97-2003",
                 Format::Word6 => c"Word 6/95",
                 Format::Windows => c"Early Word for Windows",
+                Format::Os2 => c"Word for OS/2",
+                Format::Xenix => c"Word for SCO Xenix",
                 Format::Dos => c"Word for DOS",
                 Format::Mac => c"Classic Word for Macintosh",
             };

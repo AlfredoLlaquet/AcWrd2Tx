@@ -1,14 +1,19 @@
 //! Word 6 and Word 95 keep their indexes and text together in WordDocument.
-//! See docs/word6.md for evidence, supported layouts, and remaining uncertainty.
+//! See docs/word6-research.md for evidence, supported layouts, and remaining uncertainty.
 
 use crate::bytes::{range, u16le, u32le};
 use crate::cfb::Compound;
 use crate::text::Text;
 use crate::{Budget, Document, Error, Format, Result};
 
+mod big5;
+mod tables;
+use tables::Edits;
+
 const BAD_LENGTH: Error = Error::Malformed("Word's text lengths disagree with the saved document.");
 const BAD_PIECES: Error = Error::Malformed("The Word 6 or Word 95 piece table is inconsistent.");
 const BAD_FONTS: Error = Error::Malformed("The document has an incomplete font table.");
+const PARAGRAPH_DESCRIPTOR_SIZE: usize = 7;
 const UNKNOWN_ENCODING: Error = Error::Unsupported(
     "AcWrd2Tx could not establish the character encoding of this Word 6 or Word 95 document.",
 );
@@ -23,7 +28,7 @@ pub(crate) fn parse(
 
 fn extract_stream(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     let identity = u16le(data, 0)?;
-    if !matches!(identity, 0xa5dc | 0xa697) {
+    if !matches!(identity, 0xa5dc | 0xa697 | 0xa699) {
         return Err(Error::Unsupported(
             "This document uses an unrecognized early Word format.",
         ));
@@ -71,10 +76,55 @@ fn extract_stream(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
         if bytes.len() % width != 0 {
             return Err(BAD_LENGTH);
         }
-        stories.check_length(bytes.len() / width)?;
-        stories.read_piece(first, bytes, budget)?;
+        let current = if width == 1
+            && bytes.len() == stories.ends[7] + 2
+            && has_two_terminators(word, bytes, budget)?
+        {
+            stories.text.warn(
+                "Two extra paragraph marks follow the notes and headers. AcWrd2Tx kept only the declared text.",
+            );
+            &bytes[..stories.ends[7]]
+        } else {
+            bytes
+        };
+        stories.check_length(current.len() / width)?;
+        stories.read_piece(first, current, Edits::default(), budget)?;
     }
     stories.text.finish(budget)
+}
+
+// Two revision 101 saves use a second terminal paragraph mark. Check both
+// position tables and the physical text before accepting this exception.
+fn has_two_terminators(word: &[u8], bytes: &[u8], budget: &mut Budget<'_>) -> Result<bool> {
+    let notes = u32le(word, 56)?;
+    let headers = u32le(word, 60)?;
+    if u16le(word, 2)? != 101
+        || notes < 2
+        || headers < 1
+        || word[64..84].iter().any(|&byte| byte != 0)
+        || !bytes.ends_with(b"\r\r")
+    {
+        return Ok(false);
+    }
+    // Both counts belong to a checked total no larger than i32::MAX.
+    for (index, limit, last) in [(3, notes - 2, notes + 4), (11, headers - 1, headers + 2)] {
+        let positions = directory_entry(word, index)?;
+        if positions.len() < 12
+            || positions.len() % 4 != 0
+            || u32le(positions, 0)? != 0
+            || u32le(positions, positions.len() - 8)? != limit
+            || u32le(positions, positions.len() - 4)? != last
+        {
+            return Ok(false);
+        }
+        for offset in (4..positions.len()).step_by(4) {
+            budget.charge(4)?;
+            if u32le(positions, offset - 4)? > u32le(positions, offset)? {
+                return Ok(false);
+            }
+        }
+    }
+    Ok(true)
 }
 
 struct Stories<'a> {
@@ -125,6 +175,7 @@ impl<'a> Stories<'a> {
     ) -> Result<()> {
         // Skip property records by their declared sizes. Never look for the
         // marker byte inside a record, where the same value can occur as data.
+        let groups = data;
         let mut properties = 0;
         while data.first() == Some(&1) {
             let size = usize::from(u16le(data, 1)?) + 3;
@@ -159,7 +210,8 @@ impl<'a> Stories<'a> {
             let size = (end - self.position)
                 .checked_mul(self.encoding.width())
                 .ok_or(BAD_PIECES)?;
-            self.read_piece(offset, range(physical, offset, size)?, budget)?;
+            let edits = Edits { groups, modifier };
+            self.read_piece(offset, range(physical, offset, size)?, edits, budget)?;
         }
         Ok(())
     }
@@ -168,6 +220,7 @@ impl<'a> Stories<'a> {
         &mut self,
         mut offset: usize,
         mut data: &[u8],
+        edits: Edits<'_>,
         budget: &mut Budget<'_>,
     ) -> Result<()> {
         let width = self.encoding.width();
@@ -189,7 +242,8 @@ impl<'a> Stories<'a> {
                 if self.story != 0 && self.position == self.ends[self.story - 1] {
                     self.text.boundary(budget)?;
                 }
-                self.encoding.append(&mut self.text, part, offset, budget)?;
+                self.encoding
+                    .append(&mut self.text, part, offset, edits, budget)?;
             }
             data = rest;
             self.position += count;
@@ -274,56 +328,111 @@ struct Encoding<'a> {
     word: &'a [u8],
     fonts: Vec<u8>,
     pages: &'a [u8],
+    paragraphs: Option<&'a [u8]>,
+    regional_fonts: bool,
     default_page: Option<u16>,
-    japanese: bool,
+    two_byte: Option<TwoByte>,
+}
+
+#[derive(Clone, Copy)]
+enum TwoByte {
+    Japanese,
+    TraditionalChinese,
+}
+
+fn cp950(unit: u16) -> Option<char> {
+    if unit <= 127 {
+        return char::from_u32(u32::from(unit));
+    }
+    let [lead, trail] = unit.to_be_bytes();
+    let index = match trail {
+        0x40..=0x7e => trail - 0x40,
+        0xa1..=0xfe => 63 + (trail - 0xa1),
+        _ => return None,
+    };
+    let value = *big5::row(lead)?.get(usize::from(index))?;
+    if value == 0 {
+        return None;
+    }
+    char::from_u32(u32::from(value))
 }
 
 impl<'a> Encoding<'a> {
     fn read(word: &'a [u8], identity: u16, flags: u16, budget: &mut Budget<'_>) -> Result<Self> {
         let fonts = font_charsets(word, budget)?;
         let language = windows_code_page(u16le(word, 6)?);
-        let japanese = identity == 0xa697;
-        if japanese != (flags & 0x1000 != 0) {
+        let revision = u16le(word, 2)?;
+        let two_byte = match identity {
+            0xa697 => Some(TwoByte::Japanese),
+            0xa699 if revision == 101 && flags & 4 == 0 && word[18] == 0 => {
+                Some(TwoByte::TraditionalChinese)
+            }
+            0xa699 => return Err(Error::Unsupported(
+                "AcWrd2Tx supports only the full Windows revision 101 save for this Traditional Chinese layout.",
+            )),
+            _ => None,
+        };
+        if two_byte.is_some() != (flags & 0x1000 != 0) {
             return Err(UNKNOWN_ENCODING);
         }
         let default_page = match (word[18], u16le(word, 20)?) {
             (0, 0) => language,
-            (1, 256) if language == Some(1252) || japanese => Some(10000),
+            (1, 256) if language == Some(1252) || two_byte.is_some() => Some(10000),
+            // These Macintosh saves specify Windows text and Macintosh tables.
+            (1, 0)
+                if revision == 104
+                    && language == Some(1252)
+                    && u16le(word, 22)? == 256
+                    && fonts.contains(&77)
+                    && two_byte.is_none() =>
+            {
+                language
+            }
             _ => return Err(UNKNOWN_ENCODING),
         };
-        if japanese && (!fonts.contains(&128) || fonts.iter().any(|c| matches!(c, 129 | 134 | 136)))
-        {
-            return Err(UNKNOWN_ENCODING);
-        }
-        let pages = if !japanese && fonts.iter().any(|c| !matches!(c, 0 | 1 | 2 | 77)) {
-            let pages = directory_entry(word, 12)?;
-            if !pages.is_empty() {
-                if pages.len() < 10 || (pages.len() - 4) % 6 != 0 {
-                    return Err(BAD_FONTS);
-                }
-                let count = (pages.len() - 4) / 6;
-                for i in 0..count {
-                    budget.charge(6)?;
-                    if u32le(pages, i * 4)? >= u32le(pages, i * 4 + 4)? {
-                        return Err(BAD_FONTS);
-                    }
-                }
+        if let Some(encoding) = two_byte {
+            let required = match encoding {
+                TwoByte::Japanese => 128,
+                TwoByte::TraditionalChinese => 136,
+            };
+            if !fonts.contains(&required)
+                || fonts
+                    .iter()
+                    .any(|&c| c != required && matches!(c, 128 | 129 | 134 | 136))
+            {
+                return Err(UNKNOWN_ENCODING);
             }
-            pages
+        }
+        // Revision 104 can override the character set even when no font
+        // identifies a different alphabet. This occurs in pasted text.
+        let regional_fonts = fonts.iter().any(|c| !matches!(c, 0 | 1 | 2 | 77));
+        let pages = if two_byte.is_none() && (revision == 104 || regional_fonts) {
+            page_index(word, 12, budget)?
         } else {
             &[]
+        };
+        let paragraphs = if two_byte.is_none() {
+            match page_index(word, 13, budget) {
+                Ok(index) => Some(index),
+                Err(Error::Malformed(_)) => None,
+                Err(other) => return Err(other),
+            }
+        } else {
+            None
         };
         Ok(Self {
             word,
             fonts,
             pages,
+            paragraphs,
+            regional_fonts,
             default_page,
-            japanese,
+            two_byte,
         })
     }
 
     fn width(&self) -> usize {
-        if self.japanese {
+        if self.two_byte.is_some() {
             2
         } else {
             1
@@ -334,22 +443,33 @@ impl<'a> Encoding<'a> {
         &self,
         text: &mut Text,
         bytes: &[u8],
-        mut offset: usize,
+        offset: usize,
+        edits: Edits<'_>,
         budget: &mut Budget<'_>,
     ) -> Result<()> {
-        if self.japanese {
-            text.warn("AcWrd2Tx inferred Japanese from the document's font table. Some symbols may differ.");
+        if let Some(encoding) = self.two_byte {
+            let (decode, warning, missing): (fn(u16) -> Option<char>, _, _) = match encoding {
+                TwoByte::Japanese => (
+                    crate::text::cp932,
+                    "AcWrd2Tx inferred Japanese from the document's font table. Some symbols may differ.",
+                    "AcWrd2Tx replaced an unrecognized Japanese character with U+FFFD.",
+                ),
+                TwoByte::TraditionalChinese => (
+                    cp950,
+                    "AcWrd2Tx inferred Traditional Chinese from the document's header and fonts. Some symbols may differ.",
+                    "AcWrd2Tx replaced an unrecognized Traditional Chinese character with U+FFFD.",
+                ),
+            };
+            text.warn(warning);
             for block in bytes.chunks(2048) {
                 budget.charge(block.len())?;
                 let mut units = [0u16; 1024];
                 for (unit, pair) in units.iter_mut().zip(block.chunks_exact(2)) {
                     let code = u16::from_le_bytes([pair[0], pair[1]]);
-                    *unit = match crate::text::cp932(code) {
+                    *unit = match decode(code) {
                         Some(c) => c as u16,
                         None => {
-                            text.warn(
-                                "AcWrd2Tx replaced an unrecognized Japanese character with U+FFFD.",
-                            );
+                            text.warn(missing);
                             0xfffd
                         }
                     };
@@ -358,7 +478,16 @@ impl<'a> Encoding<'a> {
             }
             return Ok(());
         }
-        let mut data = bytes;
+        self.append_table_rows(text, bytes, offset, edits, budget)
+    }
+
+    fn single_byte(
+        &self,
+        text: &mut Text,
+        mut data: &[u8],
+        mut offset: usize,
+        budget: &mut Budget<'_>,
+    ) -> Result<()> {
         budget.charge(data.len())?;
         if data.is_ascii() {
             return text.utf16(data.iter().copied().map(u16::from), budget);
@@ -387,26 +516,23 @@ impl<'a> Encoding<'a> {
         if self.pages.is_empty() {
             return Ok((remaining, self.default_page));
         }
-        let count = (self.pages.len() - 4) / 6;
-        let (index, next) = containing_interval(self.pages, count, offset, budget)?;
-        let number = u16le(self.pages, (count + 1) * 4 + 2 * index)?;
-        let page = range(self.word, usize::from(number) * 512, 512)?;
-        let runs = usize::from(page[511]);
-        if runs == 0 || (runs + 1) * 4 + runs > 511 {
-            return Err(BAD_FONTS);
-        }
-        let (run, end) = containing_interval(page, runs, offset, budget)?;
-        let span = remaining.min(next.min(end) - offset);
-        let record = usize::from(page[(runs + 1) * 4 + run]) * 2;
-        if record == 0 {
+        let (_, end, record) = formatting(self.word, self.pages, offset, 1, budget)?;
+        let span = remaining.min(end - offset);
+        let Some((&length, bytes)) = record.split_first() else {
             return Ok((span, self.default_page));
-        }
-        if record < (runs + 1) * 4 + runs {
-            return Err(BAD_FONTS);
-        }
-        let properties = range(&page[..511], record + 1, usize::from(page[record]))?;
+        };
+        let properties = range(bytes, 0, usize::from(length))?;
         budget.charge(properties.len())?;
-        let page = match direct_font(properties).and_then(|index| self.fonts.get(index)) {
+        let direct = direct_properties(properties)?;
+        if let Some(charset) = direct.charset {
+            let page = match (charset, self.default_page) {
+                (0, Some(1252 | 10000)) => Some(1252),
+                (256, Some(1252 | 10000)) => Some(10000),
+                _ => None,
+            };
+            return Ok((span, page));
+        }
+        let page = match direct.font.and_then(|index| self.fonts.get(index)) {
             Some(161) => Some(1253),
             Some(162) => Some(1254),
             Some(163) => Some(1258),
@@ -417,10 +543,67 @@ impl<'a> Encoding<'a> {
             Some(222) => Some(874),
             Some(238) => Some(1250),
             Some(0 | 1 | 77) | None => self.default_page,
+            Some(2) if !self.regional_fonts => self.default_page,
             Some(_) => None,
         };
         Ok((span, page))
     }
+}
+
+// Both formatting indexes contain four-byte boundaries and two-byte page
+// numbers. The final boundary has no page number.
+fn page_index<'a>(word: &'a [u8], slot: usize, budget: &mut Budget<'_>) -> Result<&'a [u8]> {
+    let pages = directory_entry(word, slot)?;
+    if !pages.is_empty() {
+        if pages.len() < 10 || (pages.len() - 4) % 6 != 0 {
+            return Err(BAD_FONTS);
+        }
+        for i in 0..(pages.len() - 4) / 6 {
+            budget.charge(6)?;
+            if u32le(pages, i * 4)? >= u32le(pages, i * 4 + 4)? {
+                return Err(BAD_FONTS);
+            }
+        }
+    }
+    Ok(pages)
+}
+
+fn formatting<'a>(
+    word: &'a [u8],
+    pages: &[u8],
+    offset: usize,
+    descriptor_size: usize,
+    budget: &mut Budget<'_>,
+) -> Result<(usize, usize, &'a [u8])> {
+    let count = (pages.len() - 4) / 6;
+    let (index, next) = containing_interval(pages, count, offset, budget)?;
+    let number = u16le(pages, (count + 1) * 4 + 2 * index)?;
+    let page = range(word, usize::from(number) * 512, 512)?;
+    let runs = usize::from(page[511]);
+    let descriptors = (runs + 1) * 4;
+    let records = descriptors + runs * descriptor_size;
+    if runs == 0 || records > 511 {
+        return Err(BAD_FONTS);
+    }
+    let (run, end) = containing_interval(page, runs, offset, budget)?;
+    let start = u32le(page, run * 4)? as usize;
+    if descriptor_size == PARAGRAPH_DESCRIPTOR_SIZE
+        && (start < u32le(pages, index * 4)? as usize || end > next)
+    {
+        return Err(Error::Malformed(
+            "The paragraph extends beyond its formatting page.",
+        ));
+    }
+    let location = usize::from(page[descriptors + descriptor_size * run]) * 2;
+    let record = if location == 0 {
+        &[]
+    } else {
+        if location < records {
+            return Err(BAD_FONTS);
+        }
+        &page[location..511]
+    };
+    Ok((start, next.min(end), record))
 }
 
 // Return the index and exclusive end of the run containing this byte. Only
@@ -449,231 +632,38 @@ fn containing_interval(
     Ok((low, end))
 }
 
-// Read only directly applied font numbers in a known sequence of property
-// records. A byte inside an unknown operand must never become a font number.
-fn direct_font(mut properties: &[u8]) -> Option<usize> {
-    let mut font = None;
+#[derive(Default)]
+struct DirectProperties {
+    font: Option<usize>,
+    charset: Option<u16>,
+}
+
+// A byte inside an unknown operand must never become a font number or a
+// character set. Read a property only at a known record boundary.
+fn direct_properties(mut properties: &[u8]) -> Result<DirectProperties> {
+    let mut direct = DirectProperties::default();
     while let Some((&opcode, rest)) = properties.split_first() {
         let size = match opcode {
+            73 => {
+                direct.charset = match rest.first() {
+                    Some(0) => None,
+                    Some(1) => Some(u16le(rest, 1)?),
+                    _ => return Err(BAD_FONTS),
+                };
+                3
+            }
             85..=92 | 94 | 98 | 104 | 117 => 1,
-            97 | 99 => 2,
+            96 | 97 | 99 => 2,
             93 => {
-                font = Some(usize::from(u16le(rest, 0).ok()?));
+                direct.font = Some(usize::from(u16le(rest, 0)?));
                 2
             }
-            _ => return None,
+            _ => return Ok(DirectProperties::default()),
         };
-        properties = rest.get(size..)?;
+        properties = rest.get(size..).ok_or(BAD_FONTS)?;
     }
-    font
+    Ok(direct)
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn set32(bytes: &mut [u8], offset: usize, value: u32) {
-        bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
-    }
-
-    fn set16(bytes: &mut [u8], offset: usize, value: u16) {
-        bytes[offset..offset + 2].copy_from_slice(&value.to_le_bytes());
-    }
-
-    fn document(text: &[u8]) -> Vec<u8> {
-        let mut bytes = vec![0; 2048];
-        set16(&mut bytes, 0, 0xa5dc);
-        set16(&mut bytes, 2, 101);
-        set16(&mut bytes, 6, 0x0409);
-        set32(&mut bytes, 24, 768);
-        set32(&mut bytes, 28, 768 + text.len() as u32);
-        set32(&mut bytes, 32, 2048);
-        set32(&mut bytes, 52, text.len() as u32);
-        bytes[768..768 + text.len()].copy_from_slice(text);
-        bytes
-    }
-
-    fn read(bytes: &[u8]) -> Result<Document> {
-        extract_stream(bytes, &mut Budget::default())
-    }
-
-    #[test]
-    fn keeps_fields_and_stories_in_logical_order_without_code_or_comments() {
-        let mut word = document(b"A\x13PAGE\x141\x15\x07B\rF\rH\rM\rC\rE\rT\rX\r\r");
-        for (index, count) in [12, 2, 2, 2, 2, 2, 2, 2].into_iter().enumerate() {
-            set32(&mut word, 52 + 4 * index, count);
-        }
-        let doc = read(&word).unwrap();
-        assert_eq!(doc.format, Format::Word6);
-        assert!(doc.warnings.is_empty());
-        assert_eq!(doc.text, "A1\tB\nF\nH\nE\nT\nX\n");
-        word[768 + 26] = b'!';
-        assert_eq!(read(&word), Err(BAD_LENGTH));
-    }
-
-    fn fast_save() -> Vec<u8> {
-        let mut word = document(b"now\rdiscard");
-        set16(&mut word, 2, 104);
-        set16(&mut word, 10, 4);
-        set32(&mut word, 52, 9);
-        word[901..906].copy_from_slice(b"Keep ");
-        set32(&mut word, 352, 1550);
-        set32(&mut word, 356, 37);
-        // A property record contains a false table marker. The real table
-        // places new text after fcMac logically before the retained fragment.
-        word[1550..1555].copy_from_slice(&[1, 1, 0, 2, 2]);
-        set32(&mut word, 1555, 28);
-        set32(&mut word, 1563, 5);
-        set32(&mut word, 1567, 9);
-        set32(&mut word, 1573, 901);
-        set16(&mut word, 1577, 1);
-        set32(&mut word, 1581, 768);
-        word
-    }
-
-    #[test]
-    fn fast_saves_recover_current_pieces_only() {
-        let word = fast_save();
-        assert_eq!(read(&word).unwrap().text, "Keep now\n");
-        for (offset, bad_value) in [
-            (356, 0),
-            (1555, 27),
-            (1559, 1),
-            (1563, 9),
-            (1567, 8),
-            (1573, 0),
-            (1573, 1549),
-            (1581, u32::MAX),
-        ] {
-            let mut damaged = word.clone();
-            set32(&mut damaged, offset, bad_value);
-            assert!(matches!(read(&damaged), Err(Error::Malformed(_))));
-        }
-        let mut damaged = word;
-        set16(&mut damaged, 1577, 3);
-        assert_eq!(read(&damaged), Err(BAD_PIECES));
-        set16(&mut damaged, 10, 0);
-        assert_eq!(read(&damaged), Err(BAD_PIECES));
-    }
-
-    fn add_font(word: &mut [u8], charset: u8) {
-        set32(word, 208, 700);
-        set32(word, 212, 10);
-        word[700..710].copy_from_slice(&[10, 0, 7, 0, 0, 0, charset, 0, b'F', 0]);
-    }
-
-    #[test]
-    fn a_direct_cyrillic_font_overrides_english_for_its_run_only() {
-        let mut word = document(b"\xc0\xc0\r");
-        add_font(&mut word, 204);
-        set32(&mut word, 184, 710);
-        set32(&mut word, 188, 10);
-        set32(&mut word, 710, 768);
-        set32(&mut word, 714, 771);
-        set16(&mut word, 718, 2);
-
-        let page = &mut word[1024..1536];
-        set32(page, 0, 768);
-        set32(page, 4, 769);
-        set32(page, 8, 771);
-        page[12] = 250;
-        page[500..506].copy_from_slice(&[5, 85, 1, 93, 0, 0]);
-        page[511] = 2;
-
-        assert_eq!(read(&word).unwrap().text, "АÀ\n");
-        assert_eq!(direct_font(&[98, 93, 99, 0, 0]), None);
-        assert_eq!(direct_font(&[93, 0]), None);
-        word[1024 + 12] = 255;
-        word[1024 + 510] = 7;
-        assert!(matches!(read(&word), Err(Error::Malformed(_))));
-    }
-
-    #[test]
-    fn language_and_macintosh_metadata_change_the_mapping() {
-        let mut word = document(b"\xe9\r");
-        set16(&mut word, 6, 0x0403);
-        assert_eq!(read(&word).unwrap().text, "é\n");
-        set16(&mut word, 6, 0x0419);
-        assert_eq!(read(&word).unwrap().text, "й\n");
-        set16(&mut word, 6, 0);
-        assert_eq!(read(&word), Err(UNKNOWN_ENCODING));
-        set16(&mut word, 6, 0x0409);
-        word[18] = 1;
-        set16(&mut word, 20, 256);
-        word[768] = 0x8e;
-        assert_eq!(read(&word).unwrap().text, "é\n");
-    }
-
-    #[test]
-    fn japanese_units_are_encoded_character_codes_not_unicode() {
-        let mut word = document(&[0xa0, 0x82, 0x41, 0, 0xa5, 0x20, 13, 0]);
-        set16(&mut word, 0, 0xa697);
-        set16(&mut word, 10, 0x1000);
-        set32(&mut word, 52, 4);
-        assert_eq!(read(&word), Err(UNKNOWN_ENCODING));
-        add_font(&mut word, 128);
-        let doc = read(&word).unwrap();
-        assert_eq!(doc.text, "あA�\n");
-        assert!(doc
-            .warnings
-            .iter()
-            .any(|message| message.contains("U+FFFD")));
-        word[706] = 134;
-        assert_eq!(read(&word), Err(UNKNOWN_ENCODING));
-    }
-
-    #[test]
-    fn single_byte_language_examples_preserve_original_characters() {
-        // The byte values come from separate Python codec lookups.
-        for (language, byte, expected) in [
-            (0x0415, 0xa3, "Ł"),
-            (0x0419, 0xc6, "Ж"),
-            (0x0403, 0xe7, "ç"),
-            (0x0408, 0xd9, "Ω"),
-            (0x041f, 0xf0, "ğ"),
-            (0x040d, 0xe0, "א"),
-            (0x0401, 0xda, "ع"),
-            (0x0427, 0xeb, "ė"),
-            (0x042a, 0xf5, "ơ"),
-            (0x041e, 0xa1, "ก"),
-        ] {
-            let mut word = document(&[byte, 13]);
-            set16(&mut word, 6, language);
-            let doc = read(&word).unwrap();
-            assert_eq!(doc.text, format!("{expected}\n"));
-            assert!(!doc.warnings.is_empty());
-        }
-    }
-
-    #[test]
-    fn japanese_fast_saves_count_two_bytes_per_position_on_macintosh() {
-        let mut word = fast_save();
-        set16(&mut word, 0, 0xa697);
-        set16(&mut word, 10, 0x1004);
-        set32(&mut word, 28, 778);
-        word[18] = 1;
-        set16(&mut word, 20, 256);
-        add_font(&mut word, 128);
-        set32(&mut word, 52, 4);
-        set32(&mut word, 1563, 2);
-        set32(&mut word, 1567, 4);
-        set32(&mut word, 1573, 902);
-        word[902..906].copy_from_slice(&[0xa0, 0x82, 0xa2, 0x82]);
-        word[768..772].copy_from_slice(&[0xa4, 0x82, 13, 0]);
-        assert_eq!(read(&word).unwrap().text, "あいう\n");
-    }
-
-    #[test]
-    fn encrypted_incomplete_or_unrecognized_documents_never_return_partial_text() {
-        let mut word = document(b"Read me\r");
-        for end in [0, 2, 6, 12, 32, 63, 768, 2047] {
-            assert!(read(&word[..end]).is_err());
-        }
-        set32(&mut word, 52, u32::MAX);
-        assert_eq!(read(&word), Err(BAD_LENGTH));
-        set16(&mut word, 2, 103);
-        assert!(matches!(read(&word), Err(Error::Unsupported(_))));
-        set16(&mut word, 10, 0x0100);
-        assert_eq!(read(&word[..12]), Err(Error::Encrypted));
-    }
-}
+mod tests;

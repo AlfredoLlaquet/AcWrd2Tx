@@ -16,21 +16,21 @@ The script performs these steps.
 2. Download the [OpenBSD 8.0 ports archive and signed checksum list](https://cdn.openbsd.org/pub/OpenBSD/8.0/). Verify the archive with `signify` and the release key supplied by OpenBSD. Extract the framework and the modules needed to resolve Rust into a private ports tree under `/home`.
 3. Place the [local port](port/Makefile) under `mystuff/textproc/acwrd2tx`. Copy the [description](port/pkg/DESCR) and [packing list](port/pkg/PLIST), then append the documentation page names from this checkout. Assemble the project sources from the checkout so the build can precede publication of the release tag. The source archive excludes previous builds.
 4. Run `make makesum` and `make checksum` to record and check the local archive. These checks cover the copy entering the port. The checkout determines which code the package contains. Run `make test` with Cargo’s lock file frozen and network access disabled for Cargo. Run `make package` and `make install` using [bsd.port.mk](https://man.openbsd.org/bsd.port.mk).
-5. List the installed files and run [the consumer tests](../../tests/installed.sh) against `/usr/local`. They compare the command’s output to known text, link C programs to both libraries and search multilingual text from C++. On success, copy the exact package bytes into `dist/acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz` and print their SHA-256 digest. The temporary ports tree is removed on exit.
+5. List the installed files and run [the consumer tests](../../tests/installed.sh) against `/usr/local`. They compare the command’s output to known text, link C programs to both libraries and search multilingual text from C++. On success, copy the exact package bytes into `dist/acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz` and print their SHA-256 digest. The temporary ports tree is removed on exit.
 
 ## Install the distribution
 
 OpenBSD did not sign this project’s local package. Before installing, compare the digest from the first command with the matching entry in the release checksum list. Stop if they differ.
 
 ```sh
-sha256 -q acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz
+sha256 -q acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz
 ```
 
 In a new directory containing only the verified download, restore the native filename and install that local package. The unsigned package option applies to this invocation of [pkg_add](https://man.openbsd.org/pkg_add).
 
 ```sh
-mv acwrd2tx-0.0.1-OpenBSD-8.0-amd64.tgz acwrd2tx-0.0.1.tgz
-doas pkg_add -D unsigned ./acwrd2tx-0.0.1.tgz
+mv acwrd2tx-0.0.2-OpenBSD-8.0-amd64.tgz acwrd2tx-0.0.2.tgz
+doas pkg_add -D unsigned ./acwrd2tx-0.0.2.tgz
 pkg_info -L acwrd2tx
 /usr/local/bin/acwrd2tx --version
 ```

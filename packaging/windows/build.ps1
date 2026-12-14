@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $target = 'x86_64-pc-windows-msvc'
-$installer = "$root\dist\acwrd2tx-0.0.1-Windows-10-11-x64.exe"
+$installer = "$root\dist\acwrd2tx-0.0.2-Windows-10-11-x64.exe"
 $env:CARGO_TARGET_DIR = "$root\target"
 $env:RUSTFLAGS = '-C target-feature=+crt-static'
 $env:CARGO_TERM_COLOR = 'never'

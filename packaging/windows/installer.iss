@@ -2,8 +2,8 @@
 [Setup]
 AppId=AcWrd2Tx
 AppName=AcWrd2Tx
-AppVersion=0.0.1
-VersionInfoVersion=0.0.1.0
+AppVersion=0.0.2
+VersionInfoVersion=0.0.2.0
 AppPublisher=Alfredo Llaquet-Alsina
 AppPublisherURL=https://github.com/AlfredoLlaquet/AcWrd2Tx
 AppComments=Extract plain text from legacy Microsoft Word documents
@@ -15,7 +15,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 WizardStyle=modern
 OutputDir=..\..\dist
-OutputBaseFilename=acwrd2tx-0.0.1-Windows-10-11-x64
+OutputBaseFilename=acwrd2tx-0.0.2-Windows-10-11-x64
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayIcon={app}\bin\acwrd2tx.exe

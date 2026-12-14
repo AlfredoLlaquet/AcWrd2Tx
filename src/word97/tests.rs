@@ -386,3 +386,26 @@ fn an_unindexed_start_inside_an_instruction_does_not_hide_the_manuscript() {
         assert!(!fallback.warnings.is_empty());
     }
 }
+
+#[test]
+fn a_direct_deletion_property_warns_without_erasing_stored_text() {
+    let (mut word, mut table) = table_document();
+    record(&mut word, &mut table, 12, &positions(&[2000, 2064, 7]));
+    let page = &mut word[3584..4096];
+    page[511] = 1;
+    page[..8].copy_from_slice(&positions(&[2000, 2064]));
+    page[8] = 15;
+    page[30..34].copy_from_slice(&[3, 0, 8, 1]);
+    let stored = read(&word, &table).unwrap();
+    assert!(stored
+        .warnings
+        .iter()
+        .any(|w| w.contains("tracked deletions")));
+    for (offset, value) in [(33, 0), (31, 1), (30, 2), (511, 0), (8, 1)] {
+        let mut other = word.clone();
+        other[3584 + offset] = value;
+        let doc = read(&other, &table).unwrap();
+        assert_eq!(doc.text, stored.text);
+        assert!(doc.warnings.is_empty());
+    }
+}

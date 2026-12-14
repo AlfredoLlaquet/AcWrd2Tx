@@ -18,6 +18,7 @@ use crate::text::Text;
 use crate::{Budget, Document, Error, Format, Result};
 
 mod fields;
+mod revisions;
 mod tables;
 
 #[cfg(test)]
@@ -38,6 +39,7 @@ pub(crate) fn parse(
 const PAIRS_START: usize = 154;
 const FOOTNOTES: usize = 3;
 const HEADERS: usize = 11;
+const CHARACTER_PAGES: usize = 12;
 const PARAGRAPH_PAGES: usize = 13;
 const MAIN_FIELDS: usize = 16;
 const COMPLEX_FILE_INFORMATION: usize = 33;
@@ -173,6 +175,11 @@ impl<'a> Header<'a> {
         let mut text = Text::new(Format::Word97);
         if self.unusual_header {
             text.warn("The Word header has a nonstandard extension. AcWrd2Tx used the common text records.");
+        }
+        if let Ok(index) = self.record(table, CHARACTER_PAGES) {
+            if revisions::marked(self.word, index, budget)? {
+                text.warn("Word recorded tracked deletions. The recovered text may include deleted passages. Review it before sharing.");
+            }
         }
         let clx = self.record(table, COMPLEX_FILE_INFORMATION)?;
         // Section 2.3 requires one additional, undisplayed paragraph mark

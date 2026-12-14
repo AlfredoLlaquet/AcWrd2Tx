@@ -8,7 +8,7 @@ if ($os.Caption -notmatch 'Windows 11') {
 }
 $work = Join-Path ([IO.Path]::GetTempPath()) "acwrd2tx-$([guid]::NewGuid())"
 $installed = Join-Path $work 'Installed reader'
-$setup = (Resolve-Path 'dist/acwrd2tx-0.0.1-Windows-10-11-x64.exe').Path
+$setup = (Resolve-Path 'dist/acwrd2tx-0.0.2-Windows-10-11-x64.exe').Path
 if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AcWrd2Tx_is1') {
     throw 'Use an empty Windows test account.'
 }

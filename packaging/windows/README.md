@@ -1,6 +1,6 @@
 # AcWrd2Tx for Windows 10 and 11 on x64
 
-Run `acwrd2tx-0.0.1-Windows-10-11-x64.exe`. The installer places the reader under your account. The default folder is `%LOCALAPPDATA%\Programs\AcWrd2Tx`. The installer leaves your search path unchanged. The Start menu entry opens these instructions.
+Run `acwrd2tx-0.0.2-Windows-10-11-x64.exe`. The installer places the reader under your account. The default folder is `%LOCALAPPDATA%\Programs\AcWrd2Tx`. The installer leaves your search path unchanged. The Start menu entry opens these instructions.
 
 ## Read a document
 

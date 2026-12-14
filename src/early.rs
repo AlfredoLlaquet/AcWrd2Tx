@@ -1,15 +1,22 @@
 //! Word files from before the compound-file era. See docs/early.md for the
 //! observed layouts, the limits on identification and the source of each rule.
-use crate::bytes::{range, u16be, u16le, u32be, u32le};
+use crate::bytes::{range, u16be, u32be};
 use crate::text::Text;
 use crate::{Budget, Document, Error, Format, Result};
 use std::borrow::Cow;
 
+mod dos;
+#[cfg(test)]
+mod dos_tests;
 #[cfg(test)]
 mod mac_font_tests;
 mod mac_fonts;
 #[cfg(test)]
 mod tests;
+mod windows;
+mod windows_tables;
+#[cfg(test)]
+mod windows_tests;
 
 const BAD_RANGE: Error = Error::Malformed("The text offsets and story lengths disagree.");
 const BAD_PIECES: Error = Error::Malformed("The fast-save piece table is inconsistent.");
@@ -20,11 +27,8 @@ const UNKNOWN_ENCODING: Error = Error::Unsupported(
 pub(crate) fn parse(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
     budget.charge(data.len().min(384))?;
     match data {
-        [0x9b | 0xdb, 0xa5, ..] => windows(data, budget),
-        [0x9c, 0xa5, ..] => Err(Error::Unsupported(
-            "This may be Word for OS/2. AcWrd2Tx cannot verify that format.",
-        )),
-        [0x31 | 0x32, 0xbe, ..] => dos(data, budget),
+        [0x9b | 0x9c | 0xdb, 0xa5, ..] => windows::read(data, budget),
+        [0x31 | 0x32, 0xbe, ..] => dos::read(data, budget),
         [0xfe, 0x32 | 0x34 | 0x37, ..] => macintosh(data, budget),
         [0, 1..=63, ..] if data.get(65..73) == Some(b"WDBNMSWD") => {
             macintosh(mac_binary_data_fork(data)?, budget)
@@ -34,122 +38,6 @@ pub(crate) fn parse(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
         )),
         _ => Err(Error::Unknown),
     }
-}
-
-// Word for Windows keeps the macro and annotation stories after the printable
-// ones. Account for all their bytes before discarding them.
-fn windows(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
-    let directory = match (u16le(data, 0)?, u16le(data, 2)?) {
-        (0xa59b, 33) => 0x112,
-        (0xa5db, 45) => 0x11e,
-        _ => {
-            return Err(Error::Unsupported(
-                "This early Word for Windows version is unverified.",
-            ))
-        }
-    };
-    let flags = u16le(data, 10)?;
-    if flags & 0x100 != 0 {
-        return Err(Error::Encrypted);
-    }
-    if flags & 2 != 0 || u16le(data, 8)? != 0 {
-        return Err(Error::Unsupported("Word glossary chains are unsupported."));
-    }
-    if flags & 4 != 0 || u16le(data, directory + 4)? != 0 {
-        return Err(Error::Unsupported(
-            "This early Word for Windows document uses an unverified fast-save layout.",
-        ));
-    }
-    if u32le(data, 18)? != 0 || u32le(data, 24)? != 384 {
-        return Err(Error::Unsupported(
-            "This early Word for Windows header is unfamiliar.",
-        ));
-    }
-    let end = u32le(data, 28)? as usize;
-    let file_length = u32le(data, 32)? as usize;
-    if end > file_length || file_length > data.len() {
-        return Err(BAD_RANGE);
-    }
-    let mut lengths = [0; 5];
-    for (index, length) in lengths.iter_mut().enumerate() {
-        *length = u32le(data, 52 + 4 * index)? as usize;
-    }
-    let stories = data.get(384..end).ok_or(BAD_RANGE)?;
-    let language = u16le(data, 6)?;
-    let mut text = Text::new(Format::Windows);
-    text.warn(
-        "Early Word for Windows support is experimental. Hidden text and tracked deletions may appear.",
-    );
-    let encoding = match crate::word6::windows_code_page(language) {
-        Some(page) => {
-            text.warn("The document language suggests the encoding. Individual fonts may differ.");
-            page
-        }
-        None => {
-            require_ascii(stories, budget)?;
-            text.warn("The document language is uncertain. All text bytes are in the ASCII range.");
-            1252
-        }
-    };
-    read_stories(stories, &lengths, b"\r\n", encoding, &[], text, budget)
-}
-
-// A Word for DOS file shares its prefix with Microsoft Write and some
-// printer files. Require positive evidence for the DOS Word layout.
-fn dos(data: &[u8], budget: &mut Budget<'_>) -> Result<Document> {
-    let header = range(data, 0, 128)?;
-    let style = range(header, 30, 66)?;
-    let style_length = style.iter().position(|&b| b == 0).unwrap_or(style.len());
-    let name = &style[..style_length];
-    if !header.starts_with(b"\x31\xbe\0\0\0\xab\0\0\0\0\0\0\0\0")
-        || u16le(header, 96)? != 0
-        || name.len() <= 4
-        || name.len() == style.len()
-        || !name[name.len() - 4..].eq_ignore_ascii_case(b".sty")
-        || !name.iter().all(|&b| (32..=126).contains(&b))
-        || style[style_length..].iter().any(|&b| b != 0)
-    {
-        return Err(Error::Unsupported(
-            "The header does not reliably distinguish Word for DOS from Write or another file type.",
-        ));
-    }
-    if !matches!(header[116], 0 | 5) || header[117] & 2 != 0 {
-        return Err(Error::Unsupported(
-            "This Word for DOS version or autosave layout is unverified.",
-        ));
-    }
-    let end = u32le(header, 14)? as usize;
-    let paragraphs = usize::from(u16le(header, 18)?) * 128;
-    let notes = usize::from(u16le(header, 20)?) * 128;
-    if end > paragraphs || paragraphs > notes || notes > data.len() {
-        return Err(BAD_RANGE);
-    }
-    // The verified examples have no room for a separate note table. Without
-    // its deletion rules, reading all note text might include discarded notes.
-    if u16le(header, 20)? != u16le(header, 22)? {
-        return Err(Error::Unsupported(
-            "AcWrd2Tx cannot distinguish active and deleted notes in this Word for DOS layout.",
-        ));
-    }
-    let body = data.get(128..end).ok_or(BAD_RANGE)?;
-    if !body.is_empty() && !body.ends_with(b"\r\n") && !body.ends_with(b"\r\n\x0c") {
-        return Err(BAD_RANGE);
-    }
-    let mut text = Text::new(Format::Dos);
-    text.warn(
-        "Word for DOS support is experimental. Printer symbols, hidden text and note placement may differ.",
-    );
-    let encoding = match u16le(header, 126)? {
-        0 => {
-            require_ascii(body, budget)?;
-            text.warn("No DOS code page is recorded. All text bytes are in the ASCII range.");
-            437
-        }
-        page @ (437 | 737 | 775 | 850 | 852 | 855 | 857 | 860..=866 | 869 | 874) => page,
-        _ => return Err(UNKNOWN_ENCODING),
-    };
-    text.legacy(body, encoding, budget)?;
-    text.finish(budget)
 }
 
 fn require_ascii(bytes: &[u8], budget: &mut Budget<'_>) -> Result<()> {

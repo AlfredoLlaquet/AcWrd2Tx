@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 python3 tests/fixture.py "$work"
 program="$prefix/bin/acwrd2tx"
 python3 tests/portable.py "$program"
-"$program" --version | grep -Fx 'acwrd2tx 0.0.1'
+"$program" --version | grep -Fx 'acwrd2tx 0.0.2'
 "$program" "$work/example.doc" > "$work/actual.txt"
 cmp "$work/expected.txt" "$work/actual.txt"
 "$program" - < "$work/example.doc" > "$work/pipe.txt"
@@ -26,8 +26,20 @@ c++ -std=c++17 -I"$prefix/include" examples/search.cpp -L"$prefix/lib" -Wl,-rpat
 "$work/static" "$work/example.doc" "$work/expected.txt"
 for linkage in shared static; do
     "$work/$linkage" "$work/table.doc" "$work/table.txt"
+    "$work/$linkage" "$work/large.doc" "$work/large.txt"
+    "$work/$linkage" "$work/os2.doc" "$work/os2.txt" 'Word for OS/2'
+    "$work/$linkage" "$work/xenix.doc" "$work/xenix.txt" 'Word for SCO Xenix'
+    "$work/$linkage" "$work/edited.doc" "$work/edited.txt" 'Early Word for Windows'
 done
 "$work/search" "$work/table.doc" "$(printf 'Three\t\nNext')" | grep -Fx 'Found at byte 10.'
+"$work/search" "$work/edited.doc" 'Hello again.' | grep -Fx 'Found at byte 0.'
+"$work/search" "$work/xenix.doc" 'Last.' | grep -Fx 'Found at byte 7.'
+status=0
+"$work/search" "$work/os2.doc" 'Not part' || status=$?
+test "$status" -eq 1
+status=0
+"$work/search" "$work/edited.doc" 'Removed.' || status=$?
+test "$status" -eq 1
 for query in 'Café' 'Català' 'España' 'سلام' 'שלום' '東京' '🌎'; do
     "$work/search" "$work/example.doc" "$query"
 done
